@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>אזור האימות</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="review">
+<header class="top">
+  <div class="brand"><h1 data-i18n="review_title">אזור האימות</h1><p class="sub" data-i18n="review_note"></p></div>
+  <button id="lang" class="lang" type="button">English</button>
+</header>
+<main id="main">
+  <section id="rv-summary"></section>
+  <section>
+    <div class="toolbar">
+      <label><span data-i18n="rv_reviewer"></span>: <input id="rv-name" autocomplete="name"></label>
+      <label><span data-i18n="rv_type"></span>: <select id="f-type"></select></label>
+      <label><span data-i18n="rv_chapter"></span>: <select id="f-ch"></select></label>
+      <label><span data-i18n="rv_status"></span>: <select id="f-st"></select></label>
+      <input id="f-q" type="search" placeholder="…">
+    </div>
+    <div class="toolbar">
+      <label><span data-i18n="rv_bulk_criterion"></span>: <input id="bulk-crit" size="40"></label>
+      <button type="button" class="btn" id="bulk" data-i18n="rv_bulk"></button>
+      <button type="button" class="btn primary" id="dl" data-i18n="rv_download"></button>
+      <span id="rv-dirty" class="small"></span>
+    </div>
+    <div class="scroll"><table class="data rv"><thead><tr>
+      <th data-i18n="rv_type"></th><th data-i18n="rv_chapter"></th><th data-i18n="rv_printed"></th><th data-i18n="rv_proposal"></th>
+      <th data-i18n="rv_reason"></th><th data-i18n="source"></th><th data-i18n="rv_status"></th><th data-i18n="rv_decision"></th><th data-i18n="rv_note"></th>
+    </tr></thead><tbody id="rv-body"></tbody></table></div>
+    <button type="button" class="btn" id="more" data-i18n="rv_more"></button>
+  </section>
+  <p id="status" class="status" role="status"></p>
+</main>
+<footer class="credit">
+  <img src="assets/logo_elijah_lab.svg" alt="eLijah-Lab" width="160" height="25">
+  <span data-i18n="credit"></span>
+</footer>
+<script type="module" src="js/review.js"></script>
+</body>
+</html>

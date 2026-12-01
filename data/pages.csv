@@ -1,0 +1,49 @@
+﻿booklet,pdf_page,printed_page,place_printed,place_id,households,persons,family,status,failed_checks,failed_checks_after_corrections,layer
+B,48,41,זכרון יעקב,PL001,248,904,COLONY_PAGE_B,read,0,0,book
+B,49,,חדרה,PL002,206,508,COLONY_PAGE_B,pilot2,0,0,book
+B,50,43,עתליט,PL003,17,65,COLONY_PAGE_B,read,0,0,book
+B,51,44,שפיה,PL004,13,53,COLONY_PAGE_B,read,0,0,book
+B,52,45,בת-שלמה,PL005,11,50,COLONY_PAGE_B,read,0,0,book
+B,53,46,כרכור,PL006,22,29,COLONY_PAGE_B,flagged,1,0,book
+B,54,47,מרך,PL007,7,24,COLONY_PAGE_B,read,0,0,book
+B,65,58,יבנאל,PL008,134,397,COLONY_PAGE_B,read,0,0,book
+B,66,59,סג'רה,PL009,74,296,COLONY_PAGE_B,read,0,0,book
+B,67,,כפר תבור,PL010,63,280,COLONY_PAGE_B,pilot2,0,0,book
+B,68,61,כנרת,PL011,94,163,COLONY_PAGE_B,read,0,0,book
+B,69,62,מרחביה,PL012,68,131,COLONY_PAGE_B,read,0,0,book
+B,70,63,מלחמיה,PL013,35,128,COLONY_PAGE_B,read,0,0,book
+B,71,64,בית-גן,PL014,30,104,COLONY_PAGE_B,read,0,0,book
+B,72,65,פוריה,PL015,15,68,COLONY_PAGE_B,flagged,0,0,book
+B,73,66,מגדל,PL016,21,58,COLONY_PAGE_B,read,0,0,book
+B,74,67,מצפה,PL017,11,46,COLONY_PAGE_B,flagged,2,0,book
+B,75,68,דגניה,PL018,22,31,COLONY_PAGE_B,read,0,0,book
+B,76,69,תל-עדש,PL019,19,24,COLONY_PAGE_B,read,0,0,book
+B,77,70,רמה,PL020,6,11,COLONY_PAGE_B,flagged,1,0,book
+B,88,,ראש פינה,PL021,108,452,COLONY_PAGE_B,pilot1,0,0,book
+B,89,83,מטולה,PL022,49,202,COLONY_PAGE_B,read,0,0,book
+B,90,84,יסוד-המעלה,PL023,44,171,COLONY_PAGE_B,flagged,7,0,book
+B,91,85,משמר הירדן,PL024,20,86,COLONY_PAGE_B,flagged,1,0,book
+B,92,86,פקיעין,PL025,19,58,COLONY_PAGE_B,read,0,0,book
+B,93,87,מחנים,PL026,21,27,COLONY_PAGE_B,read,0,0,book
+B,94,88,עין זיתים,PL027,6,22,COLONY_PAGE_B,flagged,2,0,book
+B,95,89,כפר גלעדי,PL028,11,20,COLONY_PAGE_B,read,0,0,book
+B,96,90,אילת השחר,PL029,15,15,COLONY_PAGE_B,read,0,0,book
+B,97,91,תל-חי,PL030,9,10,COLONY_PAGE_B,read,0,0,book
+A,177,53,פתח-תקוה,PL038,905,3008,COLONY_PAGE_A,read,0,0,book
+A,179,55,ראשון-לציון,PL039,417,1459,COLONY_PAGE_A,read,0,0,book
+A,181,57,רחובות,PL040,420,1194,COLONY_PAGE_A,read,0,0,book
+A,183,59,עקרון,PL037,109,407,COLONY_PAGE_A,read,0,0,book
+A,185,61,נס-ציונה,PL036,57,251,COLONY_PAGE_A,flagged,4,0,book
+A,187,63,עין גנים,PL047,84,221,COLONY_PAGE_A,read,0,0,book
+A,189,65,גדרה,PL031,67,219,COLONY_PAGE_A,read,0,0,book
+A,191,67,באר-טוביה,PL041,52,170,COLONY_PAGE_A,read,0,0,book
+A,193,69,בן-שמן,PL066,94,153,COLONY_PAGE_A,flagged,2,0,book
+A,195,,הר טוב,PL032,28,110,COLONY_PAGE_A,pilot2,0,0,book
+A,197,73,באר-שלום,PL065,38,100,COLONY_PAGE_A,read,0,0,book
+A,199,75,נחלת-יהודה,PL035,20,74,COLONY_PAGE_A,read,0,0,book
+A,201,77,כפר-סבא,PL046,26,69,COLONY_PAGE_A,read,0,0,book
+A,203,79,מקוה-ישראל,PL034,38,62,COLONY_PAGE_A,read,0,0,book
+A,205,81,מוצא,PL033,9,45,COLONY_PAGE_A,read,0,0,book
+A,207,83,חולדה,PL067,20,42,COLONY_PAGE_A,read,0,0,book
+A,209,85,רוחמה,PL068,14,25,COLONY_PAGE_A,read,0,0,book
+A,211,87,כפר-אוריה,PL045,8,28,COLONY_PAGE_A,flagged,2,0,book

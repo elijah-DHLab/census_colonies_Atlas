@@ -1,0 +1,806 @@
+﻿unit,booklet,pdf_page,printed_page,dimension,table_title,source_family,layer
+,A,177,53,A,עדות,colony_page,book
+,A,177,53,B,גודל_בתי_אב,colony_page,book
+,A,177,53,C,מצב_משפחתי,colony_page,book
+,A,177,53,D,מין_וגיל,colony_page,book
+,A,177,53,E,זמן_במקום,colony_page,book
+,A,177,53,F,זמן_בארץ,colony_page,book
+,A,177,53,G,שפת_דיבור,colony_page,book
+,A,177,53,H,ארץ_לידה,colony_page,book
+,A,177,53,I,ארץ_מוצא,colony_page,book
+,A,177,53,J,פרנסות,colony_page,book
+,A,179,55,A,עדות,colony_page,book
+,A,179,55,B,גודל_בתי_אב,colony_page,book
+,A,179,55,C,מצב_משפחתי,colony_page,book
+,A,179,55,D,מין_וגיל,colony_page,book
+,A,179,55,E,זמן_במקום,colony_page,book
+,A,179,55,F,זמן_בארץ,colony_page,book
+,A,179,55,G,שפת_דיבור,colony_page,book
+,A,179,55,H,ארץ_לידה,colony_page,book
+,A,179,55,I,ארץ_מוצא,colony_page,book
+,A,179,55,J,פרנסות,colony_page,book
+,A,181,57,A,עדות,colony_page,book
+,A,181,57,B,גודל_בתי_אב,colony_page,book
+,A,181,57,C,מצב_משפחתי,colony_page,book
+,A,181,57,D,מין_וגיל,colony_page,book
+,A,181,57,E,זמן_במקום,colony_page,book
+,A,181,57,F,זמן_בארץ,colony_page,book
+,A,181,57,G,שפת_דיבור,colony_page,book
+,A,181,57,H,ארץ_לידה,colony_page,book
+,A,181,57,I,ארץ_מוצא,colony_page,book
+,A,181,57,J,פרנסות,colony_page,book
+,A,183,59,A,עדות,colony_page,book
+,A,183,59,B,גודל_בתי_אב,colony_page,book
+,A,183,59,C,מצב_משפחתי,colony_page,book
+,A,183,59,D,מין_וגיל,colony_page,book
+,A,183,59,E,זמן_במקום,colony_page,book
+,A,183,59,F,זמן_בארץ,colony_page,book
+,A,183,59,G,שפת_דיבור,colony_page,book
+,A,183,59,H,ארץ_לידה,colony_page,book
+,A,183,59,I,ארץ_מוצא,colony_page,book
+,A,183,59,J,פרנסות,colony_page,book
+,A,185,61,A,עדות,colony_page,book
+,A,185,61,B,גודל_בתי_אב,colony_page,book
+,A,185,61,C,מצב_משפחתי,colony_page,book
+,A,185,61,D,מין_וגיל,colony_page,book
+,A,185,61,E,זמן_במקום,colony_page,book
+,A,185,61,F,זמן_בארץ,colony_page,book
+,A,185,61,G,שפת_דיבור,colony_page,book
+,A,185,61,H,ארץ_לידה,colony_page,book
+,A,185,61,I,ארץ_מוצא,colony_page,book
+,A,185,61,J,פרנסות,colony_page,book
+,A,187,63,A,עדות,colony_page,book
+,A,187,63,B,גודל_בתי_אב,colony_page,book
+,A,187,63,C,מצב_משפחתי,colony_page,book
+,A,187,63,D,מין_וגיל,colony_page,book
+,A,187,63,E,זמן_במקום,colony_page,book
+,A,187,63,F,זמן_בארץ,colony_page,book
+,A,187,63,G,שפת_דיבור,colony_page,book
+,A,187,63,H,ארץ_לידה,colony_page,book
+,A,187,63,I,ארץ_מוצא,colony_page,book
+,A,187,63,J,פרנסות,colony_page,book
+,A,189,65,A,עדות,colony_page,book
+,A,189,65,B,גודל_בתי_אב,colony_page,book
+,A,189,65,C,מצב_משפחתי,colony_page,book
+,A,189,65,D,מין_וגיל,colony_page,book
+,A,189,65,E,זמן_במקום,colony_page,book
+,A,189,65,F,זמן_בארץ,colony_page,book
+,A,189,65,G,שפת_דיבור,colony_page,book
+,A,189,65,H,ארץ_לידה,colony_page,book
+,A,189,65,I,ארץ_מוצא,colony_page,book
+,A,189,65,J,פרנסות,colony_page,book
+,A,191,67,A,עדות,colony_page,book
+,A,191,67,B,גודל_בתי_אב,colony_page,book
+,A,191,67,C,מצב_משפחתי,colony_page,book
+,A,191,67,D,מין_וגיל,colony_page,book
+,A,191,67,E,זמן_במקום,colony_page,book
+,A,191,67,F,זמן_בארץ,colony_page,book
+,A,191,67,G,שפת_דיבור,colony_page,book
+,A,191,67,H,ארץ_לידה,colony_page,book
+,A,191,67,I,ארץ_מוצא,colony_page,book
+,A,191,67,J,פרנסות,colony_page,book
+,A,193,69,A,עדות,colony_page,book
+,A,193,69,B,גודל_בתי_אב,colony_page,book
+,A,193,69,C,מצב_משפחתי,colony_page,book
+,A,193,69,D,מין_וגיל,colony_page,book
+,A,193,69,E,זמן_במקום,colony_page,book
+,A,193,69,F,זמן_בארץ,colony_page,book
+,A,193,69,G,שפת_דיבור,colony_page,book
+,A,193,69,H,ארץ_לידה,colony_page,book
+,A,193,69,I,ארץ_מוצא,colony_page,book
+,A,193,69,J,פרנסות,colony_page,book
+,A,195,,A,עדות,colony_page,book
+,A,195,,B,גודל_בתי_אב,colony_page,book
+,A,195,,C,מצב_משפחתי,colony_page,book
+,A,195,,D,מין_וגיל,colony_page,book
+,A,195,,E,זמן_במקום,colony_page,book
+,A,195,,F,זמן_בארץ,colony_page,book
+,A,195,,G,שפת_דיבור,colony_page,book
+,A,195,,H,ארץ_לידה,colony_page,book
+,A,195,,I,ארץ_מוצא,colony_page,book
+,A,195,,J,פרנסות,colony_page,book
+,A,197,73,A,עדות,colony_page,book
+,A,197,73,B,גודל_בתי_אב,colony_page,book
+,A,197,73,C,מצב_משפחתי,colony_page,book
+,A,197,73,D,מין_וגיל,colony_page,book
+,A,197,73,E,זמן_במקום,colony_page,book
+,A,197,73,F,זמן_בארץ,colony_page,book
+,A,197,73,G,שפת_דיבור,colony_page,book
+,A,197,73,H,ארץ_לידה,colony_page,book
+,A,197,73,I,ארץ_מוצא,colony_page,book
+,A,197,73,J,פרנסות,colony_page,book
+,A,199,75,A,עדות,colony_page,book
+,A,199,75,B,גודל_בתי_אב,colony_page,book
+,A,199,75,C,מצב_משפחתי,colony_page,book
+,A,199,75,D,מין_וגיל,colony_page,book
+,A,199,75,E,זמן_במקום,colony_page,book
+,A,199,75,F,זמן_בארץ,colony_page,book
+,A,199,75,G,שפת_דיבור,colony_page,book
+,A,199,75,H,ארץ_לידה,colony_page,book
+,A,199,75,I,ארץ_מוצא,colony_page,book
+,A,199,75,J,פרנסות,colony_page,book
+,A,201,77,A,עדות,colony_page,book
+,A,201,77,B,גודל_בתי_אב,colony_page,book
+,A,201,77,C,מצב_משפחתי,colony_page,book
+,A,201,77,D,מין_וגיל,colony_page,book
+,A,201,77,E,זמן_במקום,colony_page,book
+,A,201,77,F,זמן_בארץ,colony_page,book
+,A,201,77,G,שפת_דיבור,colony_page,book
+,A,201,77,H,ארץ_לידה,colony_page,book
+,A,201,77,I,ארץ_מוצא,colony_page,book
+,A,201,77,J,פרנסות,colony_page,book
+,A,203,79,A,עדות,colony_page,book
+,A,203,79,B,גודל_בתי_אב,colony_page,book
+,A,203,79,C,מצב_משפחתי,colony_page,book
+,A,203,79,D,מין_וגיל,colony_page,book
+,A,203,79,E,זמן_במקום,colony_page,book
+,A,203,79,F,זמן_בארץ,colony_page,book
+,A,203,79,G,שפת_דיבור,colony_page,book
+,A,203,79,H,ארץ_לידה,colony_page,book
+,A,203,79,I,ארץ_מוצא,colony_page,book
+,A,203,79,J,פרנסות,colony_page,book
+,A,205,81,A,עדות,colony_page,book
+,A,205,81,B,גודל_בתי_אב,colony_page,book
+,A,205,81,C,מצב_משפחתי,colony_page,book
+,A,205,81,D,מין_וגיל,colony_page,book
+,A,205,81,E,זמן_במקום,colony_page,book
+,A,205,81,F,זמן_בארץ,colony_page,book
+,A,205,81,G,שפת_דיבור,colony_page,book
+,A,205,81,H,ארץ_לידה,colony_page,book
+,A,205,81,I,ארץ_מוצא,colony_page,book
+,A,205,81,J,פרנסות,colony_page,book
+,A,207,83,A,עדות,colony_page,book
+,A,207,83,B,גודל_בתי_אב,colony_page,book
+,A,207,83,C,מצב_משפחתי,colony_page,book
+,A,207,83,D,מין_וגיל,colony_page,book
+,A,207,83,E,זמן_במקום,colony_page,book
+,A,207,83,F,זמן_בארץ,colony_page,book
+,A,207,83,G,שפת_דיבור,colony_page,book
+,A,207,83,H,ארץ_לידה,colony_page,book
+,A,207,83,I,ארץ_מוצא,colony_page,book
+,A,207,83,J,פרנסות,colony_page,book
+,A,209,85,A,עדות,colony_page,book
+,A,209,85,B,גודל_בתי_אב,colony_page,book
+,A,209,85,C,מצב_משפחתי,colony_page,book
+,A,209,85,D,מין_וגיל,colony_page,book
+,A,209,85,E,זמן_במקום,colony_page,book
+,A,209,85,F,זמן_בארץ,colony_page,book
+,A,209,85,G,שפת_דיבור,colony_page,book
+,A,209,85,H,ארץ_לידה,colony_page,book
+,A,209,85,I,ארץ_מוצא,colony_page,book
+,A,209,85,J,פרנסות,colony_page,book
+,A,211,87,A,עדות,colony_page,book
+,A,211,87,B,גודל_בתי_אב,colony_page,book
+,A,211,87,C,מצב_משפחתי,colony_page,book
+,A,211,87,D,מין_וגיל,colony_page,book
+,A,211,87,E,זמן_במקום,colony_page,book
+,A,211,87,F,זמן_בארץ,colony_page,book
+,A,211,87,G,שפת_דיבור,colony_page,book
+,A,211,87,H,ארץ_לידה,colony_page,book
+,A,211,87,I,ארץ_מוצא,colony_page,book
+,A,211,87,J,פרנסות,colony_page,book
+,B,48,41,A,עדות,colony_page,book
+,B,48,41,B,גודל_בתי_אב,colony_page,book
+,B,48,41,C,מצב_משפחתי,colony_page,book
+,B,48,41,D,מין_וגיל,colony_page,book
+,B,48,41,E,זמן_במקום,colony_page,book
+,B,48,41,F,זמן_בארץ,colony_page,book
+,B,48,41,G,שפת_דיבור,colony_page,book
+,B,48,41,H,ארץ_לידה,colony_page,book
+,B,48,41,I,ארץ_מוצא,colony_page,book
+,B,48,41,J,פרנסות,colony_page,book
+,B,49,,A,עדות,colony_page,book
+,B,49,,B,גודל_בתי_אב,colony_page,book
+,B,49,,C,מצב_משפחתי,colony_page,book
+,B,49,,D,מין_וגיל,colony_page,book
+,B,49,,E,זמן_במקום,colony_page,book
+,B,49,,F,זמן_בארץ,colony_page,book
+,B,49,,G,שפת_דיבור,colony_page,book
+,B,49,,H,ארץ_לידה,colony_page,book
+,B,49,,I,ארץ_מוצא,colony_page,book
+,B,49,,J,פרנסות,colony_page,book
+,B,50,43,A,עדות,colony_page,book
+,B,50,43,B,גודל_בתי_אב,colony_page,book
+,B,50,43,C,מצב_משפחתי,colony_page,book
+,B,50,43,D,מין_וגיל,colony_page,book
+,B,50,43,E,זמן_במקום,colony_page,book
+,B,50,43,F,זמן_בארץ,colony_page,book
+,B,50,43,G,שפת_דיבור,colony_page,book
+,B,50,43,H,ארץ_לידה,colony_page,book
+,B,50,43,I,ארץ_מוצא,colony_page,book
+,B,50,43,J,פרנסות,colony_page,book
+,B,51,44,A,עדות,colony_page,book
+,B,51,44,B,גודל_בתי_אב,colony_page,book
+,B,51,44,C,מצב_משפחתי,colony_page,book
+,B,51,44,D,מין_וגיל,colony_page,book
+,B,51,44,E,זמן_במקום,colony_page,book
+,B,51,44,F,זמן_בארץ,colony_page,book
+,B,51,44,G,שפת_דיבור,colony_page,book
+,B,51,44,H,ארץ_לידה,colony_page,book
+,B,51,44,I,ארץ_מוצא,colony_page,book
+,B,51,44,J,פרנסות,colony_page,book
+,B,52,45,A,עדות,colony_page,book
+,B,52,45,B,גודל_בתי_אב,colony_page,book
+,B,52,45,C,מצב_משפחתי,colony_page,book
+,B,52,45,D,מין_וגיל,colony_page,book
+,B,52,45,E,זמן_במקום,colony_page,book
+,B,52,45,F,זמן_בארץ,colony_page,book
+,B,52,45,G,שפת_דיבור,colony_page,book
+,B,52,45,H,ארץ_לידה,colony_page,book
+,B,52,45,I,ארץ_מוצא,colony_page,book
+,B,52,45,J,פרנסות,colony_page,book
+,B,53,46,A,עדות,colony_page,book
+,B,53,46,B,גודל_בתי_אב,colony_page,book
+,B,53,46,C,מצב_משפחתי,colony_page,book
+,B,53,46,D,מין_וגיל,colony_page,book
+,B,53,46,E,זמן_במקום,colony_page,book
+,B,53,46,F,זמן_בארץ,colony_page,book
+,B,53,46,G,שפת_דיבור,colony_page,book
+,B,53,46,H,ארץ_לידה,colony_page,book
+,B,53,46,I,ארץ_מוצא,colony_page,book
+,B,53,46,J,פרנסות,colony_page,book
+,B,54,47,A,עדות,colony_page,book
+,B,54,47,B,גודל_בתי_אב,colony_page,book
+,B,54,47,C,מצב_משפחתי,colony_page,book
+,B,54,47,D,מין_וגיל,colony_page,book
+,B,54,47,E,זמן_במקום,colony_page,book
+,B,54,47,F,זמן_בארץ,colony_page,book
+,B,54,47,G,שפת_דיבור,colony_page,book
+,B,54,47,H,ארץ_לידה,colony_page,book
+,B,54,47,I,ארץ_מוצא,colony_page,book
+,B,54,47,J,פרנסות,colony_page,book
+,B,65,58,A,עדות,colony_page,book
+,B,65,58,B,גודל_בתי_אב,colony_page,book
+,B,65,58,C,מצב_משפחתי,colony_page,book
+,B,65,58,D,מין_וגיל,colony_page,book
+,B,65,58,E,זמן_במקום,colony_page,book
+,B,65,58,F,זמן_בארץ,colony_page,book
+,B,65,58,G,שפת_דיבור,colony_page,book
+,B,65,58,H,ארץ_לידה,colony_page,book
+,B,65,58,I,ארץ_מוצא,colony_page,book
+,B,65,58,J,פרנסות,colony_page,book
+,B,66,59,A,עדות,colony_page,book
+,B,66,59,B,גודל_בתי_אב,colony_page,book
+,B,66,59,C,מצב_משפחתי,colony_page,book
+,B,66,59,D,מין_וגיל,colony_page,book
+,B,66,59,E,זמן_במקום,colony_page,book
+,B,66,59,F,זמן_בארץ,colony_page,book
+,B,66,59,G,שפת_דיבור,colony_page,book
+,B,66,59,H,ארץ_לידה,colony_page,book
+,B,66,59,I,ארץ_מוצא,colony_page,book
+,B,66,59,J,פרנסות,colony_page,book
+,B,67,,A,עדות,colony_page,book
+,B,67,,B,גודל_בתי_אב,colony_page,book
+,B,67,,C,מצב_משפחתי,colony_page,book
+,B,67,,D,מין_וגיל,colony_page,book
+,B,67,,E,זמן_במקום,colony_page,book
+,B,67,,F,זמן_בארץ,colony_page,book
+,B,67,,G,שפת_דיבור,colony_page,book
+,B,67,,H,ארץ_לידה,colony_page,book
+,B,67,,I,ארץ_מוצא,colony_page,book
+,B,67,,J,פרנסות,colony_page,book
+,B,68,61,A,עדות,colony_page,book
+,B,68,61,B,גודל_בתי_אב,colony_page,book
+,B,68,61,C,מצב_משפחתי,colony_page,book
+,B,68,61,D,מין_וגיל,colony_page,book
+,B,68,61,E,זמן_במקום,colony_page,book
+,B,68,61,F,זמן_בארץ,colony_page,book
+,B,68,61,G,שפת_דיבור,colony_page,book
+,B,68,61,H,ארץ_לידה,colony_page,book
+,B,68,61,I,ארץ_מוצא,colony_page,book
+,B,68,61,J,פרנסות,colony_page,book
+,B,69,62,A,עדות,colony_page,book
+,B,69,62,B,גודל_בתי_אב,colony_page,book
+,B,69,62,C,מצב_משפחתי,colony_page,book
+,B,69,62,D,מין_וגיל,colony_page,book
+,B,69,62,E,זמן_במקום,colony_page,book
+,B,69,62,F,זמן_בארץ,colony_page,book
+,B,69,62,G,שפת_דיבור,colony_page,book
+,B,69,62,H,ארץ_לידה,colony_page,book
+,B,69,62,I,ארץ_מוצא,colony_page,book
+,B,69,62,J,פרנסות,colony_page,book
+,B,70,63,A,עדות,colony_page,book
+,B,70,63,B,גודל_בתי_אב,colony_page,book
+,B,70,63,C,מצב_משפחתי,colony_page,book
+,B,70,63,D,מין_וגיל,colony_page,book
+,B,70,63,E,זמן_במקום,colony_page,book
+,B,70,63,F,זמן_בארץ,colony_page,book
+,B,70,63,G,שפת_דיבור,colony_page,book
+,B,70,63,H,ארץ_לידה,colony_page,book
+,B,70,63,I,ארץ_מוצא,colony_page,book
+,B,70,63,J,פרנסות,colony_page,book
+,B,71,64,A,עדות,colony_page,book
+,B,71,64,B,גודל_בתי_אב,colony_page,book
+,B,71,64,C,מצב_משפחתי,colony_page,book
+,B,71,64,D,מין_וגיל,colony_page,book
+,B,71,64,E,זמן_במקום,colony_page,book
+,B,71,64,F,זמן_בארץ,colony_page,book
+,B,71,64,G,שפת_דיבור,colony_page,book
+,B,71,64,H,ארץ_לידה,colony_page,book
+,B,71,64,I,ארץ_מוצא,colony_page,book
+,B,71,64,J,פרנסות,colony_page,book
+,B,72,65,A,עדות,colony_page,book
+,B,72,65,B,גודל_בתי_אב,colony_page,book
+,B,72,65,C,מצב_משפחתי,colony_page,book
+,B,72,65,D,מין_וגיל,colony_page,book
+,B,72,65,E,זמן_במקום,colony_page,book
+,B,72,65,F,זמן_בארץ,colony_page,book
+,B,72,65,G,שפת_דיבור,colony_page,book
+,B,72,65,H,ארץ_לידה,colony_page,book
+,B,72,65,I,ארץ_מוצא,colony_page,book
+,B,72,65,J,פרנסות,colony_page,book
+,B,73,66,A,עדות,colony_page,book
+,B,73,66,B,גודל_בתי_אב,colony_page,book
+,B,73,66,C,מצב_משפחתי,colony_page,book
+,B,73,66,D,מין_וגיל,colony_page,book
+,B,73,66,E,זמן_במקום,colony_page,book
+,B,73,66,F,זמן_בארץ,colony_page,book
+,B,73,66,G,שפת_דיבור,colony_page,book
+,B,73,66,H,ארץ_לידה,colony_page,book
+,B,73,66,I,ארץ_מוצא,colony_page,book
+,B,73,66,J,פרנסות,colony_page,book
+,B,74,67,A,עדות,colony_page,book
+,B,74,67,B,גודל_בתי_אב,colony_page,book
+,B,74,67,C,מצב_משפחתי,colony_page,book
+,B,74,67,D,מין_וגיל,colony_page,book
+,B,74,67,E,זמן_במקום,colony_page,book
+,B,74,67,F,זמן_בארץ,colony_page,book
+,B,74,67,G,שפת_דיבור,colony_page,book
+,B,74,67,H,ארץ_לידה,colony_page,book
+,B,74,67,I,ארץ_מוצא,colony_page,book
+,B,74,67,J,פרנסות,colony_page,book
+,B,75,68,A,עדות,colony_page,book
+,B,75,68,B,גודל_בתי_אב,colony_page,book
+,B,75,68,C,מצב_משפחתי,colony_page,book
+,B,75,68,D,מין_וגיל,colony_page,book
+,B,75,68,E,זמן_במקום,colony_page,book
+,B,75,68,F,זמן_בארץ,colony_page,book
+,B,75,68,G,שפת_דיבור,colony_page,book
+,B,75,68,H,ארץ_לידה,colony_page,book
+,B,75,68,I,ארץ_מוצא,colony_page,book
+,B,75,68,J,פרנסות,colony_page,book
+,B,76,69,A,עדות,colony_page,book
+,B,76,69,B,גודל_בתי_אב,colony_page,book
+,B,76,69,C,מצב_משפחתי,colony_page,book
+,B,76,69,D,מין_וגיל,colony_page,book
+,B,76,69,E,זמן_במקום,colony_page,book
+,B,76,69,F,זמן_בארץ,colony_page,book
+,B,76,69,G,שפת_דיבור,colony_page,book
+,B,76,69,H,ארץ_לידה,colony_page,book
+,B,76,69,I,ארץ_מוצא,colony_page,book
+,B,76,69,J,פרנסות,colony_page,book
+,B,77,70,A,עדות,colony_page,book
+,B,77,70,B,גודל_בתי_אב,colony_page,book
+,B,77,70,C,מצב_משפחתי,colony_page,book
+,B,77,70,D,מין_וגיל,colony_page,book
+,B,77,70,E,זמן_במקום,colony_page,book
+,B,77,70,F,זמן_בארץ,colony_page,book
+,B,77,70,G,שפת_דיבור,colony_page,book
+,B,77,70,H,ארץ_לידה,colony_page,book
+,B,77,70,I,ארץ_מוצא,colony_page,book
+,B,77,70,J,פרנסות,colony_page,book
+,B,88,,A,עדות,colony_page,book
+,B,88,,B,גודל_בתי_אב,colony_page,book
+,B,88,,C,מצב_משפחתי,colony_page,book
+,B,88,,D,מין_וגיל,colony_page,book
+,B,88,,E,זמן_במקום,colony_page,book
+,B,88,,F,זמן_בארץ,colony_page,book
+,B,88,,G,שפת_דיבור,colony_page,book
+,B,88,,H,ארץ_לידה,colony_page,book
+,B,88,,I,ארץ_מוצא,colony_page,book
+,B,88,,J,פרנסות,colony_page,book
+,B,89,83,A,עדות,colony_page,book
+,B,89,83,B,גודל_בתי_אב,colony_page,book
+,B,89,83,C,מצב_משפחתי,colony_page,book
+,B,89,83,D,מין_וגיל,colony_page,book
+,B,89,83,E,זמן_במקום,colony_page,book
+,B,89,83,F,זמן_בארץ,colony_page,book
+,B,89,83,G,שפת_דיבור,colony_page,book
+,B,89,83,H,ארץ_לידה,colony_page,book
+,B,89,83,I,ארץ_מוצא,colony_page,book
+,B,89,83,J,פרנסות,colony_page,book
+,B,90,84,A,עדות,colony_page,book
+,B,90,84,B,גודל_בתי_אב,colony_page,book
+,B,90,84,C,מצב_משפחתי,colony_page,book
+,B,90,84,D,מין_וגיל,colony_page,book
+,B,90,84,E,זמן_במקום,colony_page,book
+,B,90,84,F,זמן_בארץ,colony_page,book
+,B,90,84,G,שפת_דיבור,colony_page,book
+,B,90,84,H,ארץ_לידה,colony_page,book
+,B,90,84,I,ארץ_מוצא,colony_page,book
+,B,90,84,J,פרנסות,colony_page,book
+,B,91,85,A,עדות,colony_page,book
+,B,91,85,B,גודל_בתי_אב,colony_page,book
+,B,91,85,C,מצב_משפחתי,colony_page,book
+,B,91,85,D,מין_וגיל,colony_page,book
+,B,91,85,E,זמן_במקום,colony_page,book
+,B,91,85,F,זמן_בארץ,colony_page,book
+,B,91,85,G,שפת_דיבור,colony_page,book
+,B,91,85,H,ארץ_לידה,colony_page,book
+,B,91,85,I,ארץ_מוצא,colony_page,book
+,B,91,85,J,פרנסות,colony_page,book
+,B,92,86,A,עדות,colony_page,book
+,B,92,86,B,גודל_בתי_אב,colony_page,book
+,B,92,86,C,מצב_משפחתי,colony_page,book
+,B,92,86,D,מין_וגיל,colony_page,book
+,B,92,86,E,זמן_במקום,colony_page,book
+,B,92,86,F,זמן_בארץ,colony_page,book
+,B,92,86,G,שפת_דיבור,colony_page,book
+,B,92,86,H,ארץ_לידה,colony_page,book
+,B,92,86,I,ארץ_מוצא,colony_page,book
+,B,92,86,J,פרנסות,colony_page,book
+,B,93,87,A,עדות,colony_page,book
+,B,93,87,B,גודל_בתי_אב,colony_page,book
+,B,93,87,C,מצב_משפחתי,colony_page,book
+,B,93,87,D,מין_וגיל,colony_page,book
+,B,93,87,E,זמן_במקום,colony_page,book
+,B,93,87,F,זמן_בארץ,colony_page,book
+,B,93,87,G,שפת_דיבור,colony_page,book
+,B,93,87,H,ארץ_לידה,colony_page,book
+,B,93,87,I,ארץ_מוצא,colony_page,book
+,B,93,87,J,פרנסות,colony_page,book
+,B,94,88,A,עדות,colony_page,book
+,B,94,88,B,גודל_בתי_אב,colony_page,book
+,B,94,88,C,מצב_משפחתי,colony_page,book
+,B,94,88,D,מין_וגיל,colony_page,book
+,B,94,88,E,זמן_במקום,colony_page,book
+,B,94,88,F,זמן_בארץ,colony_page,book
+,B,94,88,G,שפת_דיבור,colony_page,book
+,B,94,88,H,ארץ_לידה,colony_page,book
+,B,94,88,I,ארץ_מוצא,colony_page,book
+,B,94,88,J,פרנסות,colony_page,book
+,B,95,89,A,עדות,colony_page,book
+,B,95,89,B,גודל_בתי_אב,colony_page,book
+,B,95,89,C,מצב_משפחתי,colony_page,book
+,B,95,89,D,מין_וגיל,colony_page,book
+,B,95,89,E,זמן_במקום,colony_page,book
+,B,95,89,F,זמן_בארץ,colony_page,book
+,B,95,89,G,שפת_דיבור,colony_page,book
+,B,95,89,H,ארץ_לידה,colony_page,book
+,B,95,89,I,ארץ_מוצא,colony_page,book
+,B,95,89,J,פרנסות,colony_page,book
+,B,96,90,A,עדות,colony_page,book
+,B,96,90,B,גודל_בתי_אב,colony_page,book
+,B,96,90,C,מצב_משפחתי,colony_page,book
+,B,96,90,D,מין_וגיל,colony_page,book
+,B,96,90,E,זמן_במקום,colony_page,book
+,B,96,90,F,זמן_בארץ,colony_page,book
+,B,96,90,G,שפת_דיבור,colony_page,book
+,B,96,90,H,ארץ_לידה,colony_page,book
+,B,96,90,I,ארץ_מוצא,colony_page,book
+,B,96,90,J,פרנסות,colony_page,book
+,B,97,91,A,עדות,colony_page,book
+,B,97,91,B,גודל_בתי_אב,colony_page,book
+,B,97,91,C,מצב_משפחתי,colony_page,book
+,B,97,91,D,מין_וגיל,colony_page,book
+,B,97,91,E,זמן_במקום,colony_page,book
+,B,97,91,F,זמן_בארץ,colony_page,book
+,B,97,91,G,שפת_דיבור,colony_page,book
+,B,97,91,H,ארץ_לידה,colony_page,book
+,B,97,91,I,ארץ_מוצא,colony_page,book
+,B,97,91,J,פרנסות,colony_page,book
+A-ENTRY,A,234,110,V,בני מושבות-יהודה (עם גולי יפו) וחברון.,entry,book
+A-ENTRY,A,235,111,V,בני מושבות יהודה (בלי הגולים).,entry,book
+A-ENTRY,A,236,114,V,תושבי חברון,entry,book
+A-ENTRY,A,237,,U,סדור הספירה,entry,book
+A-ENTRY,A,237,,U,תקון טעויות,entry,book
+A-HEBRON,A,158,34,A,העדות,city,book
+A-HEBRON,A,158,34,P,הכוללים,city,book
+A-HEBRON,A,158,34,S,מספר יהודי חברון בשנים קודמות (מתוך הטקסט),city,book
+A-HEBRON,A,159,35,B,גודל בתי-האב,city,book
+A-HEBRON,A,159,35,C,המצב המשפחתי של ראשי בתי-האב,city,book
+A-HEBRON,A,159,35,D,הגיל והמין,city,book
+A-HEBRON,A,159,35,G,שפת-הדבור,city,book
+A-HEBRON,A,160,36,E,זמן הישיבה במקום,city,book
+A-HEBRON,A,160,36,F,זמן הישיבה בארץ,city,book
+A-HEBRON,A,160,36,H,ארץ המולדת,city,book
+A-HEBRON,A,161,37,J,פרנסות ראשי בתי-האב,city,book
+A-HEBRON,A,161,37,K,עבודת הבנים,city,book
+A-HEBRON,A,161,37,L,"פירוט סוגי הפרנסות בסדר א""ב",city,book
+A-JAFFA,A,147,23,R,"יהודי יפו לפי פנקסי-המזמינים של ועד המכלכלת, סיון תרע""ו (מתוך הטקסט)",city,book
+A-JAFFA,A,147,23,S,"יהודי יפו בשנת תרס""ה",city,book
+A-JAFFA,A,148,24,R,העדות,city,book
+A-JAFFA,A,149,25,B,גדל בתי-האב,city,book
+A-JAFFA,A,149,25,C,המצב המשפחתי של ראשי בתי-האב,city,book
+A-JAFFA,A,150,26,D,המין והגיל,city,book
+A-JAFFA,A,150,26,G,שפת-הדבור,city,book
+A-JAFFA,A,151,27,J,פרנסות אבות המשפחה,city,book
+A-JAFFA,A,152,28,L,פירוט סוגי הפרנסות בסדר אלפא-ביתי,city,book
+A-JAFFA,A,154,30,K,עבודת הבנים,city,book
+A-JAFFA,A,155,31,A,תל-אביב: העדות,city,book
+A-JAFFA,A,155,31,B,תל-אביב: גודל בתי-האב,city,book
+A-JAFFA,A,155,31,C,תל-אביב: המצב המשפחתי של ראשי בתי-האב,city,book
+A-JAFFA,A,155,31,D,תל-אביב: הגיל והמין,city,book
+A-JAFFA,A,155,31,E,זמן הישיבה בארץ ובמקום: ב. במקום (לפי שבי-הגולה),city,book
+A-JAFFA,A,155,31,E,זמן הישיבה במקום (לפי שבי-הגולה): סמנו את בואם ולידתם,city,book
+A-JAFFA,A,155,31,F,זמן הישיבה בארץ ובמקום: א. בארץ (לפי גולי-יפו ביהודה),city,book
+A-JAFFA,A,155,31,G,תל-אביב: שפת-הדבור,city,book
+A-JAFFA,A,155,31,H,ארץ-המולדת: הארץ שבה נולדו,city,book
+A-JAFFA,A,155,31,I,ארץ-המולדת: הארץ שממנה באו,city,book
+A-JAFFA,A,155,31,J,תל-אביב: פרנסות ראשי בתי-האב,city,book
+A-JAFFA,A,156,32,A,סך-הכל: העדות,city,book
+A-JAFFA,A,156,32,B,סך-הכל: גודל בתי-האב,city,book
+A-JAFFA,A,156,32,C,סך-הכל: המצב המשפחתי של ראשי בתי-האב,city,book
+A-JAFFA,A,156,32,D,סך-הכל: הגיל והמין,city,book
+A-JAFFA,A,156,32,G,סך-הכל: שפת-הדבור,city,book
+A-JAFFA,A,156,32,J,סך-הכל: פרנסות ראשי בתי-האב,city,book
+A-JERUSALEM,A,129,5,R,השכונות. א. זמן הוסדן,city,book
+A-JERUSALEM,A,129,5,R,השכונות. ב. סדרן הכמותי,city,book
+A-JERUSALEM,A,129,5,R,השכונות. ג. סדרן הגיאוגרפי,city,book
+A-JERUSALEM,A,130,6,R,הנפשות,city,book
+A-JERUSALEM,A,131,7,R,העדות,city,book
+A-JERUSALEM,A,132,8,A,"פירוט הרובריקה ""עדות שונות"". ב. לפי העדות",city,book
+A-JERUSALEM,A,132,8,A,"פירוט הרובריקה ""עדות שונות"". ב. לפי העדות (שכונות המגורים)",city,book
+A-JERUSALEM,A,132,8,P,יסוד הכוללים,city,book
+A-JERUSALEM,A,132,8,R,"פירוט הרובריקה ""עדות שונות"". א. לפי השכונות",city,book
+A-JERUSALEM,A,132,8,R,"פירוט הרובריקה ""עדות שונות"". א. לפי השכונות (עמודת העדות)",city,book
+A-JERUSALEM,A,133,9,R,הכוללים,city,book
+A-JERUSALEM,A,134,10,A,"(טבלה ללא מספר, פרק ז. בתי-האב) הבעלים בחו""ל ובצבא לפי העדה",city,book
+A-JERUSALEM,A,134,10,A,"חלוקת הרובריקה ""אי-מסומנים"" (טבלה 6) לפי העדות (מתוך הטקסט)",city,book
+A-JERUSALEM,A,134,10,P,"פירוט ""כוללי רוסיה ואוסטריה"". א. כוללי רוסיה",city,book
+A-JERUSALEM,A,134,10,P,"פירוט ""כוללי רוסיה ואוסטריה"". א. כוללי רוסיה (עמודת השכונות המיוחדות)",city,book
+A-JERUSALEM,A,134,10,P,"פירוט ""כוללי רוסיה ואוסטריה"". ב. כוללי אוסטריה",city,book
+A-JERUSALEM,A,134,10,P,"פירוט ""כוללי רוסיה ואוסטריה"". ב. כוללי אוסטריה (עמודת השכונות המיוחדות)",city,book
+A-JERUSALEM,A,134,10,Q,"פירוט ""הנתינים השונים"" שבטבלה 8 (מתוך הטקסט)",city,book
+A-JERUSALEM,A,135,11,R,הנתינות,city,book
+A-JERUSALEM,A,136,12,R,גודל בתי-האב,city,book
+A-JERUSALEM,A,137,13,B,בתי-האב שראשיהם — נקבות,city,book
+A-JERUSALEM,A,137,13,B,בתי-האב שראשיהם — נקבות (מראשי בתי-האב),city,book
+A-JERUSALEM,A,137,13,T,מספר בתי-האב לפי מספר ילדיהם מ-1 עד 18 שנה,city,book
+A-JERUSALEM,A,137,13,T,מספר בתי-האב לפי מספר ילדיהם מ-1 עד 18 שנה (סך הכל ילדים),city,book
+A-JERUSALEM,A,138,14,D,המין והגיל,city,book
+A-JERUSALEM,A,139,15,D,גיל הילדים (מ-1 עד 18 שנה) לפי העדות,city,book
+A-JERUSALEM,A,139,15,D,"פירוט ""למעלה מ-70"" לפי מדרגות הגיל (מתוך הטקסט)",city,book
+A-JERUSALEM,A,139,15,U,הזקנים המופלגים אשר עברו את גבול המאה (מתוך הטקסט),city,book
+A-JERUSALEM,A,139,15,U,"נשואי-הבוסר: גיל האב, גיל האם וגיל הילד (מתוך הטקסט)",city,book
+A-JERUSALEM,A,140,16,J,הפרנסות,city,book
+A-JERUSALEM,A,141,17,J,פרנסות ראשי בתי אב לעדותיהם,city,book
+A-JERUSALEM,A,141,17,K,עבודת הילדים,city,book
+A-JERUSALEM,A,142,18,L,"פירוט סוגי הפרנסות בסדר א""ב לפי העדות",city,book
+A-JERUSALEM,A,144,20,A,סך-הכל — העדות,city,book
+A-JERUSALEM,A,144,20,B,סך-הכל — גודל בתי-האב,city,book
+A-JERUSALEM,A,144,20,D,סך-הכל — המין והגיל,city,book
+A-JERUSALEM,A,144,20,J,סך-הכל — הפרנסות,city,book
+A-JERUSALEM,A,144,20,P,סך-הכל — הכוללים,city,book
+A-JERUSALEM,A,144,20,Q,סך-הכל — הנתינות,city,book
+A-JUDEA,A,167,43,A,סקירה כללית,chapter,book
+A-JUDEA,A,167,43,B,סקירה כללית,chapter,book
+A-JUDEA,A,167,43,C,סקירה כללית,chapter,book
+A-JUDEA,A,167,43,D,סקירה כללית,chapter,book
+A-JUDEA,A,167,43,E,סקירה כללית,chapter,book
+A-JUDEA,A,167,43,F,סקירה כללית,chapter,book
+A-JUDEA,A,167,43,G,סקירה כללית,chapter,book
+A-JUDEA,A,167,43,H,סקירה כללית,chapter,book
+A-JUDEA,A,167,43,I,סקירה כללית,chapter,book
+A-JUDEA,A,167,43,J,סקירה כללית,chapter,book
+A-JUDEA,A,168,44,A,העדות,chapter,book
+A-JUDEA,A,169,45,B,גדל בית-האב (בתי-האב שמספר נפשותיהם הוא),chapter,book
+A-JUDEA,A,169,45,C,המצב המשפחתי של ראשי בתי-האב,chapter,book
+A-JUDEA,A,170,46,D,המין והגיל,chapter,book
+A-JUDEA,A,170,46,G,שפת הדבור,chapter,book
+A-JUDEA,A,171,47,H,הארץ אשר בה נולדו,chapter,book
+A-JUDEA,A,171,47,I,הארץ אשר ממנה באו,chapter,book
+A-JUDEA,A,172,48,E,זמן הישיבה במקום,chapter,book
+A-JUDEA,A,172,48,F,זמן הישיבה בארץ,chapter,book
+A-JUDEA,A,174,50,J,פרנסות ראשי בתי-האב,chapter,book
+A-JUDEA,A,174,50,K,עבודת הבנים,chapter,book
+A-JUDEA,A,175,51,L,פירוט סוגי הפרנסות של ראשי בתי-האב,chapter,book
+A-JUDEA,A,176,52,K,פירוט עבודת הבנים,chapter,book
+A-SOUTH-TOWNS,A,164,40,A,לוד: הנשארים אחרי הגרוש (מתוך הטקסט),city,book
+A-SOUTH-TOWNS,A,164,40,A,עזה: יהודי עזה בעשר השנים האחרונות לפני המלחמה (מתוך הטקסט),city,book
+A-SOUTH-TOWNS,A,164,40,A,רמלה: בתי-האב והנפשות בזמן הספירה (מתוך הטקסט),city,book
+A-SOUTH-TOWNS,A,164,40,J,"עזה: הסוחרים, החנונים ובעלי המלאכה לפני המלחמה (מתוך הטקסט)",city,book
+A-SOUTH-TOWNS,A,164,40,S,"לוד: הקהלה בשנת תרע""ג (מתוך הטקסט)",city,book
+A-SOUTH-TOWNS,A,164,40,S,רמלה: הישוב היהודי בשנים קודמות (מתוך הטקסט),city,book
+A-WORKERS,A,222,98,A,העדות,chapter,book
+A-WORKERS,A,223,99,B,גודל בית-האב,chapter,book
+A-WORKERS,A,223,99,C,המצב המשפחתי של ראשי בתי-האב,chapter,book
+A-WORKERS,A,224,100,D,המין והגיל – כל בני-הבית,chapter,book
+A-WORKERS,A,224,100,D,המין והגיל – ראשי בתי-האב,chapter,book
+A-WORKERS,A,225,101,G,שפת הדבור – כל בני-הבית,chapter,book
+A-WORKERS,A,225,101,G,שפת-הדבור – ראשי בתי-האב,chapter,book
+A-WORKERS,A,226,102,H,ארץ-המולדת – כל בני-הבית,chapter,book
+A-WORKERS,A,226,102,H,ארץ-המולדת – ראשי בתי-האב,chapter,book
+A-WORKERS,A,227,103,F,זמן הישיבה בארץ – כל בני-הבית,chapter,book
+A-WORKERS,A,227,103,F,זמן הישיבה בארץ – ראשי בתי-האב,chapter,book
+A-WORKERS,A,228,104,E,זמן הישיבה במקום – כל בני-הבית,chapter,book
+A-WORKERS,A,228,104,E,זמן הישיבה במקום – ראשי בתי-האב,chapter,book
+A-WORKERS,A,229,105,M,מספר בתי-האב לפי מספר העובדים שבהם ביחס למספר הכללי של נפשותיהם,chapter,book
+A-WORKERS,A,230,106,K,עבודת בני הבית (נשים ובנים) וגילם,chapter,book
+A-WORKERS,A,231,107,A,סך-הכל — העדות,chapter,book
+A-WORKERS,A,231,107,B,סך-הכל — גודל בתי-האב,chapter,book
+A-WORKERS,A,231,107,C,סך-הכל — המצב המשפחתי,chapter,book
+A-WORKERS,A,231,107,D,סך-הכל — המין והגיל—כל בני-הבית,chapter,book
+A-WORKERS,A,231,107,D,סך-הכל — המין והגיל—ראשי בתי-האב,chapter,book
+A-WORKERS,A,231,107,G,סך-הכל — שפת הדבור—כל בני הבית,chapter,book
+A-WORKERS,A,231,107,G,סך-הכל — שפת הדבור—ראשי בתי האב,chapter,book
+A-WORKERS,A,231,107,U,סך-הכל — המושבות,chapter,book
+A-WORKERS,A,232,108,E,סך-הכל — זמן הישיבה במקום—כל בני-הבית,chapter,book
+A-WORKERS,A,232,108,E,סך-הכל — זמן הישיבה במקום—ראשי בתי-האב,chapter,book
+A-WORKERS,A,232,108,F,סך-הכל — זמן הישיבה בארץ—כל בני-הבית,chapter,book
+A-WORKERS,A,232,108,F,סך-הכל — זמן הישיבה בארץ—ראשי בתי-האב,chapter,book
+A-WORKERS,A,232,108,H,סך-הכל — ארץ המולדת—כל בני הבית,chapter,book
+A-WORKERS,A,232,108,H,סך-הכל — ארץ המולדת—ראשי בתי-האב,chapter,book
+A-WORKERS,A,232,108,I,סך-הכל — הארץ אשר ממנה באו—כל בני-הבית,chapter,book
+A-WORKERS,A,232,108,I,סך-הכל — הארץ אשר ממנה באו—ראשי בתי-האב,chapter,book
+A-YEMENITES,A,216,92,B,גודל בית-האב,chapter,book
+A-YEMENITES,A,216,92,C,המצב המשפחתי של ראשי בתי-האב,chapter,book
+A-YEMENITES,A,216,92,D,המין והגיל,chapter,book
+A-YEMENITES,A,216,92,G,שפת הדבור,chapter,book
+A-YEMENITES,A,217,93,F,זמן הישיבה בארץ,chapter,book
+A-YEMENITES,A,218,94,E,זמן הישיבה במקום,chapter,book
+A-YEMENITES,A,219,95,J,פרנסות ראשי בתי-האב,chapter,book
+A-YEMENITES,A,219,95,K,עבודת הבנים,chapter,book
+A-YEMENITES,A,219,95,L,"פירוט סוגי הפרנסות בסדר א""ב",chapter,book
+B-ENTRY,B,116,110,V,בני שומרון והגליל (הערים והמושבות).,entry,book
+B-ENTRY,B,117,111,V,בני ערי שומרון והגליל.,entry,book
+B-ENTRY,B,118,112,V,בני מושבות שומרון והגליל.,entry,book
+B-ENTRY,B,120,114,V,פירוט ילידי ארץ-ישראל. (טבלא 1.),entry,book
+B-ENTRY,B,121,,U,סדור הספירה.,entry,book
+B-HAIFA,B,10,3,S,יהודי חיפה בשנים הקודמות,city,book
+B-HAIFA,B,11,4,A,העדות,city,book
+B-HAIFA,B,11,4,B,גדל בתי-האב,city,book
+B-HAIFA,B,11,4,C,המצב המשפחתי של ראשי בתי-האב,city,book
+B-HAIFA,B,12,5,D,המין והגיל,city,book
+B-HAIFA,B,12,5,G,שפת הדבור,city,book
+B-HAIFA,B,12,5,H,הארץ שבה נולדו,city,book
+B-HAIFA,B,13,6,F,זמן הישיבה בארץ,city,book
+B-HAIFA,B,14,7,E,זמן הישיבה במקום,city,book
+B-HAIFA,B,15,8,J,פרנסות ראשי בתי-האב,city,book
+B-HAIFA,B,15,8,K,עבודת הבנים,city,book
+B-HAIFA,B,16,9,L,"פירוט סוגי הפרנסות בסדר א""ב",city,book
+B-HAIFA,B,9,2,A,"גולי יפו שנמצאו בחיפה בסוף תרע""ז לפי העדות (מתוך הטקסט)",city,book
+B-HAIFA,B,9,2,S,זמני העליה לחיפה לפי רשימות שבעל-פה (מתוך הטקסט),city,book
+B-HAIFA,B,9,2,S,מספר הבתים אשר ליהודים בחיפה לפי סדר הזמנים (מתוך הטקסט),city,book
+B-HAIFA,B,9,2,U,הישוב הנכרי בחיפה בבתי-אב (מתוך הטקסט),city,book
+B-LOWER-GALILEE,B,57,50,A,העדות,chapter,book
+B-LOWER-GALILEE,B,58,51,B,גודל בית-האב,chapter,book
+B-LOWER-GALILEE,B,58,51,C,המצב המשפחתי של ראשי בתי-האב,chapter,book
+B-LOWER-GALILEE,B,59,52,D,המין והגיל,chapter,book
+B-LOWER-GALILEE,B,59,52,G,שפת הדבור,chapter,book
+B-LOWER-GALILEE,B,60,53,H,הארץ שבה נולדו,chapter,book
+B-LOWER-GALILEE,B,60,53,I,הארץ שממנה באו,chapter,book
+B-LOWER-GALILEE,B,61,54,F,זמן הישיבה בארץ,chapter,book
+B-LOWER-GALILEE,B,62,55,E,זמן הישיבה במקום,chapter,book
+B-LOWER-GALILEE,B,63,56,J,פרנסות ראשי בתי-האב,chapter,book
+B-LOWER-GALILEE,B,63,56,K,עבודת הבנים,chapter,book
+B-LOWER-GALILEE,B,64,57,K,"פירוט עבודת הבנים בסדר א""ב",chapter,book
+B-LOWER-GALILEE,B,64,57,L,"פירוט סוגי הפרנסות של ראשי בתי-האב בסדר א""ב",chapter,book
+B-NORTH-TOWNS,B,34,28,J,צדון: בעלי האומנויות של היהודים (מתוך הטקסט),city,book
+B-NORTH-TOWNS,B,34,28,S,שפרעם — בתי-אב יהודים לפי השנים (מתוך הטקסט),city,book
+B-NORTH-TOWNS,B,34,28,U,"עכו: הישוב הנכרי בתר""ך וכיום (מתוך הטקסט)",city,book
+B-NORTH-TOWNS,B,35,29,S,שפרעם — מספר הנכרים (מתוך הטקסט),city,book
+B-NORTH-TOWNS,B,36,30,A,"עכו, א. בשנת תר""ך — העדות",city,book
+B-NORTH-TOWNS,B,36,30,A,"עכו, ב. בשנת תרע""ט — העדות",city,book
+B-NORTH-TOWNS,B,36,30,A,צדון — העדות,city,book
+B-NORTH-TOWNS,B,36,30,A,צור — העדות,city,book
+B-NORTH-TOWNS,B,36,30,B,"עכו, א. בשנת תר""ך — גדל בתי-האב",city,book
+B-NORTH-TOWNS,B,36,30,B,"עכו, ב. בשנת תרע""ט — גדל בתי-האב",city,book
+B-NORTH-TOWNS,B,36,30,B,צדון — גדל בתי-האב,city,book
+B-NORTH-TOWNS,B,36,30,B,צור — גדל בתי-האב,city,book
+B-NORTH-TOWNS,B,36,30,C,"עכו, ב. בשנת תרע""ט — המצב המשפחתי של ראשי בתי-אב",city,book
+B-NORTH-TOWNS,B,36,30,C,צדון — המצב המשפחתי של ראשי בתי-האב,city,book
+B-NORTH-TOWNS,B,36,30,C,צור — המצב המשפחתי של ראשי בתי-האב,city,book
+B-NORTH-TOWNS,B,36,30,D,"עכו, ב. בשנת תרע""ט — המין והגיל",city,book
+B-NORTH-TOWNS,B,36,30,D,צדון — המין והגיל,city,book
+B-NORTH-TOWNS,B,36,30,D,צור — המין והגיל,city,book
+B-NORTH-TOWNS,B,36,30,H,"עכו, א. בשנת תר""ך — הארץ שבה נולדו",city,book
+B-NORTH-TOWNS,B,36,30,J,"עכו, א. בשנת תר""ך — פרנסות ראשי בתי-אב",city,book
+B-NORTH-TOWNS,B,36,30,J,"עכו, ב. בשנת תרע""ט — פרנסות ראשי בתי-אב",city,book
+B-NORTH-TOWNS,B,36,30,J,צדון — פרנסות ראשי בתי-האב,city,book
+B-NORTH-TOWNS,B,36,30,J,צור — פרנסות ראשי בתי-האב,city,book
+B-NORTH-TOWNS,B,37,31,A,"בית-שאן, ב. העדות",city,book
+B-NORTH-TOWNS,B,37,31,B,"בית-שאן, א. גדל בתי-האב",city,book
+B-NORTH-TOWNS,B,37,31,C,"בית-שאן, ג. המצב המשפחתי של ראשי בתי-האב",city,book
+B-NORTH-TOWNS,B,37,31,D,"בית-שאן, ד. המין והגיל",city,book
+B-NORTH-TOWNS,B,37,31,E,"בית-שאן, ח. זמן הישיבה במקום",city,book
+B-NORTH-TOWNS,B,37,31,F,"בית-שאן, ז. זמן הישיבה בארץ",city,book
+B-NORTH-TOWNS,B,37,31,G,"בית-שאן, ה. שפת הדבור",city,book
+B-NORTH-TOWNS,B,37,31,H,"בית-שאן, ו. הארץ שבה נולדו",city,book
+B-NORTH-TOWNS,B,37,31,J,"בית-שאן, ט. פרנסות ראשי בתי-האב",city,book
+B-NORTH-TOWNS,B,37,31,K,"בית-שאן, י. עבודת הבנים",city,book
+B-NORTH-TOWNS,B,38,32,B,שכם (השומרונים) — גדל בתי-האב,city,book
+B-NORTH-TOWNS,B,38,32,C,שכם (השומרונים) — המצב המשפחתי של ראשי בתי-האב,city,book
+B-NORTH-TOWNS,B,38,32,D,שכם (השומרונים) — המין והגיל,city,book
+B-NORTH-TOWNS,B,38,32,J,שכם (השומרונים) — פרנסות ראשי בתי-האב,city,book
+B-SAFED,B,26,20,S,מספר יהודי צפת לפני המלחמה ובספירה (מתוך הטקסט),city,book
+B-SAFED,B,26,20,S,מקרי מות בעדה האשכנזית בצפת לפי השנים (מתוך הטקסט),city,book
+B-SAFED,B,26,20,U,הבתים בשכונת האשכנזים בצפת (מתוך הטקסט),city,book
+B-SAFED,B,26,20,U,הישוב הנכרי בצפת לפי מוכתרי הערבים (מתוך הטקסט),city,book
+B-SAFED,B,27,21,A,העדות,city,book
+B-SAFED,B,27,21,B,גודל בתי-האב,city,book
+B-SAFED,B,27,21,C,המצב המשפחתי של ראשי בתי-האב,city,book
+B-SAFED,B,27,21,P,הכוללים,city,book
+B-SAFED,B,28,22,D,המין והגיל,city,book
+B-SAFED,B,28,22,G,שפת הדבור,city,book
+B-SAFED,B,28,22,H,ארץ-המולדת,city,book
+B-SAFED,B,29,23,F,זמן הישיבה בארץ,city,book
+B-SAFED,B,30,24,E,זמן הישיבה במקום,city,book
+B-SAFED,B,31,25,J,פרנסות ראשי בתי-האב,city,book
+B-SAFED,B,31,25,K,עבודת הבנים,city,book
+B-SAFED,B,32,26,L,"פירוט סוגי הפרנסות בסדר א""ב",city,book
+B-SAMARIA,B,40,34,A,העדות,chapter,book
+B-SAMARIA,B,41,35,B,גדל בית-האב,chapter,book
+B-SAMARIA,B,41,35,C,המצב המשפחתי של ראשי בתי-האב,chapter,book
+B-SAMARIA,B,41,35,D,המין והגיל,chapter,book
+B-SAMARIA,B,42,36,G,שפת הדבור,chapter,book
+B-SAMARIA,B,42,36,H,הארץ שבה נולדו,chapter,book
+B-SAMARIA,B,42,36,I,הארץ שממנה באו,chapter,book
+B-SAMARIA,B,43,37,F,"זמן הישיבה בארץ (מודפס ""8."" בכותרת) - סעיף א. בני הבית",chapter,book
+B-SAMARIA,B,43,37,F,"זמן הישיבה בארץ (מודפס ""8."" בכותרת) - סעיפים ב. ההורים, ג. הבנים",chapter,book
+B-SAMARIA,B,44,38,E,זמן הישיבה במקום - סעיף א. בני הבית,chapter,book
+B-SAMARIA,B,44,38,E,"זמן הישיבה במקום - סעיפים ב. ההורים, ג. הבנים",chapter,book
+B-SAMARIA,B,45,39,J,פרנסות ראשי בתי-האב,chapter,book
+B-SAMARIA,B,45,39,K,עבודת הבנים,chapter,book
+B-SAMARIA,B,47,40,L,"פירוש סוגי הפרנסות בסדר א""ב",chapter,book
+B-TIBERIAS,B,18,12,P,הכוללים בטבריה לפי מספרי הממונים (מתוך הטקסט),city,book
+B-TIBERIAS,B,19,13,A,העדות,city,book
+B-TIBERIAS,B,19,13,B,גודל בתי-האב,city,book
+B-TIBERIAS,B,19,13,C,המצב המשפחתי של ראשי בתי-האב,city,book
+B-TIBERIAS,B,20,14,D,המין והגיל,city,book
+B-TIBERIAS,B,20,14,G,שפת הדבור,city,book
+B-TIBERIAS,B,20,14,H,הארץ שבה נולדו,city,book
+B-TIBERIAS,B,21,15,F,זמן הישיבה בארץ,city,book
+B-TIBERIAS,B,22,16,E,זמן הישיבה במקום,city,book
+B-TIBERIAS,B,23,17,J,פרנסות ראשי בתי-האב,city,book
+B-TIBERIAS,B,23,17,K,עבודת הבנים,city,book
+B-TIBERIAS,B,24,18,L,"פירוט סוגי הפרנסות בסדר א""ב",city,book
+B-UPPER-GALILEE,B,80,74,A,העדות,chapter,book
+B-UPPER-GALILEE,B,81,75,B,גדל בית-האב,chapter,book
+B-UPPER-GALILEE,B,81,75,C,המצב המשפחתי של ראשי בתי-האב,chapter,book
+B-UPPER-GALILEE,B,82,76,D,המין והגיל,chapter,book
+B-UPPER-GALILEE,B,82,76,G,שפת הדבור,chapter,book
+B-UPPER-GALILEE,B,83,77,H,הארץ שבה נולדו,chapter,book
+B-UPPER-GALILEE,B,83,77,I,הארץ שממנה באו,chapter,book
+B-UPPER-GALILEE,B,84,78,F,זמן הישיבה בארץ,chapter,book
+B-UPPER-GALILEE,B,85,79,E,זמן הישיבה במקום,chapter,book
+B-UPPER-GALILEE,B,86,80,J,פרנסות ראשי בתי-האב,chapter,book
+B-UPPER-GALILEE,B,86,80,K,עבודת הבנים,chapter,book
+B-UPPER-GALILEE,B,87,81,L,"פירוט סוגי הפרנסות בסדר א""ב",chapter,book
+B-WORKERS,B,106,100,A,העדות,chapter,book
+B-WORKERS,B,107,101,B,גדל בתי-האב,chapter,book
+B-WORKERS,B,107,101,C,המצב המשפחתי של ראשי בתי-האב,chapter,book
+B-WORKERS,B,108,102,D,המין והגיל - כל בני-הבית,chapter,book
+B-WORKERS,B,108,102,D,המין והגיל - ראשי בתי-האב,chapter,book
+B-WORKERS,B,109,103,G,שפת הדבור - כל בני-הבית,chapter,book
+B-WORKERS,B,109,103,G,שפת הדבור - ראשי בתי-האב,chapter,book
+B-WORKERS,B,110,104,H,ארץ-המולדת - כל בני-הבית,chapter,book
+B-WORKERS,B,110,104,H,ארץ-המולדת ראשי בתי-האב,chapter,book
+B-WORKERS,B,111,105,F,זמן הישיבה בארץ – כל בני-הבית,chapter,book
+B-WORKERS,B,111,105,F,זמן הישיבה בארץ – ראשי בתי-האב,chapter,book
+B-WORKERS,B,112,106,E,זמן הישיבה במקום – כל בני-הבית,chapter,book
+B-WORKERS,B,112,106,E,זמן הישיבה במקום – ראשי בתי-האב,chapter,book
+B-WORKERS,B,113,107,K,עבודת בני-הבית (נשים ובנים) וגילם – הבנים העובדים – לפי הגיל,chapter,book
+B-WORKERS,B,113,107,K,עבודת בני-הבית (נשים ובנים) וגילם – הבנים העובדים – לפי העבודה,chapter,book
+B-WORKERS,B,113,107,K,עבודת בני-הבית (נשים ובנים) וגילם – הבנים העובדים – סך-הכל / כל הבנים – סך-הכל,chapter,book
+B-WORKERS,B,113,107,K,עבודת בני-הבית (נשים ובנים) וגילם – הנשים העובדות – לפי הגיל,chapter,book
+B-WORKERS,B,113,107,K,עבודת בני-הבית (נשים ובנים) וגילם – הנשים העובדות – לפי העבודה,chapter,book
+B-WORKERS,B,113,107,K,עבודת בני-הבית (נשים ובנים) וגילם – כל הבנים – העובדים ושאר הבנים,chapter,book
+B-WORKERS,B,113,107,M,מספר בתי-האב לפי מספר העובדים שבהם ביחס למספר הכללי של נפשותיהם,chapter,book
+B-WORKERS,B,114,108,A,סך-הכל — העדות,chapter,book
+B-WORKERS,B,114,108,B,סך-הכל — גדל בתי-האב,chapter,book
+B-WORKERS,B,114,108,C,סך-הכל — המצב המשפחתי של ראשי בתי-האב,chapter,book
+B-WORKERS,B,114,108,D,סך-הכל — המין והגיל—כל בני הבית,chapter,book
+B-WORKERS,B,114,108,D,סך-הכל — המין והגיל—ראשי בתי-האב,chapter,book
+B-WORKERS,B,114,108,E,סך-הכל — זמן הישיבה במקום,chapter,book
+B-WORKERS,B,114,108,F,סך-הכל — זמן הישיבה בארץ,chapter,book
+B-WORKERS,B,114,108,G,סך-הכל — שפת הדבור,chapter,book
+B-WORKERS,B,114,108,H,סך-הכל — ארץ המולדת,chapter,book
+B-WORKERS,B,114,108,U,סך-הכל — המושבות,chapter,book
+B-YEMENITES,B,100,94,B,גודל בית-האב,chapter,book
+B-YEMENITES,B,100,94,C,המצב המשפחתי של ראשי בתי-האב,chapter,book
+B-YEMENITES,B,100,94,D,המין והגיל,chapter,book
+B-YEMENITES,B,100,94,G,שפת הדבור,chapter,book
+B-YEMENITES,B,101,95,F,זמן הישיבה בארץ,chapter,book
+B-YEMENITES,B,102,96,E,זמן הישיבה במקום,chapter,book
+B-YEMENITES,B,103,97,J,פרנסות ראשי בתי-האב,chapter,book
+B-YEMENITES,B,103,97,K,עבודת הבנים,chapter,book
+B-YEMENITES,B,103,97,L,"פירוט סוגי הפרנסות בסדר א""ב",chapter,book
+B-YEMENITES,B,104,98,B,סך-הכל — גדל בתי-האב,chapter,book
+B-YEMENITES,B,104,98,C,סך-הכל — המצב המשפחתי של ראשי בתי-האב,chapter,book
+B-YEMENITES,B,104,98,D,סך-הכל — המין והגיל,chapter,book
+B-YEMENITES,B,104,98,E,סך-הכל — זמן הישיבה במקום,chapter,book
+B-YEMENITES,B,104,98,F,סך-הכל — זמן הישיבה בארץ,chapter,book
+B-YEMENITES,B,104,98,G,סך-הכל — שפת הדבור,chapter,book
+B-YEMENITES,B,104,98,J,סך-הכל — פרנסות ראשי בתי-האב,chapter,book
+B-YEMENITES,B,104,98,U,סך-הכל — המושבות,chapter,book

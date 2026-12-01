@@ -1,0 +1,51 @@
+# GitHub Pages deployment. Settings > Pages > Source: "GitHub Actions".
+# The committed data/ (built locally from the pipeline, see docs/UPDATE_he.md) is validated, exported to
+# site/data/ and deployed. Nothing outside this repository is needed.
+name: Deploy site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/test_build.py
+      - run: python build/validate_db.py data --strict
+      - run: python tests/test_questions.py
+      - run: python build/export_site.py
+      - run: python tests/test_site.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --experimental-default-type=module tests/test_atlas.mjs
+      - run: node --experimental-default-type=module tests/test_scopes.mjs
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: node --experimental-default-type=module tests/test_basemaps.mjs
+      - run: node --experimental-default-type=module tests/test_portals.mjs
+      - run: python tests/test_browser_v34.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

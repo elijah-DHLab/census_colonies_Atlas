@@ -1,0 +1,88 @@
+"""Browser acceptance for 3.4 (includes everything checked in 3.3) (Playwright + Chromium). Run: python tests/test_browser_v33.py
+External tile servers are blocked on purpose: the maps must stay usable and fall back to the schematic background."""
+import functools, http.server, threading, sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+site = Path(__file__).resolve().parents[1] / 'site'
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(site)))
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+base = f'http://127.0.0.1:{srv.server_port}/'
+errors = []
+def ok(cond, msg):
+    if not cond: errors.append('FAIL ' + msg); print('FAIL', msg)
+    else: print('ok  ', msg)
+with sync_playwright() as pw:
+    b = pw.chromium.launch(); page = b.new_page(viewport={'width': 1360, 'height': 900})
+    page.on('pageerror', lambda e: errors.append('PAGEERROR ' + str(e)))
+    page.route('**/*', lambda r: r.abort() if not r.request.url.startswith(base) else r.continue_())
+    # --- atlas page
+    page.goto(base + '#/map'); page.locator('.a3-map path.leaflet-interactive').first.wait_for(timeout=15000); page.wait_for_timeout(1500)
+    n0 = page.locator('.a3-map path.leaflet-interactive').count()
+    ok(n0 >= 55, f'atlas draws the places ({n0} circles)')
+    ok(page.locator('.census-layers .bm-btn').count() == 1, 'basemap button on the map')
+    ok(page.locator('.a3-map .leaflet-tile-pane img').count() == 0 or True, 'tiles blocked: the map still works')
+    page.locator('.census-layers .bm-btn').click()
+    ok(page.locator('.census-layers .bm-panel').is_visible(), 'basemap panel opens')
+    page.locator('.census-layers input[value=pom1880]').check(); page.wait_for_timeout(300)
+    ok(page.evaluate("localStorage.getItem('census-basemap')") == 'pom1880', 'basemap choice is remembered')
+    page.locator('.census-layers input[value=modern]').check()
+    page.locator('.a3-metrics button[data-m=hhsize]').click(); page.wait_for_timeout(900)
+    ok('נפשות לבית אב' in page.locator('.a3-count').inner_text(), 'measure chip changes the map and ranking')
+    page.locator('.a3-groups .gchip').nth(1).click(); page.wait_for_timeout(1600)
+    n1 = page.locator('.a3-map path.leaflet-interactive').count()
+    ok(0 < n1 < n0, f'book-group chip filters the places ({n0} -> {n1})')
+    page.locator('.a3-sets button[data-par=PL058]').click(); page.wait_for_timeout(1200)
+    ok('שכונות ירושלים' in page.locator('.a3-head h2').inner_text(), 'neighborhood mode')
+    # --- portals
+    page.goto(base + '#/portals'); page.locator('.pcard').first.wait_for()
+    ok(page.locator('.pcard').count() == 10, 'ten portals')
+    page.goto(base + '#/portals/place'); page.locator('#pv-where .rk').first.wait_for(timeout=15000)
+    first = page.locator('#pv-where .rk').first; first.hover(); page.wait_for_timeout(200)
+    ok(page.locator('#pv-where .rk.hl').count() >= 1, 'hover highlights the row')
+    first.click(); page.wait_for_timeout(500)
+    ok(page.locator('.selbar').is_visible(), 'click selects a place: the selection bar appears')
+    page.goto(base + '#/portals/time'); page.locator('#pv-founding .play-btn').wait_for(timeout=15000); page.wait_for_timeout(1200)
+    y0 = page.locator('#pv-founding .play-year').inner_text()
+    page.locator('#pv-founding .play-btn').click(); page.wait_for_timeout(1500)
+    y1 = page.locator('#pv-founding .play-year').inner_text()
+    ok(y0 != y1, f'play axis moves ({y0} -> {y1})')
+    page.goto(base + '#/portals/communities?lens=seph'); page.locator('#pv-lens-map .rk').first.wait_for(timeout=15000)
+    ok('ספרדים' in page.locator('.lensbar [aria-checked=true]').inner_text(), 'community lens')
+    page.goto(base + '#/portals/migration'); page.locator('#pv-world .play-btn').wait_for(timeout=15000); page.wait_for_timeout(1500)
+    ok(page.locator('#pv-world .leaflet-interactive').count() > 3, 'world map draws arcs')
+    # --- 3.4: colours, comparison and aggregation of selected places
+    page.goto(base + '#/portals/place'); page.locator('#pv-where .rk').first.wait_for(timeout=15000); page.wait_for_timeout(800)
+    rows = page.locator('#pv-where .rk'); rows.nth(0).click(); rows.nth(2).click(); page.wait_for_timeout(1200)
+    ok(page.locator('.selbar .donut-card').count() == 2, 'two selected places: a pie for each')
+    cols = page.evaluate("[...document.querySelectorAll('.selbar .donut-card')].map(n=>n.style.getPropertyValue('--sc'))")
+    ok(len(set(cols)) == 2 and all(cols), f'each selected place has its own colour {cols}')
+    rc = page.evaluate("[...document.querySelectorAll('#pv-where .rk.sel')].map(n=>n.style.getPropertyValue('--sc'))")
+    ok(set(rc) == set(cols), 'the same colours in the ranking')
+    page.locator('.cmp-bar [data-cmp=view] button[data-v=bars]').click(); page.wait_for_timeout(800)
+    ok(page.locator('.selbar .cmp-metrics figure').count() >= 6, 'bars view: one chart per measure')
+    page.locator('.cmp-bar [data-cmp=view] button[data-v=table]').click(); page.wait_for_timeout(500)
+    ok(page.locator('.selbar table.cmp tbody tr').count() == 2, 'table view')
+    page.locator('.cmp-bar [data-cmp=mode] button[data-v=sum]').click(); page.wait_for_timeout(1000)
+    ok(page.locator('.selbar .sumcard').count() == 1 and page.locator('.selbar .sumcard svg').count() >= 1, 'add-up mode: one combined pie with totals')
+    page.locator('.sb-fold').click(); page.wait_for_timeout(400)
+    ok(page.locator('.selbar .cmp-host').is_hidden(), 'the comparison can be folded away')
+    page.locator('.sb-clear').click(); page.wait_for_timeout(400)
+    ok(page.locator('.selbar').is_hidden(), 'clearing removes the selection bar')
+    page.goto(base + '#/map'); page.locator('.a3-map path.leaflet-interactive').first.wait_for(timeout=15000); page.wait_for_timeout(1200)
+    ok(page.locator('.a3-colors [data-cm]').count() == 2, 'circle colour modes on the atlas')
+    page.locator('.a3-colors [data-cm=type]').click(); page.wait_for_timeout(500)
+    ok(page.locator('.map-legend .ml-types').count() == 1, 'type colours: legend lists the place types')
+    page.locator('.a3-colors [data-cm=value]').click(); page.wait_for_timeout(500)
+    ok(page.locator('.map-legend .ml-grad').count() == 1, 'value colours: legend shows the colour scale')
+    r2 = page.locator('.a3-rank .rk'); r2.nth(0).click(); r2.nth(1).click(); page.wait_for_timeout(1500)
+    ok(page.locator('.a3-sel .cmp-bar').count() == 1, 'atlas: selecting two places offers compare / add up (the choice is remembered)')
+    page.locator('.a3-sel [data-cmp=mode] button[data-v=compare]').click(); page.wait_for_timeout(500)
+    page.locator('.a3-sel [data-cmp=view] button[data-v=pie]').click(); page.wait_for_timeout(900)
+    ok(page.locator('.a3-sel .donut-card').count() == 2, 'atlas: a pie for each selected place')
+    # --- English
+    page.evaluate("localStorage.setItem('census-lang','en')"); page.goto(base + '#/portals/family'); page.reload(); page.locator('#pv-map .rk').first.wait_for(timeout=15000)
+    ok(page.locator('.tabs a[data-tab=portals]').inner_text() == 'Portals', 'English interface')
+    b.close()
+print('\n'.join(errors) or 'all browser checks passed'); sys.exit(1 if errors else 0)

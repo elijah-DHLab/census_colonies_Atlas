@@ -1,0 +1,308 @@
+﻿source_file,unit,pdf_page,table,check,location,detail,layer,needs_review
+בדיקות,,53,B,PERSONS_EQ_SIZE_X_HH,,size 3: 3x2 != 8,editorial,1
+בדיקות,,74,E,SUM_COLUMNS,,"column 6: rows sum to 56, printed total 46",editorial,1
+בדיקות,,74,E,PARENTS_PLUS_SONS,,6-10: 5+10 != 25,editorial,1
+בדיקות,,77,E,SUM_COLUMNS,,"column 3: rows sum to 0, printed total 14",editorial,1
+בדיקות,,90,E,SUM_COLUMNS,,"column 5: rows sum to 106, printed total 109",editorial,1
+בדיקות,,90,E,PARENTS_PLUS_SONS,,עד 1: sons 2+0 != 1,editorial,1
+בדיקות,,90,E,PARENTS_PLUS_SONS,,עד 1: 1+1 != 3,editorial,1
+בדיקות,,90,E,PARENTS_PLUS_SONS,,2: sons 2+0 != 1,editorial,1
+בדיקות,,90,E,PARENTS_PLUS_SONS,,2: 0+1 != 2,editorial,1
+בדיקות,,90,E,PARENTS_PLUS_SONS,,4: sons 3+0 != 2,editorial,1
+בדיקות,,90,E,PARENTS_PLUS_SONS,,4: 0+2 != 3,editorial,1
+בדיקות,,91,E,SUM_COLUMNS,,"column 5: rows sum to 56, printed total 55",editorial,1
+בדיקות,,94,E,SUM_COLUMNS,,"column 3: rows sum to 8, printed total 7",editorial,1
+בדיקות,,94,E,PARENTS_PLUS_SONS,,11-15: sons 5+0 != 4,editorial,1
+בדיקות,,185,G,SUM_COLUMNS,,"column 1: rows sum to 144, printed total 147",editorial,1
+בדיקות,,185,G,PARENTS_PLUS_SONS,,עד שנה אחת: 0+0 != 3,editorial,1
+בדיקות,,185,I,SUM_COLUMNS,,"column 0: rows sum to 54, printed total 104",editorial,1
+בדיקות,,185,I,PARENTS_PLUS_SONS,,רוסיה: 30+8 != 88,editorial,1
+בדיקות,,193,I,SUM_COLUMNS,,"column 0: rows sum to 94, printed total 114",editorial,1
+בדיקות,,193,I,PARENTS_PLUS_SONS,,רוסיה: 69+10 != 99,editorial,1
+בדיקות,,211,A,SUM_COLUMNS,,"column 1: rows sum to 20, printed total 28",editorial,1
+בדיקות,,211,*,TOTAL_MATCH_COLONY,,"persons totals differ: {'A': 28, 'B': 20, 'C': 20, 'D': 20, 'E': 20, 'F': 20, 'G': 20, 'H': 20, 'I': 20, 'J': 20}",editorial,1
+בדיקות_פרק,A-JUDEA,170,7,ROW_TOTAL,/לפי המושבות/עקרון,"בנים: categories sum 241, printed 242",editorial,1
+בדיקות_פרק,A-JUDEA,170,7,ROW_TOTAL,/לפי המושבות/עקרון,"סה""כ: categories sum 406, printed 407",editorial,1
+בדיקות_פרק,A-JUDEA,170,7,ROW_TOTAL,/לפי המושבות/כפר-אוריה,"בנים: categories sum 9, printed 8",editorial,1
+בדיקות_פרק,A-JUDEA,170,7,ROW_TOTAL,/לפי המושבות/כפר-אוריה,"סה""כ: categories sum 21, printed 20",editorial,1
+בדיקות_פרק,A-JUDEA,170,7,ROW_TOTAL,/לפי העדות/אשכנזים,"סה""כ: categories sum 6066, printed 6048",editorial,1
+בדיקות_פרק,A-JUDEA,170,7,SUBCOL_SUM,/לפי העדות/אשכנזים,"עברית: [982, 2431] != 3431",editorial,1
+בדיקות_פרק,A-JUDEA,170,7,ROW_TOTAL,/לפי העדות/תימנים,"סה""כ: categories sum 925, printed 943",editorial,1
+בדיקות_פרק,A-JUDEA,170,7,SUBCOL_SUM,/לפי העדות/תימנים,"עברית: [325, 258] != 565",editorial,1
+בדיקות_פרק,A-JUDEA,171,8,ROW_TOTAL,/לפי המושבות/עין-גנים,"בנים: categories sum 106, printed 105",editorial,1
+בדיקות_פרק,A-JUDEA,171,8,ROW_TOTAL,/לפי המושבות/עין-גנים,"סה""כ: categories sum 222, printed 221",editorial,1
+בדיקות_פרק,A-JUDEA,171,8,ROW_TOTAL,/לפי המושבות/בן-שמן,"הורים: categories sum 112, printed 114",editorial,1
+בדיקות_פרק,A-JUDEA,171,8,ROW_TOTAL,/לפי המושבות/בן-שמן,"בנים: categories sum 40, printed 39",editorial,1
+בדיקות_פרק,A-JUDEA,171,8,ROW_TOTAL,/לפי המושבות/בן-שמן,"סה""כ: categories sum 152, printed 153",editorial,1
+בדיקות_פרק,A-JUDEA,171,8,ROW_TOTAL,/לפי המושבות/כפר-סבא,"הורים: categories sum 39, printed 37",editorial,1
+בדיקות_פרק,A-JUDEA,171,8,ROW_TOTAL,/לפי המושבות/כפר-סבא,"בנים: categories sum 30, printed 32",editorial,1
+בדיקות_פרק,A-JUDEA,172,10,BLOCK_SUM,/לפי המושבות,"סך-הכל/בנים נולדו: rows sum 2845, printed total 2945",editorial,1
+בדיקות_פרק,A-JUDEA,172,10,BLOCK_SUM,/לפי העדות,"4-9/הורים סה""כ: rows sum 1227, printed total 1287",editorial,1
+בדיקות_פרק,A-JUDEA,172,10,BLOCK_SUM,/לפי העדות,"סך-הכל/בנים נולדו: rows sum 2845, printed total 2945",editorial,1
+בדיקות_פרק,A-JUDEA,172,10,ROW_TOTAL,/total,"בנים נולדו: categories sum 2845, printed 2945",editorial,1
+בדיקות_פרק,A-JUDEA,172,10,ROW_TOTAL,/לפי המושבות/מקוה-ישראל,"בנים נולדו: categories sum 16, printed 17",editorial,1
+בדיקות_פרק,A-JUDEA,172,10,ROW_TOTAL,/לפי המושבות/מקוה-ישראל,"בנים באו: categories sum 1, printed 0",editorial,1
+בדיקות_פרק,A-JUDEA,172,10,ROW_TOTAL,/לפי המושבות/חולדה,"בנים נולדו: categories sum 8, printed 7",editorial,1
+בדיקות_פרק,A-JUDEA,172,10,ROW_TOTAL,/לפי המושבות/חולדה,"בנים באו: categories sum 6, printed 7",editorial,1
+בדיקות_פרק,A-JUDEA,172,10,ROW_TOTAL,/לפי העדות/אשכנזים,"הורים סה""כ: categories sum 2730, printed 2790",editorial,1
+בדיקות_פרק,A-JUDEA,172,10,ROW_TOTAL,/לפי העדות/תימנים,"הורים באו: categories sum 540, printed 539",editorial,1
+בדיקות_פרק,A-JUDEA,172,10,ROW_TOTAL,/לפי העדות/תימנים,"הורים סה""כ: categories sum 542, printed 541",editorial,1
+בדיקות_פרק,A-JUDEA,172,10,ROW_TOTAL,/לפי העדות/תימנים,"סך הכל: categories sum 944, printed 943",editorial,1
+בדיקות_פרק,A-JUDEA,172,10,ROW_TOTAL,/לפי העדות/ספרדים,"הורים באו: categories sum 128, printed 130",editorial,1
+בדיקות_פרק,A-JUDEA,172,10,ROW_TOTAL,/לפי העדות/ספרדים,"הורים סה""כ: categories sum 189, printed 191",editorial,1
+בדיקות_פרק,A-JUDEA,172,10,ROW_TOTAL,/לפי העדות/ספרדים,"סך הכל: categories sum 374, printed 375",editorial,1
+בדיקות_פרק,A-JUDEA,172,10,ROW_TOTAL,/לפי העדות/אורפלים,"הורים באו: categories sum 16, printed 15",editorial,1
+בדיקות_פרק,A-JUDEA,172,10,ROW_TOTAL,/לפי העדות/אורפלים,"הורים סה""כ: categories sum 16, printed 15",editorial,1
+בדיקות_פרק,A-JUDEA,172,11,BLOCK_SUM,/לפי העדות,"21-30/הורים באו: rows sum 324, printed total 320",editorial,1
+בדיקות_פרק,A-JUDEA,172,11,ROW_TOTAL,/total,"בנים נולדו: categories sum 2824, printed 2815",editorial,1
+בדיקות_פרק,A-JUDEA,172,11,ROW_TOTAL,/total,"בנים באו: categories sum 1154, printed 1163",editorial,1
+בדיקות_פרק,A-JUDEA,172,11,ROW_TOTAL,/total,"סך הכל: categories sum 7631, printed 7629",editorial,1
+בדיקות_פרק,A-JUDEA,172,11,ROW_TOTAL,/לפי המושבות/גדרה,"בנים נולדו: categories sum 89, printed 80",editorial,1
+בדיקות_פרק,A-JUDEA,172,11,ROW_TOTAL,/לפי המושבות/גדרה,"בנים באו: categories sum 33, printed 42",editorial,1
+בדיקות_פרק,A-JUDEA,172,11,ROW_TOTAL,/לפי המושבות/נחלת-יהודה,"סך הכל: categories sum 76, printed 74",editorial,1
+בדיקות_פרק,A-JUDEA,172,11,ROW_TOTAL,/לפי העדות/אשכנזים,"בנים נולדו: categories sum 2426, printed 2398",editorial,1
+בדיקות_פרק,A-JUDEA,172,11,ROW_TOTAL,/לפי העדות/אשכנזים,"בנים באו: categories sum 832, printed 860",editorial,1
+בדיקות_פרק,A-JUDEA,172,11,ROW_TOTAL,/לפי העדות/אשכנזים,"סך הכל: categories sum 6050, printed 6048",editorial,1
+בדיקות_פרק,A-JUDEA,172,11,ROW_TOTAL,/לפי העדות/תימנים,"בנים נולדו: categories sum 187, printed 203",editorial,1
+בדיקות_פרק,A-JUDEA,172,11,ROW_TOTAL,/לפי העדות/תימנים,"בנים באו: categories sum 215, printed 199",editorial,1
+בדיקות_פרק,A-JUDEA,172,11,ROW_TOTAL,/לפי העדות/פרסים,"בנים נולדו: categories sum 43, printed 45",editorial,1
+בדיקות_פרק,A-JUDEA,172,11,ROW_TOTAL,/לפי העדות/פרסים,"בנים באו: categories sum 2, printed 0",editorial,1
+בדיקות_פרק,A-JUDEA,172,11,ROW_TOTAL,/לפי העדות/מערבים,"הורים באו: categories sum 11, printed 7",editorial,1
+בדיקות_פרק,A-JUDEA,172,11,ROW_TOTAL,/לפי העדות/אורפלים,"בנים נולדו: categories sum 14, printed 15",editorial,1
+בדיקות_פרק,A-JUDEA,172,11,ROW_TOTAL,/לפי העדות/אורפלים,"בנים באו: categories sum 8, printed 7",editorial,1
+בדיקות_פרק,A-JUDEA,172,11,ROW_TOTAL,/לפי העדות/אורפלים,"בנים סה""כ: categories sum 23, printed 22",editorial,1
+בדיקות_פרק,A-JUDEA,172,11,ROW_TOTAL,/לפי העדות/עדות שונות,"בנים סה""כ: categories sum 6, printed 7",editorial,1
+בדיקות_פרק,A-JUDEA,174,12,BLOCK_SUM,/לפי העדות,"סך-הכל/בתי-אב: rows sum 2401, printed total 2406",editorial,1
+בדיקות_פרק,A-JUDEA,174,12,BLOCK_SUM,/לפי העדות,"סך-הכל/נפשות: rows sum 7579, printed total 7629",editorial,1
+בדיקות_פרק,A-JUDEA,174,12,ROW_TOTAL,/לפי העדות/גורזים,"בתי-אב: categories sum 29, printed 24",editorial,1
+בדיקות_פרק,A-JUDEA,174,12,ROW_TOTAL,/לפי העדות/פרסים,"נפשות: categories sum 79, printed 29",editorial,1
+בדיקות_פרק,A-JUDEA,174,13,BLOCK_SUM,/לפי המושבות,"עד 3 שנים/נקבות: rows sum 815, printed total 315",editorial,1
+בדיקות_פרק,A-JUDEA,174,13,BLOCK_SUM,/לפי המושבות,"פועלים ועובדים במשק/סה""כ: rows sum 320, printed total 321",editorial,1
+בדיקות_פרק,A-JUDEA,174,13,ROW_TOTAL,/total,"זכרים: categories sum 2049, printed 2048",editorial,1
+בדיקות_פרק,A-JUDEA,174,13,ROW_TOTAL,/total,"נקבות: categories sum 1929, printed 1930",editorial,1
+בדיקות_פרק,A-JUDEA,174,13,ROW_TOTAL,/לפי המושבות/פתח-תקוה,"נקבות: categories sum 1291, printed 791",editorial,1
+בדיקות_פרק,A-JUDEA,174,13,SUBCOL_SUM,/לפי המושבות/פתח-תקוה,"עד 3 שנים: [126, 632] != 258",editorial,1
+בדיקות_פרק,A-JUDEA,174,13,ROW_TOTAL,/לפי המושבות/ראשון-לציון,"זכרים: categories sum 387, printed 386",editorial,1
+בדיקות_פרק,A-JUDEA,174,13,ROW_TOTAL,/לפי המושבות/ראשון-לציון,"נקבות: categories sum 389, printed 390",editorial,1
+בדיקות_פרק,A-JUDEA,174,13,ROW_TOTAL,/לפי המושבות/גדרה,"סה""כ: categories sum 121, printed 122",editorial,1
+בדיקות_פרק,A-JUDEA,174,13,SUBCOL_SUM,/לפי המושבות/גדרה,"פועלים ועובדים במשק: [15, 1] != 15",editorial,1
+בדיקות_פרק,A-JUDEA,174,13,ROW_TOTAL,/לפי העדות/אשכנזים,"זכרים: categories sum 1664, printed 1663",editorial,1
+בדיקות_פרק,A-JUDEA,174,13,ROW_TOTAL,/לפי העדות/אשכנזים,"נקבות: categories sum 1594, printed 1595",editorial,1
+בדיקות_פרק,A-JUDEA,175,14,BLOCK_SUM,/לפי המושבות,"כובסות/בתי-אב: rows sum 3, printed total 5",editorial,1
+בדיקות_פרק,A-JUDEA,175,14,BLOCK_SUM,/לפי המושבות,"משכירי חמורים (״)/בתי-אב: rows sum 0, printed total 1",editorial,1
+בדיקות_פרק,A-JUDEA,175,14,BLOCK_SUM,/לפי העדות,"כובסות/בתי-אב: rows sum 3, printed total 5",editorial,1
+בדיקות_פרק,A-JUDEA,175,14,BLOCK_SUM,/לפי העדות,"תורנים/בתי-אב: rows sum 14, printed total 12",editorial,1
+בדיקות_פרק,A-JUDEA,176,15,BLOCK_SUM,/לפי המושבות,"תלמידים/בנים: rows sum 869, printed total 868",editorial,1
+בדיקות_פרק,A-WORKERS,232,16l,BLOCK_SUM,/לפי הארץ,"סך-הכל/בנים: rows sum 630, printed total 730",editorial,1
+בדיקות_פרק,A-WORKERS,232,16l,SUBCOL_SUM,/לפי הארץ/ארץ-ישראל,"סך-הכל: [93, 387] != 580",editorial,1
+בדיקות_פרק,A-WORKERS,224,5,ROW_TOTAL,/לפי העדות/גורזים,"זכרים: categories sum 6, printed 4",editorial,1
+בדיקות_פרק,A-WORKERS,224,5,SUBCOL_SUM,/לפי העדות/גורזים,"1-3: [2, 0] != 0",editorial,1
+בדיקות_פרק,A-WORKERS,224,5,ROW_TOTAL,/לפי העדות/פרסים,"זכרים: categories sum 8, printed 10",editorial,1
+בדיקות_פרק,A-WORKERS,224,5,SUBCOL_SUM,/לפי העדות/פרסים,"1-3: [0, 1] != 3",editorial,1
+בדיקות_פרק,A-WORKERS,225,6,ROW_TOTAL,/לפי העדות/אשכנזים,"ס""ה: categories sum 495, printed 494",editorial,1
+בדיקות_פרק,A-WORKERS,225,6,SUBCOL_SUM,/לפי העדות/אשכנזים,"אי-מסומן: [8, 1] != 10",editorial,1
+בדיקות_פרק,A-WORKERS,225,6,ROW_TOTAL,/לפי העדות/תימנים,"ס""ה: categories sum 217, printed 218",editorial,1
+בדיקות_פרק,A-WORKERS,225,6,SUBCOL_SUM,/לפי העדות/תימנים,"אי-מסומן: [12, 2] != 13",editorial,1
+בדיקות_פרק,A-WORKERS,225,7,BLOCK_SUM,/לפי המושבות,"סך-הכל/ס""ה: rows sum 1740, printed total 1840",editorial,1
+בדיקות_פרק,A-WORKERS,225,7,ROW_TOTAL,/לפי המושבות/פתח-תקוה,"ס""ה: categories sum 516, printed 416",editorial,1
+בדיקות_פרק,A-WORKERS,225,7,SUBCOL_SUM,/לפי המושבות/פתח-תקוה,"סך-הכל: [309, 207] != 416",editorial,1
+בדיקות_פרק,A-WORKERS,226,8,ROW_TOTAL,/לפי המושבות/נחלת-יהודה,"פועלים: categories sum 14, printed 13",editorial,1
+בדיקות_פרק,A-WORKERS,226,8,ROW_TOTAL,/לפי המושבות/נחלת-יהודה,"ס""ה: categories sum 14, printed 13",editorial,1
+בדיקות_פרק,A-WORKERS,226,8,ROW_TOTAL,/לפי המושבות/כפר-סבא,"פועלים: categories sum 7, printed 8",editorial,1
+בדיקות_פרק,A-WORKERS,226,8,ROW_TOTAL,/לפי המושבות/כפר-סבא,"ס""ה: categories sum 10, printed 11",editorial,1
+בדיקות_פרק,A-WORKERS,226,9,BLOCK_SUM,/לפי המושבות,"אוסטריה/ס""ה: rows sum 23, printed total 24",editorial,1
+בדיקות_פרק,A-WORKERS,226,9,BLOCK_SUM,/לפי המושבות,"סך-הכל/הורים: rows sum 1120, printed total 1110",editorial,1
+בדיקות_פרק,A-WORKERS,226,9,BLOCK_SUM,/לפי המושבות,"סך-הכל/בנים: rows sum 630, printed total 730",editorial,1
+בדיקות_פרק,A-WORKERS,226,9,BLOCK_SUM,/לפי העדות,"ארץ-ישראל/ס""ה: rows sum 480, printed total 580",editorial,1
+בדיקות_פרק,A-WORKERS,226,9,ROW_TOTAL,/לפי המושבות/פתח-תקוה,"בנים: categories sum 207, printed 107",editorial,1
+בדיקות_פרק,A-WORKERS,226,9,SUBCOL_SUM,/לפי המושבות/פתח-תקוה,"סך-הכל: [309, 107] != 516",editorial,1
+בדיקות_פרק,A-WORKERS,226,9,ROW_TOTAL,/לפי המושבות/רחובות,"ס""ה: categories sum 404, printed 405",editorial,1
+בדיקות_פרק,A-WORKERS,226,9,SUBCOL_SUM,/לפי המושבות/רחובות,"אוסטריה: [2, 0] != 1",editorial,1
+בדיקות_פרק,A-WORKERS,226,9,ROW_TOTAL,/לפי המושבות/ראשון-לציון,"הורים: categories sum 203, printed 202",editorial,1
+בדיקות_פרק,A-WORKERS,226,9,ROW_TOTAL,/לפי המושבות/ראשון-לציון,"ס""ה: categories sum 420, printed 419",editorial,1
+בדיקות_פרק,A-WORKERS,226,9,ROW_TOTAL,/לפי המושבות/בן-שמן,"הורים: categories sum 84, printed 94",editorial,1
+בדיקות_פרק,A-WORKERS,226,9,SUBCOL_SUM,/לפי המושבות/בן-שמן,"סך-הכל: [94, 26] != 110",editorial,1
+בדיקות_פרק,A-WORKERS,226,9,ROW_TOTAL,/לפי המושבות/באר-שלום,"בנים: categories sum 7, printed 3",editorial,1
+בדיקות_פרק,A-WORKERS,226,9,SUBCOL_SUM,/לפי המושבות/באר-שלום,"אירופה: [0, 4] != 0",editorial,1
+בדיקות_פרק,A-WORKERS,226,9,ROW_TOTAL,/לפי המושבות/מקוה-ישראל,"בנים: categories sum 11, printed 15",editorial,1
+בדיקות_פרק,A-WORKERS,226,9,SUBCOL_SUM,/לפי המושבות/מקוה-ישראל,"אירופה: [4, 0] != 8",editorial,1
+בדיקות_פרק,A-WORKERS,226,9,ROW_TOTAL,/לפי המושבות/כפר-סבא,"הורים: categories sum 13, printed 14",editorial,1
+בדיקות_פרק,A-WORKERS,226,9,ROW_TOTAL,/לפי המושבות/כפר-סבא,"ס""ה: categories sum 18, printed 19",editorial,1
+בדיקות_פרק,A-WORKERS,226,9,ROW_TOTAL,/לפי העדות/אשכנזים,"ס""ה: categories sum 965, printed 1065",editorial,1
+בדיקות_פרק,A-WORKERS,226,9,SUBCOL_SUM,/לפי העדות/אשכנזים,"ארץ-ישראל: [66, 283] != 249",editorial,1
+בדיקות_פרק,A-WORKERS,227,10,BLOCK_SUM,/לפי המושבות,"סך-הכל/ס""ה: rows sum 752, printed total 762",editorial,1
+בדיקות_פרק,A-WORKERS,227,10,ROW_TOTAL,/לפי המושבות/פתח-תקוה,"פועלים: categories sum 173, printed 172",editorial,1
+בדיקות_פרק,A-WORKERS,227,10,ROW_TOTAL,/לפי המושבות/פתח-תקוה,"פועלות: categories sum 44, printed 43",editorial,1
+בדיקות_פרק,A-WORKERS,227,10,ROW_TOTAL,/לפי המושבות/פתח-תקוה,"ס""ה: categories sum 217, printed 215",editorial,1
+בדיקות_פרק,A-WORKERS,227,10,ROW_TOTAL,/לפי המושבות/עין-גנים,"פועלים: categories sum 34, printed 35",editorial,1
+בדיקות_פרק,A-WORKERS,227,10,ROW_TOTAL,/לפי המושבות/עין-גנים,"פועלות: categories sum 14, printed 13",editorial,1
+בדיקות_פרק,A-WORKERS,227,10,ROW_TOTAL,/לפי המושבות/באר-טוביה,"פועלות: categories sum 0, printed 1",editorial,1
+בדיקות_פרק,A-WORKERS,227,10,ROW_TOTAL,/לפי המושבות/באר-טוביה,"ס""ה: categories sum 15, printed 16",editorial,1
+בדיקות_פרק,A-WORKERS,227,10,ROW_TOTAL,/לפי המושבות/חולדה,"ס""ה: categories sum 15, printed 5",editorial,1
+בדיקות_פרק,A-WORKERS,227,10,SUBCOL_SUM,/לפי המושבות/חולדה,"סך-הכל: [14, 1] != 5",editorial,1
+בדיקות_פרק,A-WORKERS,227,10,ROW_TOTAL,/לפי המושבות/כפר-סבא,"פועלות: categories sum 2, printed 3",editorial,1
+בדיקות_פרק,A-WORKERS,227,10,ROW_TOTAL,/לפי המושבות/כפר-סבא,"ס""ה: categories sum 10, printed 11",editorial,1
+בדיקות_פרק,A-WORKERS,227,11,BLOCK_SUM,/לפי המושבות,"עד 3 שנים/הורים: rows sum 64, printed total 62",editorial,1
+בדיקות_פרק,A-WORKERS,227,11,BLOCK_SUM,/לפי המושבות,"אי-מסומן/ס""ה: rows sum 48, printed total 58",editorial,1
+בדיקות_פרק,A-WORKERS,227,11,ROW_TOTAL,/לפי המושבות/ראשון-לציון,"ס""ה: categories sum 409, printed 419",editorial,1
+בדיקות_פרק,A-WORKERS,227,11,SUBCOL_SUM,/לפי המושבות/ראשון-לציון,"אי-מסומן: [12, 13] != 15",editorial,1
+בדיקות_פרק,A-WORKERS,227,11,ROW_TOTAL,/לפי המושבות/מקוה-ישראל,"הורים: categories sum 23, printed 21",editorial,1
+בדיקות_פרק,A-WORKERS,227,11,SUBCOL_SUM,/לפי המושבות/מקוה-ישראל,"עד 3 שנים: [5, 0] != 3",editorial,1
+בדיקות_פרק,A-WORKERS,228,12,BLOCK_SUM,/לפי המושבות,"סך-הכל/פועלים: rows sum 672, printed total 652",editorial,1
+בדיקות_פרק,A-WORKERS,228,12,ROW_TOTAL,/לפי המושבות/עין-גנים,"פועלים: categories sum 35, printed 55",editorial,1
+בדיקות_פרק,A-WORKERS,228,12,SUBCOL_SUM,/לפי המושבות/עין-גנים,"סך-הכל: [55, 13] != 48",editorial,1
+בדיקות_פרק,A-WORKERS,230,15d,BLOCK_SUM,"גיל הבנים העובדים – ס""ה לפי המין/לפי העדות","ס""ה זכרים/נפשות: rows sum 61, printed total 63",editorial,1
+בדיקות_פרק,A-WORKERS,230,15d,ROW_TOTAL,"גיל הבנים העובדים – ס""ה לפי המין/לפי העדות/אורפלים","נפשות: categories sum 0, printed 1",editorial,1
+בדיקות_פרק,A-WORKERS,230,15d,ROW_TOTAL,"גיל הבנים העובדים – ס""ה לפי המין/לפי העדות/מערבים","נפשות: categories sum 0, printed 1",editorial,1
+בדיקות_פרק,A-YEMENITES,218,6,ROW_TOTAL,ההורים/לפי המושבות/רחובות,"באו: categories sum 187, printed 175",editorial,1
+בדיקות_פרק,A-YEMENITES,218,6,ROW_TOTAL,ההורים/לפי המושבות/רחובות,"ס""ה: categories sum 187, printed 175",editorial,1
+בדיקות_פרק,A-YEMENITES,218,6,ROW_TOTAL,ההורים/לפי המושבות/ראשון-לציון,"באו: categories sum 146, printed 150",editorial,1
+בדיקות_פרק,A-YEMENITES,218,6,ROW_TOTAL,ההורים/לפי המושבות/ראשון-לציון,"ס""ה: categories sum 146, printed 150",editorial,1
+בדיקות_פרק,A-YEMENITES,218,6,ROW_TOTAL,ההורים/לפי המושבות/פתח-תקוה,"באו: categories sum 153, printed 161",editorial,1
+בדיקות_פרק,A-YEMENITES,218,6,ROW_TOTAL,ההורים/לפי המושבות/פתח-תקוה,"ס""ה: categories sum 153, printed 161",editorial,1
+בדיקות_פרק,A-YEMENITES,218,6,ROW_TOTAL,ההורים/לפי המושבות/גדרה,"באו: categories sum 23, printed 20",editorial,1
+בדיקות_פרק,A-YEMENITES,218,6,ROW_TOTAL,ההורים/לפי המושבות/גדרה,"ס""ה: categories sum 23, printed 20",editorial,1
+בדיקות_פרק,A-YEMENITES,218,6,ROW_TOTAL,ההורים/לפי המושבות/בן-שמן,"באו: categories sum 9, printed 12",editorial,1
+בדיקות_פרק,A-YEMENITES,218,6,ROW_TOTAL,ההורים/לפי המושבות/בן-שמן,"ס""ה: categories sum 9, printed 12",editorial,1
+בדיקות_פרק,A-YEMENITES,218,6,ROW_TOTAL,ההורים/לפי המושבות/באר-שלום,"באו: categories sum 8, printed 6",editorial,1
+בדיקות_פרק,A-YEMENITES,218,6,ROW_TOTAL,ההורים/לפי המושבות/באר-שלום,"ס""ה: categories sum 8, printed 6",editorial,1
+בדיקות_פרק,A-YEMENITES,218,6,ROW_TOTAL,ההורים/לפי המושבות/מוצא,"באו: categories sum 0, printed 2",editorial,1
+בדיקות_פרק,A-YEMENITES,218,6,ROW_TOTAL,ההורים/לפי המושבות/מוצא,"ס""ה: categories sum 0, printed 2",editorial,1
+בדיקות_פרק,A-YEMENITES,218,6,ROW_TOTAL,הבנים/total,"נולדו: categories sum 156, printed 153",editorial,1
+בדיקות_פרק,A-YEMENITES,218,6,ROW_TOTAL,הבנים/total,"באו: categories sum 246, printed 249",editorial,1
+בדיקות_פרק,A-YEMENITES,218,6,ROW_TOTAL,הבנים/לפי המושבות/ראשון-לציון,"נולדו: categories sum 53, printed 52",editorial,1
+בדיקות_פרק,A-YEMENITES,218,6,ROW_TOTAL,הבנים/לפי המושבות/ראשון-לציון,"באו: categories sum 70, printed 71",editorial,1
+בדיקות_פרק,A-YEMENITES,218,6,ROW_TOTAL,הבנים/לפי המושבות/בן-שמן,"נולדו: categories sum 7, printed 5",editorial,1
+בדיקות_פרק,A-YEMENITES,218,6,ROW_TOTAL,הבנים/לפי המושבות/בן-שמן,"באו: categories sum 2, printed 4",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,57,2,BLOCK_SUM,/לפי המושבות,"קורדים/נפשות: rows sum 106, printed total 109",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,57,2,ROW_TOTAL,/total,"נפשות: categories sum 1740, printed 1737",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,58,3,BLOCK_SUM,/לפי העדות,"8/בתי-אב: rows sum 19, printed total 17",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,58,3,ROW_TOTAL,/לפי העדות/תימנים,"בתי-אב: categories sum 41, printed 39",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,58,4,ROW_TOTAL,/לפי המושבות/בית-גן,"בתי-אב: categories sum 29, printed 30",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,58,4,ROW_TOTAL,/לפי המושבות/בית-גן,"נפשות: categories sum 102, printed 104",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,58,4,ROW_TOTAL,/לפי המושבות/פוריה,"בתי-אב: categories sum 16, printed 15",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,58,4,ROW_TOTAL,/לפי המושבות/פוריה,"נפשות: categories sum 70, printed 68",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,58,4,ROW_TOTAL,/לפי המושבות/מגדל,"בתי-אב: categories sum 20, printed 21",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,58,4,ROW_TOTAL,/לפי המושבות/מגדל,"נפשות: categories sum 56, printed 58",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,58,4,ROW_TOTAL,/לפי המושבות/מצפה,"בתי-אב: categories sum 12, printed 11",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,58,4,ROW_TOTAL,/לפי המושבות/מצפה,"נפשות: categories sum 48, printed 46",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,61,9,ROW_TOTAL,/לפי העדות/אשכנזים,"הורים באו: categories sum 552, printed 554",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,61,9,ROW_TOTAL,/לפי העדות/אשכנזים,"הורים סה""כ: categories sum 677, printed 679",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,61,9,ROW_TOTAL,/לפי העדות/קורדים,"הורים באו: categories sum 44, printed 42",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,61,9,ROW_TOTAL,/לפי העדות/קורדים,"הורים סה""כ: categories sum 51, printed 49",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,63,11,BLOCK_SUM,/לפי המושבות,"בלי-עבודה, אי-מסומן/נפשות: rows sum 111, printed total 101",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,63,11,ROW_TOTAL,/לפי המושבות/סג'רה,"נפשות: categories sum 306, printed 296",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,63,12,BLOCK_SUM,/לפי המושבות,"סך-הכל/זכרים: rows sum 461, printed total 460",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,63,12,BLOCK_SUM,/לפי המושבות,"סך-הכל/נקבות: rows sum 416, printed total 423",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,63,12,ROW_TOTAL,/לפי המושבות/יבנאל,"נקבות: categories sum 106, printed 100",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,63,12,SUBCOL_SUM,/לפי המושבות/יבנאל,"סך-הכל: [101, 100] != 207",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,63,12,ROW_TOTAL,/לפי המושבות/מלחמיה,"זכרים: categories sum 37, printed 38",editorial,1
+בדיקות_פרק,B-LOWER-GALILEE,63,12,ROW_TOTAL,/לפי המושבות/מלחמיה,"נקבות: categories sum 35, printed 34",editorial,1
+בדיקות_פרק,B-SAMARIA,42,7,ROW_TOTAL,/לפי המושבות/חדרה,"בנים: categories sum 204, printed 202",editorial,1
+בדיקות_פרק,B-SAMARIA,42,7,SUBCOL_SUM,/לפי המושבות/חדרה,"ערי-טורקיה: [0, 2] != 0",editorial,1
+בדיקות_פרק,B-SAMARIA,42,7,ROW_TOTAL,/לפי המושבות/עתלית,"בנים: categories sum 33, printed 35",editorial,1
+בדיקות_פרק,B-SAMARIA,42,7,SUBCOL_SUM,/לפי המושבות/עתלית,"ערי-טורקיה: [3, 0] != 5",editorial,1
+בדיקות_פרק,B-SAMARIA,42,8,ROW_TOTAL,/לפי העדות/אשכנזים,"ס""ה: categories sum 1186, printed 186",editorial,1
+בדיקות_פרק,B-SAMARIA,42,8,SUBCOL_SUM,/לפי העדות/אשכנזים,"סך-הכל: [577, 609] != 186",editorial,1
+בדיקות_פרק,B-SAMARIA,42,8,ROW_TOTAL,/לפי העדות/ספרדים,"ס""ה: categories sum 121, printed 1121",editorial,1
+בדיקות_פרק,B-SAMARIA,42,8,SUBCOL_SUM,/לפי העדות/ספרדים,"סך-הכל: [40, 81] != 1121",editorial,1
+בדיקות_פרק,B-SAMARIA,44,10,ROW_TOTAL,א. בני הבית/לפי המושבות/זכרון-יעקב,"הורים: categories sum 406, printed 405",editorial,1
+בדיקות_פרק,B-SAMARIA,44,10,ROW_TOTAL,א. בני הבית/לפי המושבות/זכרון-יעקב,"ס""ה: categories sum 905, printed 904",editorial,1
+בדיקות_פרק,B-SAMARIA,44,10,ROW_TOTAL,א. בני הבית/לפי המושבות/חדרה,"הורים: categories sum 305, printed 306",editorial,1
+בדיקות_פרק,B-SAMARIA,44,10,ROW_TOTAL,א. בני הבית/לפי המושבות/חדרה,"ס""ה: categories sum 507, printed 508",editorial,1
+בדיקות_פרק,B-SAMARIA,47,13,BLOCK_SUM,א. ראשי בתי-האב/לפי המושבות,"חנוניות/מספר: rows sum 0, printed total 1",editorial,1
+בדיקות_פרק,B-SAMARIA,47,13,BLOCK_SUM,א. ראשי בתי-האב/לפי העדות,"תלמידות/מספר: rows sum 1, printed total 3",editorial,1
+בדיקות_פרק,B-UPPER-GALILEE,85,10,BLOCK_SUM,בני הבית/לפי העדות,"1-3/בנים: rows sum 30, printed total 31",editorial,1
+בדיקות_פרק,B-UPPER-GALILEE,85,10,ROW_TOTAL,בני הבית/לפי המושבות/כפר-גלעדי,"בנים: categories sum 6, printed 7",editorial,1
+בדיקות_פרק,B-UPPER-GALILEE,85,10,ROW_TOTAL,בני הבית/לפי המושבות/כפר-גלעדי,"סך-הכל: categories sum 19, printed 20",editorial,1
+בדיקות_פרק,B-UPPER-GALILEE,85,10,ROW_TOTAL,בני הבית/לפי המושבות/אילת-השחר,"בנים: categories sum 1, printed 0",editorial,1
+בדיקות_פרק,B-UPPER-GALILEE,85,10,ROW_TOTAL,בני הבית/לפי המושבות/אילת-השחר,"סך-הכל: categories sum 16, printed 15",editorial,1
+בדיקות_פרק,B-UPPER-GALILEE,85,10,ROW_TOTAL,בני הבית/לפי העדות/אשכנזים,"בנים: categories sum 501, printed 502",editorial,1
+בדיקות_פרק,B-UPPER-GALILEE,85,10,SUBCOL_SUM,בני הבית/לפי העדות/אשכנזים,"1-3: [29, 22] != 52",editorial,1
+בדיקות_פרק,B-UPPER-GALILEE,85,10,BLOCK_SUM,ההורים/לפי העדות,"21-30/סך-הכל: rows sum 318, printed total 118",editorial,1
+בדיקות_פרק,B-UPPER-GALILEE,85,10,ROW_TOTAL,ההורים/לפי המושבות/אילת-השחר,"באו: categories sum 11, printed 15",editorial,1
+בדיקות_פרק,B-UPPER-GALILEE,85,10,ROW_TOTAL,ההורים/לפי המושבות/אילת-השחר,"סך-הכל: categories sum 11, printed 15",editorial,1
+בדיקות_פרק,B-UPPER-GALILEE,85,10,ROW_TOTAL,ההורים/לפי המושבות/תל-חי,"באו: categories sum 14, printed 10",editorial,1
+בדיקות_פרק,B-UPPER-GALILEE,85,10,ROW_TOTAL,ההורים/לפי המושבות/תל-חי,"סך-הכל: categories sum 14, printed 10",editorial,1
+בדיקות_פרק,B-UPPER-GALILEE,85,10,ROW_TOTAL,ההורים/לפי העדות/אשכנזים,"סך-הכל: categories sum 566, printed 366",editorial,1
+בדיקות_פרק,B-UPPER-GALILEE,85,10,SUBCOL_SUM,ההורים/לפי העדות/אשכנזים,"21-30: [12, 91] != 303",editorial,1
+בדיקות_פרק,B-UPPER-GALILEE,86,12,BLOCK_SUM,/לפי העדות,"אי-מסוימנים/נקבות: rows sum 73, printed total 74",editorial,1
+בדיקות_פרק,B-UPPER-GALILEE,86,12,ROW_TOTAL,/לפי העדות/פרסים,"נקבות: categories sum 7, printed 8",editorial,1
+בדיקות_פרק,B-UPPER-GALILEE,86,12,SUBCOL_SUM,/לפי העדות/פרסים,"אי-מסוימנים: [2, 1] != 4",editorial,1
+בדיקות_פרק,B-WORKERS,107,3,BLOCK_SUM,/לפי המושבות,"רוקים/בתי-אב: rows sum 209, printed total 208",editorial,1
+בדיקות_פרק,B-WORKERS,107,3,ROW_TOTAL,/לפי המושבות/כפר-תבור,"בתי-אב: categories sum 6, printed 5",editorial,1
+בדיקות_פרק,B-WORKERS,110,9,BLOCK_SUM,/לפי המושבות,"ארץ-ישראל/הורים: rows sum 71, printed total 72",editorial,1
+בדיקות_פרק,B-WORKERS,110,9,ROW_TOTAL,/לפי המושבות/פקיעין,"הורים: categories sum 1, printed 2",editorial,1
+בדיקות_פרק,B-WORKERS,110,9,SUBCOL_SUM,/לפי המושבות/פקיעין,"ארץ-ישראל: [1, 0] != 2",editorial,1
+בדיקות_פרק,B-WORKERS,111,10,BLOCK_SUM,/לפי המושבות,"סך-הכל/פועלים: rows sum 409, printed total 414",editorial,1
+בדיקות_פרק,B-WORKERS,111,10,ROW_TOTAL,/לפי המושבות/דגניה,"פועלים: categories sum 17, printed 12",editorial,1
+בדיקות_פרק,B-WORKERS,111,10,SUBCOL_SUM,/לפי המושבות/דגניה,"סך-הכל: [12, 5] != 22",editorial,1
+בדיקות_פרק,B-WORKERS,113,15,BLOCK_SUM,כל הבנים – העובדים ושאר הבנים/לפי המושבות,"תלמידים/זכרים: rows sum 54, printed total 55",editorial,1
+בדיקות_פרק,B-WORKERS,113,15,ROW_TOTAL,כל הבנים – העובדים ושאר הבנים/לפי המושבות/כנרת,"זכרים: categories sum 7, printed 8",editorial,1
+בדיקות_פרק,B-YEMENITES,102,6,BLOCK_SUM,בני הבית/לפי המושבות,"סך-הכל/בנים: rows sum 168, printed total 169",editorial,1
+בדיקות_פרק,B-YEMENITES,102,6,ROW_TOTAL,בני הבית/לפי המושבות/יבנאל,"בנים: categories sum 33, printed 32",editorial,1
+בדיקות_פרק,B-YEMENITES,102,6,SUBCOL_SUM,בני הבית/לפי המושבות/יבנאל,"סך-הכל: [26, 32] != 59",editorial,1
+בדיקות_פרק,B-YEMENITES,102,6,ROW_TOTAL,הבנים/total,"נולדו: categories sum 58, printed 59",editorial,1
+בדיקות_פרק,B-YEMENITES,102,6,SUBCOL_SUM,הבנים/total,"6-10: [8, 51] != 60",editorial,1
+בדיקות_פרק,B-YEMENITES,102,6,ROW_TOTAL,הבנים/לפי המושבות/יבנאל,"נולדו: categories sum 13, printed 14",editorial,1
+בדיקות_פרק,B-YEMENITES,102,6,SUBCOL_SUM,הבנים/לפי המושבות/יבנאל,"6-10: [1, 16] != 18",editorial,1
+בדיקות_ערים,A-HEBRON,159,5,BLOCK_SUM,/לפי השנים,"ספרדים/סך-הכל: rows sum 445, printed total 444",editorial,1
+בדיקות_ערים,A-HEBRON,159,5,ROW_TOTAL,/לפי השנים/81-90,"סך-הכל: categories sum 2, printed 1",editorial,1
+בדיקות_ערים,A-HEBRON,159,5,SUBCOL_SUM,/לפי השנים/81-90,"ספרדים: [0, 1] != 2",editorial,1
+בדיקות_ערים,A-JAFFA,148,2,BLOCK_SUM,/לפי השכונות,"סך-הכל/בתי-אב: rows sum 2133, printed total 2123",editorial,1
+בדיקות_ערים,A-JAFFA,148,2,ROW_TOTAL,/לפי השכונות/נוה-שלום,"בתי-אב: categories sum 705, printed 715",editorial,1
+בדיקות_ערים,A-JAFFA,149,4,ROW_TOTAL,/ב. לפי העדות/אשכנזים,"נפשות: categories sum 4099, printed 4100",editorial,1
+בדיקות_ערים,A-JAFFA,149,4,ROW_TOTAL,/ב. לפי העדות/אי-מסומנים,"נפשות: categories sum 61, printed 60",editorial,1
+בדיקות_ערים,A-JAFFA,151,7,ROW_TOTAL,/ב. לפי העדות/אשכנזים,"בתי-אב: categories sum 1356, printed 1355",editorial,1
+בדיקות_ערים,A-JAFFA,151,7,ROW_TOTAL,/ב. לפי העדות/ספרדים,"בתי-אב: categories sum 369, printed 370",editorial,1
+בדיקות_ערים,A-JAFFA,155,12,BLOCK_SUM,/לפי השפה,"תל-אביב/ס""ה: rows sum 2192, printed total 1192",editorial,1
+בדיקות_ערים,A-JAFFA,155,12,SUBCOL_SUM,/total,"תל-אביב: [1168, 1024] != 1192",editorial,1
+בדיקות_ערים,A-JERUSALEM,134,7,BLOCK_SUM,/לפי הכוללים,"סך-הכל/בתי-אב: rows sum 2194, printed total 2214",editorial,1
+בדיקות_ערים,A-JERUSALEM,135,8,BLOCK_SUM,/לפי השכונות,"אמריקנים/בתי-אב: rows sum 171, printed total 181",editorial,1
+בדיקות_ערים,A-JERUSALEM,135,8,BLOCK_SUM,/לפי השכונות,"פרסים/בתי-אב: rows sum 509, printed total 590",editorial,1
+בדיקות_ערים,A-JERUSALEM,135,8,BLOCK_SUM,/לפי השכונות,"רומנים/בתי-אב: rows sum 23, printed total 22",editorial,1
+בדיקות_ערים,A-JERUSALEM,135,8,BLOCK_SUM,/לפי השכונות,"רומנים/נפשות: rows sum 60, printed total 57",editorial,1
+בדיקות_ערים,A-JERUSALEM,135,8,BLOCK_SUM,/לפי השכונות,"אשלקים/בתי-אב: rows sum 9, printed total 10",editorial,1
+בדיקות_ערים,A-JERUSALEM,135,8,BLOCK_SUM,/לפי השכונות,"אשלקים/נפשות: rows sum 34, printed total 37",editorial,1
+בדיקות_ערים,A-JERUSALEM,135,8,ROW_TOTAL,/total,"בתי-אב: categories sum 8943, printed 8862",editorial,1
+בדיקות_ערים,A-JERUSALEM,135,8,ROW_TOTAL,/לפי השכונות/מאה-שערים,"בתי-אב: categories sum 352, printed 362",editorial,1
+בדיקות_ערים,A-JERUSALEM,136,9,BLOCK_SUM,/לפי השכונות,"4/בתי-אב: rows sum 1040, printed total 1050",editorial,1
+בדיקות_ערים,A-JERUSALEM,136,9,ROW_TOTAL,/לפי השכונות/זכרון משה,"בתי-אב: categories sum 166, printed 176",editorial,1
+בדיקות_ערים,A-JERUSALEM,137,10b,BLOCK_SUM,/לפי השכונות,"אלמנות/ראשי בתי-אב: rows sum 1283, printed total 1284",editorial,1
+בדיקות_ערים,A-JERUSALEM,138,12,BLOCK_SUM,/לפי השכונות,"בלתי מסומנים/נקבות: rows sum 902, printed total 903",editorial,1
+בדיקות_ערים,A-JERUSALEM,138,12,ROW_TOTAL,/לפי השכונות/מזכרת משה,"נקבות: categories sum 233, printed 234",editorial,1
+בדיקות_ערים,A-JERUSALEM,138,12,SUBCOL_SUM,/לפי השכונות/מזכרת משה,"בלתי מסומנים: [5, 11] != 17",editorial,1
+בדיקות_ערים,B-HAIFA,10,1,BLOCK_SUM,ארץ המולדת/לפי הארץ,"תרכ""ד/מערבי: rows sum 311, printed total 511",editorial,1
+בדיקות_ערים,B-HAIFA,10,1,SUBCOL_SUM,ארץ המולדת/total,"תרכ""ד: [511, 69, 4] != 384",editorial,1
+בדיקות_ערים,B-HAIFA,12,5,BLOCK_SUM,/לפי השנים,"ספרדים/ס""ה: rows sum 505, printed total 555",editorial,1
+בדיקות_ערים,B-HAIFA,12,5,ROW_TOTAL,/לפי השנים/21-30,"ס""ה: categories sum 135, printed 185",editorial,1
+בדיקות_ערים,B-HAIFA,12,5,SUBCOL_SUM,/לפי השנים/21-30,"ספרדים: [31, 52] != 33",editorial,1
+בדיקות_ערים,B-NORTH-TOWNS,36,1h,BLOCK_SUM,/לפי השנים,"ס""ה/סך-הכל: rows sum 39, printed total 29",editorial,1
+בדיקות_ערים,B-NORTH-TOWNS,36,1h,SUBCOL_SUM,/total,"ס""ה: [21, 18] != 29",editorial,1
+בדיקות_ערים,B-SAFED,28,5,ROW_TOTAL,/לפי השנים/1-3,"נקבות: categories sum 51, printed 53",editorial,1
+בדיקות_ערים,B-SAFED,28,5,ROW_TOTAL,/לפי השנים/1-3,"ס""ה: categories sum 108, printed 110",editorial,1
+בדיקות_ערים,B-SAFED,28,5,ROW_TOTAL,/לפי השנים/בלתי מסומן,"נקבות: categories sum 11, printed 9",editorial,1
+בדיקות_ערים,B-SAFED,28,5,ROW_TOTAL,/לפי השנים/בלתי מסומן,"ס""ה: categories sum 13, printed 11",editorial,1
+בדיקות_ערים,B-SAFED,28,7,BLOCK_SUM,/לפי הארץ,"ספרדים/ס""ה: rows sum 727, printed total 728",editorial,1
+בדיקות_ערים,B-SAFED,28,7,ROW_TOTAL,/לפי הארץ/מצרים,"ס""ה: categories sum 0, printed 1",editorial,1
+בדיקות_ערים,B-SAFED,28,7,SUBCOL_SUM,/לפי הארץ/מצרים,"ספרדים: [1, 0] != 0",editorial,1
+בדיקות_ערים,B-SAFED,29,8,BLOCK_SUM,א. בני הבית/לפי השנים,"אשכנזים/הורים: rows sum 946, printed total 896",editorial,1
+בדיקות_ערים,B-SAFED,29,8,ROW_TOTAL,א. בני הבית/לפי השנים/אי מסומן,"הורים: categories sum 115, printed 65",editorial,1
+בדיקות_ערים,B-SAFED,29,8,SUBCOL_SUM,א. בני הבית/לפי השנים/אי מסומן,"אשכנזים: [81, 13] != 44",editorial,1
+בדיקות_ערים,B-SAFED,29,8,BLOCK_SUM,ב. ההורים/לפי השנים,"ספרדים/באו: rows sum 30, printed total 39",editorial,1
+בדיקות_ערים,B-SAFED,29,8,ROW_TOTAL,ב. ההורים/לפי השנים/31-35,"נולדו: categories sum 184, printed 84",editorial,1
+בדיקות_ערים,B-SAFED,29,8,SUBCOL_SUM,ב. ההורים/לפי השנים/31-35,"אשכנזים: [153, 13] != 66",editorial,1
+בדיקות_ערים,B-SAFED,29,8,ROW_TOTAL,ב. ההורים/לפי השנים/41-50,"נולדו: categories sum 58, printed 158",editorial,1
+בדיקות_ערים,B-SAFED,29,8,SUBCOL_SUM,ב. ההורים/לפי השנים/41-50,"אשכנזים: [10, 59] != 169",editorial,1
+בדיקות_ערים,B-SAFED,29,8,ROW_TOTAL,ב. ההורים/לפי השנים/אי מסומן,"באו: categories sum 56, printed 65",editorial,1
+בדיקות_ערים,B-SAFED,29,8,SUBCOL_SUM,ב. ההורים/לפי השנים/אי מסומן,"ספרדים: [0, 12] != 21",editorial,1
+בדיקות_ערים,B-SAFED,31,11,ROW_TOTAL,/לפי הסוג/עבודות שונות,"זכרים: categories sum 22, printed 19",editorial,1
+בדיקות_ערים,B-SAFED,31,11,ROW_TOTAL,/לפי הסוג/עבודות שונות,"ס""ה: categories sum 32, printed 29",editorial,1
+בדיקות_ערים,B-SAFED,31,11,ROW_TOTAL,/לפי הסוג/בלי עבודה,"זכרים: categories sum 56, printed 59",editorial,1
+בדיקות_ערים,B-SAFED,31,11,ROW_TOTAL,/לפי הסוג/בלי עבודה,"ס""ה: categories sum 179, printed 182",editorial,1
+בדיקות_סדר_כניסה,B-ENTRY,118,3,BLOCK_SUM,הסכום הכולל/לפי השנים,"סך-הכל/נפשות: rows sum 4457, printed total 4437",editorial,1
+בדיקות_סדר_כניסה,B-ENTRY,118,3,ROW_TOTAL,"הסכום הכולל/לפי השנים/תרס""ו","נפשות: categories sum 131, printed 151",editorial,1
+בדיקות_סדר_כניסה,B-ENTRY,118,3,BLOCK_SUM,הגליל העליון/לפי השנים,"סך-הכל/נפשות: rows sum 1053, printed total 1063",editorial,1
+בדיקות_סדר_כניסה,B-ENTRY,118,3,ROW_TOTAL,"הגליל העליון/לפי השנים/תרס""ו","נפשות: categories sum 37, printed 27",editorial,1
+בדיקות_סדר_כניסה,B-ENTRY,120,4,ROW_TOTAL,"/לפי השנים/תרס""ט","נפשות: categories sum 307, printed 308",editorial,1
+בדיקות_סדר_כניסה,B-ENTRY,120,4,ROW_TOTAL,"/לפי השנים/תרע""א","נפשות: categories sum 309, printed 308",editorial,1

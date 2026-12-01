@@ -1,0 +1,122 @@
+﻿place_id,wikidata_qid,wikidata_label,lat,lon,coord_method,coord_source,coord_note,layer,needs_review
+PL001,Q198399,זכרון יעקב,32.570833,34.951667,wikidata,wikidata:Q198399,,enrichment,1
+PL002,Q471886,חדרה,32.450000,34.916667,wikidata,wikidata:Q471886,,enrichment,1
+PL003,Q757398,עתלית,32.687222,34.938333,wikidata,wikidata:Q757398,המושבה עתלית (לא האתר הארכאולוגי),enrichment,1
+PL004,Q2777355,מאיר שפיה,32.590339,34.970639,wikidata,wikidata:Q2777355,מושבת שפיה; היום כפר הנוער מאיר שפיה באותו מקום,enrichment,1
+PL005,Q2889218,בת שלמה,32.596897,35.003197,wikidata,wikidata:Q2889218,,enrichment,1
+PL006,Q123685287,כרכור,32.471111,34.967500,proxy,proxy:Q2475182,"לפריט כרכור (יישוב לשעבר) אין נ""צ; נלקחה הנ""צ של פרדס חנה-כרכור (מרכז המועצה, כ-1–2 ק""מ מכרכור ההיסטורית)",enrichment,1
+PL008,Q1676894,יבנאל,32.709497,35.499400,wikidata,wikidata:Q1676894,,enrichment,1
+PL009,Q2916589,אילניה,32.758333,35.401944,wikidata,wikidata:Q2916589,"סג'רה = אילניה, באותו מקום",enrichment,1
+PL010,Q1186956,כפר תבור,32.687139,35.420222,wikidata,wikidata:Q1186956,כפר תבור (מסחה),enrichment,1
+PL011,Q2891213,כנרת,32.722500,35.564200,wikidata,wikidata:Q2891213,המושבה כנרת,enrichment,1
+PL012,Q1004796,מרחביה,32.605278,35.307778,wikidata,wikidata:Q1004796,מרחביה (המושב; הקואופרציה של 1911 באותו אתר),enrichment,1
+PL013,Q2917281,מנחמיה,32.667700,35.554000,wikidata,wikidata:Q2917281,מנחמיה (בדפוס מלחמיה),enrichment,1
+PL014,Q2900552,בית-גן,32.713297,35.496097,wikidata,wikidata:Q2900552,,enrichment,1
+PL015,Q15267498,פוריה,32.733333,35.533333,wikidata,wikidata:Q15267498,"פוריה; ב-1917 חוות פוריה, סמוך לנ""צ",enrichment,1
+PL016,Q2916182,מגדל,32.839078,35.499294,wikidata,wikidata:Q2916182,,enrichment,1
+PL017,Q2776808,מצפה,32.790556,35.509444,wikidata,wikidata:Q2776808,,enrichment,1
+PL018,Q2371396,דגניה א,32.708100,35.574900,wikidata,wikidata:Q2371396,דגניה של 1917 = דגניה א',enrichment,1
+PL019,Q2916649,תל עדשים,32.655200,35.301100,wikidata,wikidata:Q2916649,תל עדש = תל עדשים,enrichment,1
+PL020,Q2915661,ראמה,32.939250,35.367114,wikidata,wikidata:Q2915661,"ראמה, כפר בגליל שבו ישבו יהודים",enrichment,1
+PL021,Q525649,ראש פינה,32.969086,35.542456,wikidata,wikidata:Q525649,,enrichment,1
+PL022,Q1011497,מטולה,33.278889,35.576667,wikidata,wikidata:Q1011497,,enrichment,1
+PL023,Q2639602,יסוד המעלה,33.056111,35.604167,wikidata,wikidata:Q2639602,,enrichment,1
+PL024,Q2911080,משמר הירדן,33.013800,35.620839,wikidata,wikidata:Q2911080,"משמר הירדן ההיסטורית (מושבת עבר), לא המושב של היום",enrichment,1
+PL025,Q2915001,פקיעין,32.977500,35.333333,wikidata,wikidata:Q2915001,,enrichment,1
+PL026,Q2410542,מחניים,32.989300,35.570300,wikidata,wikidata:Q2410542,מחניים; הקיבוץ של היום סמוך לאתר המושבה של 1917,enrichment,1
+PL027,Q5349598,עין זיתים,32.997200,35.485903,wikidata,wikidata:Q5349598,"עין זיתים, מושבה לשעבר",enrichment,1
+PL028,Q1487392,כפר גלעדי,33.242500,35.575000,wikidata,wikidata:Q1487392,,enrichment,1
+PL029,Q567912,איילת השחר,33.022797,35.577597,wikidata,wikidata:Q567912,,enrichment,1
+PL030,Q2094886,תל חי,33.235000,35.578333,wikidata,wikidata:Q2094886,חוות תל חי,enrichment,1
+PL031,Q921505,גדרה,31.813889,34.778333,wikidata,wikidata:Q921505,,enrichment,1
+PL032,Q2919698,הר-טוב,31.764706,34.999611,wikidata,wikidata:Q2919698,"הר טוב, מושבה לשעבר",enrichment,1
+PL033,Q2916387,מוצא,31.793919,35.168458,wikidata,wikidata:Q2916387,,enrichment,1
+PL034,Q181856,מקוה ישראל,32.033333,34.783333,wikidata,wikidata:Q181856,,enrichment,1
+PL035,Q25492963,נחלת יהודה,31.982789,34.806869,wikidata,wikidata:Q25492963,,enrichment,1
+PL036,Q168162,נס ציונה,31.933333,34.800000,wikidata,wikidata:Q168162,,enrichment,1
+PL037,Q1914736,מזכרת בתיה,31.854540,34.841950,wikidata,wikidata:Q1914736,עקרון = מזכרת בתיה,enrichment,1
+PL038,Q190828,פתח תקווה,32.083333,34.883333,wikidata,wikidata:Q190828,,enrichment,1
+PL039,Q201051,ראשון לציון,31.950000,34.800000,wikidata,wikidata:Q201051,,enrichment,1
+PL040,Q207350,רחובות,31.891389,34.807778,wikidata,wikidata:Q207350,,enrichment,1
+PL041,Q2916272,באר טוביה,31.736050,34.723836,wikidata,wikidata:Q2916272,"באר טוביה; המושב של היום על אדמות המושבה (קסטינה), הנ""צ בקירוב",enrichment,1
+PL042,Q2640170,באר יעקב,31.943611,34.839167,wikidata,wikidata:Q2640170,,enrichment,1
+PL043,Q6794443,בני יהודה (מושבה),32.801106,35.663113,wikidata,wikidata:Q6794443,בני יהודה ההיסטורית בגולן (לא המושב של היום); לא נמנתה,enrichment,1
+PL044,Q7189221,גבעת עדה,32.518056,35.044444,wikidata,wikidata:Q7189221,גבעת עדה ההיסטורית,enrichment,1
+PL045,Q659949,כפר אוריה,31.793600,34.948397,wikidata,wikidata:Q659949,כפר אוריה; המושב של היום סמוך לאתר 1912,enrichment,1
+PL046,Q152436,כפר סבא,32.185783,34.907683,wikidata,wikidata:Q152436,כפר סבא; המושבה של 1917 בשטח העיר של היום,enrichment,1
+PL047,Q5349575,עין גנים,32.085111,34.896333,wikidata,wikidata:Q5349575,,enrichment,1
+PL049,Q41621,חיפה,32.819167,34.999167,wikidata,wikidata:Q41621,,enrichment,1
+PL050,Q151920,טבריה,32.775458,35.542011,wikidata,wikidata:Q151920,,enrichment,1
+PL051,Q188336,צפת,32.965833,35.498333,wikidata,wikidata:Q188336,,enrichment,1
+PL052,Q126084,עכו,32.926111,35.083889,wikidata,wikidata:Q126084,,enrichment,1
+PL053,Q82070,‏צוֹר‎,33.266670,35.200000,wikidata,wikidata:Q82070,צור שבלבנון,enrichment,1
+PL054,Q163490,צידון,33.560413,35.375272,wikidata,wikidata:Q163490,,enrichment,1
+PL055,Q990657,שפרעם,32.805556,35.169444,wikidata,wikidata:Q990657,,enrichment,1
+PL056,Q152368,בית שאן,32.496111,35.498889,wikidata,wikidata:Q152368,,enrichment,1
+PL057,Q214178,שכם,32.220833,35.262778,wikidata,wikidata:Q214178,שכם (נבלוס),enrichment,1
+PL058,Q1218,ירושלים,31.776679,35.234156,wikidata,wikidata:Q1218,,enrichment,1
+PL059,Q180294,יפו,32.052222,34.753056,wikidata,wikidata:Q180294,,enrichment,1
+PL060,Q168225,חברון,31.535000,35.098611,wikidata,wikidata:Q168225,,enrichment,1
+PL061,Q221447,רמלה,31.927500,34.862500,wikidata,wikidata:Q221447,,enrichment,1
+PL062,Q207540,לוד,31.965599,34.891688,wikidata,wikidata:Q207540,,enrichment,1
+PL063,Q47492,עזה,31.507500,34.459722,wikidata,wikidata:Q47492,,enrichment,1
+PL064,Q41843,באר שבע,31.252222,34.786667,wikidata,wikidata:Q41843,,enrichment,1
+PL066,Q2895304,בן שמן,31.954000,34.924900,wikidata,wikidata:Q2895304,,enrichment,1
+PL067,Q2916639,חולדה,31.832300,34.883400,wikidata,wikidata:Q2916639,"חולדה; ב-1917 חוות חולדה, הקיבוץ (1930) סמוך",enrichment,1
+PL068,Q748670,רוחמה,31.496678,34.705639,wikidata,wikidata:Q748670,"רוחמה; ב-1917 חוות רוחמה, הקיבוץ (1944) סמוך לאתר",enrichment,1
+PL069,Q12404584,ביתניה עילית,32.714570,35.548190,wikidata,wikidata:Q12404584,"ביתניה (עילית), אתר ההתיישבות",enrichment,1
+PL070,Q1026838,"כפר מל""ל",32.167900,34.895097,wikidata,wikidata:Q1026838,"עין חי = כפר מל""ל, באותו מקום",enrichment,1
+PL072,Q7000333,בתי ורשה (יפו),32.054500,34.761920,wikidata,wikidata:Q7000333,,enrichment,1
+PL075,Q6636599,מחנה יוסף,32.061667,34.765278,wikidata,wikidata:Q6636599,,enrichment,1
+PL076,Q2632900,נווה צדק,32.061444,34.764750,wikidata,wikidata:Q2632900,,enrichment,1
+PL077,Q6966107,נווה שלום,32.061260,34.765590,wikidata,wikidata:Q6966107,,enrichment,1
+PL078,Q33935,תל אביב-יפו,32.080000,34.780000,wikidata,wikidata:Q33935,"הנ""צ בוויקידאטה היא מרכז העיר של היום; תל אביב של 1917 (אחוזת בית ושכונותיה, Q12403674) שכנה כ-2 ק""מ דרומית-מערבית",enrichment,1
+PL079,,,32.054480,34.753040,proxy,proxy:Q7083682,"""העיר"" = יפו העירונית; נ""צ של יפו העתיקה",enrichment,1
+PL088,Q12016620,אבן ישראל,31.783197,35.217075,wikidata,wikidata:Q12016620,,enrichment,1
+PL089,Q12042270,אהל משה,31.783311,35.212881,wikidata,wikidata:Q12042270,,enrichment,1
+PL090,Q17012943,אוהל שלמה,31.786600,35.210400,wikidata,wikidata:Q17012943,,enrichment,1
+PL091,Q12411697,שכונת אחווה,31.789970,35.219810,wikidata,wikidata:Q12411697,,enrichment,1
+PL092,Q2903043,בית דוד,31.783078,35.219819,wikidata,wikidata:Q2903043,,enrichment,1
+PL093,Q6925985,בית יוסף,,,none,,"אין נ""צ בוויקידאטה",enrichment,1
+PL094,Q2900321,בית יעקב,31.785288,35.211436,wikidata,wikidata:Q2900321,,enrichment,1
+PL095,Q2916609,בית ישראל,31.788889,35.222778,wikidata,wikidata:Q2916609,,enrichment,1
+PL097,,,31.777780,35.220560,proxy,proxy:Q2905533,"ברכת ממלה: אין פריט לשכונה; נ""צ של בריכת ממילא",enrichment,1
+PL098,Q2916491,בתי אונגרין,31.786530,35.224290,wikidata,wikidata:Q2916491,,enrichment,1
+PL100,Q6909567,בתי הורנשטיין,31.787749,35.217426,wikidata,wikidata:Q6909567,,enrichment,1
+PL102,Q7004447,בתי ויטנברג,,,none,,"אין נ""צ בוויקידאטה",enrichment,1
+PL103,Q86004299,בתי ורנר,31.787516,35.221517,wikidata,wikidata:Q86004299,,enrichment,1
+PL104,Q4868751,בתי ורשה (ירושלים),31.787920,35.220020,wikidata,wikidata:Q4868751,,enrichment,1
+PL108,Q12404756,בתי מחסה,31.774370,35.232240,wikidata,wikidata:Q12404756,בתי מחסה ברובע היהודי,enrichment,1
+PL109,Q11060794,בתי מינסק,31.781594,35.214200,wikidata,wikidata:Q11060794,,enrichment,1
+PL110,Q6760570,בתי נייטין,31.785975,35.224794,wikidata,wikidata:Q6760570,בתי נייטין,enrichment,1
+PL111,,,31.792940,35.218740,proxy,proxy:Q2037512,"בתי סעידוף בשכונת הבוכרים; נ""צ של שכונת הבוכרים",enrichment,1
+PL115,Q2778178,גבעת שאול,31.789325,35.191869,wikidata,wikidata:Q2778178,,enrichment,1
+PL116,Q6829482,ג'ורת אל-ענב,,,none,,"אין נ""צ בוויקידאטה",enrichment,1
+PL117,Q10860774,זיכרון טוביה,31.783250,35.212140,wikidata,wikidata:Q10860774,,enrichment,1
+PL118,Q2778223,זיכרון משה,31.787400,35.216700,wikidata,wikidata:Q2778223,,enrichment,1
+PL120,,,31.786750,35.215310,proxy,proxy:Q124728058,"יגיע כפים: נ""צ של בית הכנסת יגיע כפיים שבשכונה",enrichment,1
+PL121,Q2915461,ימין משה,31.772000,35.224600,wikidata,wikidata:Q2915461,,enrichment,1
+PL126,Q1025293,מאה שערים,31.786944,35.222222,wikidata,wikidata:Q1025293,,enrichment,1
+PL127,Q2904793,מזכרת משה,31.783097,35.213781,wikidata,wikidata:Q2904793,,enrichment,1
+PL128,Q2905173,מחנה יהודה,31.784722,35.210833,wikidata,wikidata:Q2905173,,enrichment,1
+PL129,Q12038256,משכנות ישראל,31.782640,35.214740,wikidata,wikidata:Q12038256,,enrichment,1
+PL130,Q1898349,משכנות שאננים,31.771403,35.224347,wikidata,wikidata:Q1898349,,enrichment,1
+PL132,Q55650578,נחלת צבי,31.788452,35.221395,wikidata,wikidata:Q55650578,,enrichment,1
+PL133,Q25491310,נחלת צדוק,31.778439,35.210619,wikidata,wikidata:Q25491310,,enrichment,1
+PL134,Q112939987,נחלת ציון,,,none,,"אין נ""צ בוויקידאטה",enrichment,1
+PL135,Q2918285,נחלת שבעה,31.780373,35.219266,wikidata,wikidata:Q2918285,,enrichment,1
+PL136,Q6959171,נחלת שמעון,31.790700,35.228239,wikidata,wikidata:Q6959171,,enrichment,1
+PL137,Q2448062,סילואן,31.770000,35.237000,wikidata,wikidata:Q2448062,סילואן (כפר השילוח),enrichment,1
+PL138,Q12057208,סוכת שלום,31.782880,35.215140,wikidata,wikidata:Q12057208,,enrichment,1
+PL139,Q6913032,עזרת ישראל,31.783889,35.217611,wikidata,wikidata:Q6913032,,enrichment,1
+PL142,Q7015091,רחוב היהודים (ירושלים),31.775560,35.231080,wikidata,wikidata:Q7015091,רחוב היהודים ברובע היהודי,enrichment,1
+PL143,Q2037512,שכונת הבוכרים,31.792940,35.218740,wikidata,wikidata:Q2037512,רחובות = שכונת הבוכרים,enrichment,1
+PL144,Q16129043,"רחוב חב""ד",31.774944,35.230750,wikidata,wikidata:Q16129043,,enrichment,1
+PL146,Q12411325,רחוב אתיופיה,31.784690,35.220750,wikidata,wikidata:Q12411325,רחוב החבשים = רחוב אתיופיה,enrichment,1
+PL147,Q2091860,רחוב יפו,31.786442,35.210108,wikidata,wikidata:Q2091860,,enrichment,1
+PL150,Q10398247,שבת צדק,31.785353,35.208506,wikidata,wikidata:Q10398247,,enrichment,1
+PL153,Q7496987,שכונת שמעון הצדיק,31.792389,35.230961,wikidata,wikidata:Q7496987,,enrichment,1
+PL154,Q2916495,שערי חסד,31.779619,35.211247,wikidata,wikidata:Q2916495,,enrichment,1
+PL155,Q12411908,שערי ירושלים,31.787420,35.209700,wikidata,wikidata:Q12411908,,enrichment,1
+PL159,Q10395160,שערי צדק (שכונה),31.786967,35.211575,wikidata,wikidata:Q10395160,,enrichment,1
+PL161,,,31.781639,35.230500,proxy,proxy:Q947597,"שער שכם (בתי הגורזים): נ""צ של שער שכם",enrichment,1

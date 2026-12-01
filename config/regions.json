@@ -1,0 +1,23 @@
+{
+ "_readme": "הקבוצות כפי שהספר מקבץ אותן (מתוך group_printed), עם צבע ותווית אנגלית.",
+ "מושבות שומרון": {
+  "en": "Samaria colonies",
+  "color": "#1b9e77"
+ },
+ "מושבות הגליל התחתון": {
+  "en": "Lower Galilee colonies",
+  "color": "#d95f02"
+ },
+ "מושבות הגליל העליון": {
+  "en": "Upper Galilee colonies",
+  "color": "#7570b3"
+ },
+ "יהודה": {
+  "en": "Judea colonies",
+  "color": "#e7298a"
+ },
+ "עיר": {
+  "en": "Cities",
+  "color": "#1f78b4"
+ }
+}

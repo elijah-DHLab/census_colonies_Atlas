@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this database, please cite it as below and credit the book as the source of the data."
+title: "Census of the Jews of Palestine, 1916–1919: a browsable database"
+type: dataset
+version: 0.1.0
+date-released: 2026-12-01
+license: CC-BY-4.0
+authors:
+  - name: "eLijah-Lab: an Incubator for Digital Humanities, University of Haifa"
+abstract: >-
+  A database and website built from the printed "Census of the Jews of Palestine" (Palestine Office,
+  Jaffa, 1918-1919; compiled by Meir Wilkansky), transcribed with model assistance and checked
+  by arithmetic and blind re-reading. Book data, editorial decisions, enrichment and computed
+  values are kept in separate layers. No DOI yet.
