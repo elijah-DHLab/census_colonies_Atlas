@@ -1,0 +1,747 @@
+{
+ "_readme": "מחרוזות הממשק. המפתחות מ-i18n_seed.json נכתבו באפיון (status=provided); השאר טיוטה של Claude (status=machine_translated, needs_review=1). נכנס ל-data/translations.csv כ-ui:<key>.",
+ "site_title": [
+  "מפקד יהודי ארץ ישראל, 1916–1919: הטיוטה",
+  "Census of the Jews of Palestine, 1916–1919: the draft"
+ ],
+ "site_sub": [
+  "ספירת יהודי ארץ ישראל כפי שהודפסה: מושבות, ערים ושכונות",
+  "The printed census of the Jews of Palestine: colonies, towns and neighbourhoods"
+ ],
+ "map": [
+  "מפה",
+  "Map"
+ ],
+ "place": [
+  "מקום",
+  "Place"
+ ],
+ "region": [
+  "אזור",
+  "Region"
+ ],
+ "timeline": [
+  "ציר זמן",
+  "Timeline"
+ ],
+ "query": [
+  "תשאול והצלבות",
+  "Query and cross-tabs"
+ ],
+ "examples": [
+  "שאלות לדוגמה",
+  "Example questions"
+ ],
+ "about": [
+  "אודות ושיטה",
+  "About and method"
+ ],
+ "lang_toggle": [
+  "English",
+  "עברית"
+ ],
+ "layer_book": [
+  "ספר",
+  "Book"
+ ],
+ "layer_editorial": [
+  "עריכה",
+  "Editorial"
+ ],
+ "layer_enrichment": [
+  "העשרה",
+  "Enrichment"
+ ],
+ "layer_computed": [
+  "חישוב",
+  "Computed"
+ ],
+ "as_printed": [
+  "כמודפס",
+  "As printed"
+ ],
+ "corrected": [
+  "מתוקן",
+  "Corrected"
+ ],
+ "no_location": [
+  "ללא מיקום",
+  "No location"
+ ],
+ "households": [
+  "בתי-אב",
+  "Households"
+ ],
+ "persons": [
+  "נפשות",
+  "Persons"
+ ],
+ "credit": [
+  "פרויקט של מעבדת אליהו – מעבדה וחממה למדעי הרוח הדיגיטליים, אוניברסיטת חיפה",
+  "A project of eLijah-Lab: an Incubator for Digital Humanities, University of Haifa"
+ ],
+ "license_line": [
+  "נתונים: CC BY 4.0 · קוד: MIT · אין בו תמונות מהסריקה",
+  "Data: CC BY 4.0 · Code: MIT · no scan images"
+ ],
+ "data_version": [
+  "גרסת נתונים",
+  "Data version"
+ ],
+ "loading": [
+  "טוען…",
+  "Loading…"
+ ],
+ "error_load": [
+  "שגיאה בטעינת הנתונים. אם פתחת את הקובץ ישירות, הפעל שרת מקומי (ראה README).",
+  "Could not load the data. If you opened the file directly, run a local server (see README)."
+ ],
+ "color_by": [
+  "צבע לפי",
+  "Colour by"
+ ],
+ "size_by": [
+  "גודל לפי",
+  "Size by"
+ ],
+ "group": [
+  "קבוצה",
+  "Group"
+ ],
+ "none": [
+  "ללא",
+  "None"
+ ],
+ "show_hoods": [
+  "הצג שכונות (ירושלים, יפו)",
+  "Show neighbourhoods (Jerusalem, Jaffa)"
+ ],
+ "select_area": [
+  "בחירת מלבן",
+  "Select area"
+ ],
+ "select_area_help": [
+  "גרור על המפה כדי לבחור מקומות; הבחירה נפתחת בתצוגת אזור.",
+  "Drag on the map to select places; the selection opens in the region view."
+ ],
+ "proxy_coord": [
+  "קואורדינטה מקורבת (מפריט סמוך)",
+  "Approximate coordinate (from a related item)"
+ ],
+ "map_layer_note": [
+  "מיקומי המקומות הם שכבת העשרה (Wikidata), לא חלק מהספר.",
+  "Place locations are an enrichment layer (Wikidata), not part of the book."
+ ],
+ "map_table": [
+  "רשימת המקומות (חלופה טבלאית למפה)",
+  "List of places (table alternative to the map)"
+ ],
+ "open_card": [
+  "פתח כרטיס",
+  "Open card"
+ ],
+ "choose_place": [
+  "בחר מקום",
+  "Choose a place"
+ ],
+ "search_place": [
+  "חיפוש מקום…",
+  "Search a place…"
+ ],
+ "type": [
+  "סוג",
+  "Type"
+ ],
+ "type_colony": [
+  "מושבה",
+  "Colony"
+ ],
+ "type_city": [
+  "עיר",
+  "Town"
+ ],
+ "type_neighborhood": [
+  "שכונה",
+  "Neighbourhood"
+ ],
+ "type_aggregate": [
+  "קטגוריה מאוחדת",
+  "Combined category"
+ ],
+ "variants": [
+  "כתיבים",
+  "Spellings"
+ ],
+ "parent": [
+  "חלק מ",
+  "Part of"
+ ],
+ "founded": [
+  "שנת הקמה",
+  "Founded"
+ ],
+ "founded_primary": [
+  "טבלת הייסוד",
+  "Founding table"
+ ],
+ "founded_secondary": [
+  "תאריך משני מהערת הספר",
+  "Secondary date from the book's note"
+ ],
+ "census_date": [
+  "מועד הספירה",
+  "Census date"
+ ],
+ "census_of_city": [
+  "מועד הספירה של העיר",
+  "census date of the town"
+ ],
+ "age_at_census": [
+  "גיל בעת הספירה",
+  "Age at census"
+ ],
+ "years": [
+  "שנים",
+  "years"
+ ],
+ "enrichment_block": [
+  "העשרה",
+  "Enrichment"
+ ],
+ "wikidata": [
+  "Wikidata",
+  "Wikidata"
+ ],
+ "location": [
+  "מיקום",
+  "Location"
+ ],
+ "coord_method": [
+  "שיטת הקביעה",
+  "Method"
+ ],
+ "population": [
+  "אוכלוסייה",
+  "Population"
+ ],
+ "pop_general": [
+  "כללי",
+  "General"
+ ],
+ "pop_yemenites": [
+  "תימנים",
+  "Yemenites"
+ ],
+ "pop_workers": [
+  "פועלים",
+  "Workers"
+ ],
+ "pop_note": [
+  "שלוש האוכלוסיות חופפות (תימנים ופועלים נכללים גם בכללי) ואין לחבר ביניהן.",
+  "The three populations overlap (Yemenites and workers are also in General) and must not be added together."
+ ],
+ "subgroup": [
+  "תת-קבוצה",
+  "Subgroup"
+ ],
+ "all": [
+  "הכל",
+  "All"
+ ],
+ "parents": [
+  "הורים",
+  "Parents"
+ ],
+ "children": [
+  "בנים",
+  "Children"
+ ],
+ "source": [
+  "מקור",
+  "Source"
+ ],
+ "pdf_page": [
+  "עמוד PDF",
+  "PDF page"
+ ],
+ "printed_page": [
+  "עמוד מודפס",
+  "Printed page"
+ ],
+ "booklet": [
+  "חוברת",
+  "Booklet"
+ ],
+ "table": [
+  "טבלה",
+  "Table"
+ ],
+ "other_sources": [
+  "טבלאות נוספות לממד זה",
+  "Other tables for this dimension"
+ ],
+ "historical_table": [
+  "טבלה על שנה קודמת (לא מועד הספירה)",
+  "Table about an earlier year (not the census date)"
+ ],
+ "notes_book": [
+  "הערות הספר",
+  "The book's notes"
+ ],
+ "issues": [
+  "דגלים ותיקונים בעמודים אלה",
+  "Flags and corrections on these pages"
+ ],
+ "flag_printed_error": [
+  "טעות דפוס מסומנת: הערך נשמר כמודפס",
+  "Marked printing error: kept as printed"
+ ],
+ "flag_unreadable": [
+  "ערך לא קריא",
+  "Unreadable value"
+ ],
+ "flag_correction": [
+  "הוצע תיקון (לא אומת)",
+  "A correction was proposed (not verified)"
+ ],
+ "flag_flag": [
+  "דגל עריכה",
+  "Editorial flag"
+ ],
+ "region_avg": [
+  "ממוצע הקבוצה",
+  "Group average"
+ ],
+ "share": [
+  "אחוז",
+  "Share"
+ ],
+ "value": [
+  "ערך",
+  "Value"
+ ],
+ "total": [
+  "סך-הכל",
+  "Total"
+ ],
+ "no_data": [
+  "אין נתונים",
+  "No data"
+ ],
+ "no_tables": [
+  "לא נמצאו טבלאות למקום זה.",
+  "No tables for this place."
+ ],
+ "region_choose": [
+  "בחר קבוצה מהספר או בחר מקומות במפה",
+  "Choose a group from the book, or select places on the map"
+ ],
+ "region_selected": [
+  "נבחרו",
+  "Selected"
+ ],
+ "places_word": [
+  "מקומות",
+  "places"
+ ],
+ "computed_sum": [
+  "סכום המקומות (חישוב)",
+  "Sum of places (computed)"
+ ],
+ "printed_sum": [
+  "הסכום המודפס בפרק",
+  "Printed chapter total"
+ ],
+ "difference": [
+  "הפרש",
+  "Difference"
+ ],
+ "no_printed_sum": [
+  "אין סכום מודפס לבחירה זו: מוצג חישוב בלבד.",
+  "There is no printed total for this selection: computed only."
+ ],
+ "exclude_pending": [
+  "החרג ערכים הממתינים לאימות (טעויות דפוס, דגלים)",
+  "Exclude values awaiting verification (printing errors, flags)"
+ ],
+ "pending_included": [
+  "ערכים הממתינים לאימות נכללים כמודפסים ומסומנים ⚑.",
+  "Values awaiting verification are included as printed and marked ⚑."
+ ],
+ "warn_dates": [
+  "אזהרה: המקומות שנבחרו נספרו במועדים שונים",
+  "Warning: the selected places were counted at different dates"
+ ],
+ "places_table": [
+  "טבלת המקומות",
+  "Places table"
+ ],
+ "columns": [
+  "עמודות",
+  "Columns"
+ ],
+ "export_csv": [
+  "ייצוא CSV",
+  "Export CSV"
+ ],
+ "export_json": [
+  "ייצוא JSON",
+  "Export JSON"
+ ],
+ "pvc_title": [
+  "סכום מודפס מול מחושב (עמודי הפרק)",
+  "Printed vs. computed totals (chapter pages)"
+ ],
+ "pvc_basis_places": [
+  "לפי המושבות",
+  "over the colonies"
+ ],
+ "pvc_basis_communities": [
+  "לפי העדות",
+  "over the communities"
+ ],
+ "pvc_only_gaps": [
+  "הצג רק פערים",
+  "Show gaps only"
+ ],
+ "tl_age": [
+  "גיל המושבה בעת הספירה",
+  "Age of the colony at the census"
+ ],
+ "tl_migration": [
+  "עיתוי ההגירה (סדר הכניסה)",
+  "Timing of immigration (order of entry)"
+ ],
+ "tl_series": [
+  "סדרות היסטוריות שבספר",
+  "Historical series printed in the book"
+ ],
+ "tl_y": [
+  "משתנה (ציר Y)",
+  "Variable (Y axis)"
+ ],
+ "tl_founding_kind": [
+  "שנת ההקמה לפי",
+  "Founding year from"
+ ],
+ "tl_census_filter": [
+  "שנת הספירה",
+  "Census year"
+ ],
+ "tl_bins": [
+  "קבוצות גיל של 5 שנים",
+  "5-year age groups"
+ ],
+ "tl_missing": [
+  "מקומות בלי שנת הקמה או בלי מועד ספירה",
+  "Places without a founding year or a census date"
+ ],
+ "tl_relative": [
+  "\"ערך יחסי\" כפי שהספר מגדירו; שנת תרע\"ט חלקית בחוברת ב'.",
+  "\"Relative value\" as defined by the book; the year 5679 is partial in booklet B."
+ ],
+ "tl_table": [
+  "טבלת הסדר",
+  "Entry table"
+ ],
+ "tl_categories": [
+  "קטגוריות",
+  "Categories"
+ ],
+ "var_farmers": [
+  "שיעור האכרים בראשי בתי-האב",
+  "Share of farmers among household heads"
+ ],
+ "var_hhsize": [
+  "נפשות לבית-אב",
+  "Persons per household"
+ ],
+ "var_native": [
+  "שיעור ילידי ארץ ישראל",
+  "Share born in Palestine"
+ ],
+ "var_yemenites": [
+  "שיעור התימנים (נפשות)",
+  "Share of Yemenites (persons)"
+ ],
+ "var_hebrew": [
+  "שיעור דוברי עברית",
+  "Share of Hebrew speakers"
+ ],
+ "var_recent": [
+  "בתי-אב שישבו במקום פחות מ-5 שנים",
+  "Households resident in the place under 5 years"
+ ],
+ "var_persons": [
+  "נפשות",
+  "Persons"
+ ],
+ "var_age": [
+  "גיל בעת הספירה",
+  "Age at census"
+ ],
+ "q_scope": [
+  "1. היקף",
+  "1. Scope"
+ ],
+ "q_pop": [
+  "2. אוכלוסייה",
+  "2. Population"
+ ],
+ "q_dim": [
+  "3. ממד",
+  "3. Dimension"
+ ],
+ "q_dim2": [
+  "ממד שני (הצלבה מודפסת)",
+  "Second dimension (printed cross-tab)"
+ ],
+ "q_measure": [
+  "4. מדד",
+  "4. Measure"
+ ],
+ "q_filter": [
+  "5. סינון",
+  "5. Filter"
+ ],
+ "q_output": [
+  "6. פלט",
+  "6. Output"
+ ],
+ "q_scope_group": [
+  "קבוצה שבספר",
+  "A group in the book"
+ ],
+ "q_scope_places": [
+  "מקומות נבחרים",
+  "Selected places"
+ ],
+ "q_scope_map": [
+  "הבחירה מהמפה",
+  "The map selection"
+ ],
+ "q_add_place": [
+  "הוסף מקום",
+  "Add a place"
+ ],
+ "q_clear": [
+  "נקה",
+  "Clear"
+ ],
+ "q_cats": [
+  "קטגוריות להצגה",
+  "Categories to show"
+ ],
+ "q_place_cond": [
+  "תנאי על מקום (שוליים נפרדים)",
+  "Condition on places (separate margins)"
+ ],
+ "q_place_cond_help": [
+  "מסנן מקומות לפי שיעור קטגוריה בממד אחר. זה מסנן מקומות בלבד, ואינו אומר דבר על אותם אנשים.",
+  "Filters places by the share of a category in another dimension. It filters places only and says nothing about the same people."
+ ],
+ "q_cond_dim": [
+  "ממד התנאי",
+  "Condition dimension"
+ ],
+ "q_cond_cat": [
+  "קטגוריה",
+  "Category"
+ ],
+ "q_cond_min": [
+  "שיעור מינימלי (%)",
+  "Minimum share (%)"
+ ],
+ "q_xt_note": [
+  "הצלבה מודפסת: אותם אנשים, ממד × ממד, כפי שהספר מדפיס.",
+  "Printed cross-tab: the same people, dimension × dimension, as the book prints it."
+ ],
+ "q_xt_none": [
+  "הספר אינו מדפיס הצלבה של ממד זה ברמת ההיקף שנבחר.",
+  "The book prints no cross-tab of this dimension at the chosen level."
+ ],
+ "q_xt_choose": [
+  "בחר טבלה מודפסת",
+  "Choose a printed table"
+ ],
+ "q_matrix": [
+  "מטריצת זמינות",
+  "Availability matrix"
+ ],
+ "q_matrix_note": [
+  "נבנית אוטומטית מהטבלאות: כמה עמודים מדפיסים כל ממד בכל רמה. הצלבות מודפסות מפורטות מתחת.",
+  "Built automatically from the tables: how many pages print each dimension at each level. Printed cross-tabs are listed below."
+ ],
+ "q_permalink": [
+  "קישור קבוע",
+  "Permalink"
+ ],
+ "q_cite": [
+  "ציטוט",
+  "Citation"
+ ],
+ "q_copy": [
+  "העתק",
+  "Copy"
+ ],
+ "q_copied": [
+  "הועתק",
+  "Copied"
+ ],
+ "q_color_map": [
+  "צבע את המפה לפי התוצאה",
+  "Colour the map by this result"
+ ],
+ "q_run": [
+  "הצג",
+  "Show"
+ ],
+ "q_denominator": [
+  "המכנה: סך הממד במקום ובאוכלוסייה",
+  "Denominator: the dimension's total in the place and population"
+ ],
+ "q_chart": [
+  "תרשים",
+  "Chart"
+ ],
+ "q_result": [
+  "תוצאה",
+  "Result"
+ ],
+ "lvl_colony": [
+  "מושבה בודדת",
+  "Single colony"
+ ],
+ "lvl_chapter": [
+  "אזור מושבות (פרק)",
+  "Colony region (chapter)"
+ ],
+ "lvl_city": [
+  "עיר",
+  "Town"
+ ],
+ "lvl_neighborhood": [
+  "שכונה",
+  "Neighbourhood"
+ ],
+ "lvl_entry": [
+  "סדר הכניסה",
+  "Order of entry"
+ ],
+ "ex_intro": [
+  "כל שאלה פותחת את המסך המתאים עם השאילתה מוגדרת. הסייגים מוצגים ליד כל שאלה.",
+  "Each question opens the matching screen with the query set. Caveats are shown next to each question."
+ ],
+ "ex_dims": [
+  "ממדים והיקף",
+  "Dimensions and scope"
+ ],
+ "ex_screen": [
+  "מסך",
+  "Screen"
+ ],
+ "ex_caveat": [
+  "הסתייגות",
+  "Caveat"
+ ],
+ "ex_open": [
+  "פתח",
+  "Open"
+ ],
+ "review_title": [
+  "אזור האימות",
+  "Verification area"
+ ],
+ "review_note": [
+  "עמוד זה אינו מקושר מהאתר. אין בו כתיבה: ההחלטות יורדות כקובץ ונכנסות למאגר ב-Pull Request ל-review/review_log.csv.",
+  "This page is not linked from the site. It cannot write: decisions are downloaded as a file and enter the repository by a pull request to review/review_log.csv."
+ ],
+ "rv_type": [
+  "סוג",
+  "Type"
+ ],
+ "rv_status": [
+  "מצב",
+  "Status"
+ ],
+ "rv_chapter": [
+  "פרק",
+  "Chapter"
+ ],
+ "rv_printed": [
+  "כמודפס",
+  "As printed"
+ ],
+ "rv_proposal": [
+  "הצעה",
+  "Proposal"
+ ],
+ "rv_reason": [
+  "נימוק",
+  "Reason"
+ ],
+ "rv_decision": [
+  "החלטה",
+  "Decision"
+ ],
+ "rv_reviewer": [
+  "שם הבודק",
+  "Reviewer"
+ ],
+ "rv_note": [
+  "הערה",
+  "Note"
+ ],
+ "rv_download": [
+  "הורד קובץ החלטות (CSV)",
+  "Download decisions (CSV)"
+ ],
+ "rv_bulk": [
+  "אישור המוני של המסוננים",
+  "Bulk-approve the filtered items"
+ ],
+ "rv_bulk_criterion": [
+  "קריטריון (חובה לאישור המוני)",
+  "Criterion (required for bulk approval)"
+ ],
+ "rv_counts": [
+  "פריטים לפי מצב",
+  "Items by status"
+ ],
+ "rv_pct": [
+  "אחוז מאומתים לפי פרק וסוג",
+  "Share verified by chapter and type"
+ ],
+ "rv_pending": [
+  "ממתין",
+  "Pending"
+ ],
+ "rv_in_review": [
+  "בבדיקה",
+  "In review"
+ ],
+ "rv_verified": [
+  "מאומת",
+  "Verified"
+ ],
+ "rv_rejected": [
+  "נדחה",
+  "Rejected"
+ ],
+ "rv_needs_source": [
+  "דורש מקור נוסף",
+  "Needs another source"
+ ],
+ "rv_decided_here": [
+  "החלטות בדף זה (טרם הורדו)",
+  "Decisions on this page (not yet downloaded)"
+ ],
+ "rv_more": [
+  "הצג עוד",
+  "Show more"
+ ],
+ "table_alt": [
+  "הנתונים בטבלה (חלופה לתרשים)",
+  "The data as a table (alternative to the chart)"
+ ]
+}

@@ -1,9 +1,9 @@
 // Test the new research screens against the real static data, without a browser.
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {init} from '../site/js/data.js?v=3.4';
-import {setTranslations,setLang} from '../site/js/i18n.js?v=3.4';
-import {render,QUESTIONS,CHAPTERS} from '../site/js/atlas.js?v=3.4';
+import {init} from '../site/js/data.js?v=4.1';
+import {setTranslations,setLang} from '../site/js/i18n.js?v=4.1';
+import {render,QUESTIONS,CHAPTERS} from '../site/js/atlas.js?v=4.1';
 globalThis.fetch=async path=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(new URL('../site/'+path,import.meta.url),'utf8'))});
 const db=await init();setTranslations(db.i18n);
 class Element{innerHTML='';nodes=new Map();querySelector(k){if(!this.nodes.has(k))this.nodes.set(k,new Element());return this.nodes.get(k)}addEventListener(){}insertAdjacentHTML(_,s){this.innerHTML+=s;}}

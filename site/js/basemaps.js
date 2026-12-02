@@ -2,7 +2,7 @@
 // A small layers button on every map lets the reader move gently to the historical maps (laid over the
 // present-day map, with an opacity slider) or to a schematic background without tiles.
 // If the tile service cannot be reached, the map falls back to the schematic background by itself.
-import { getLang } from './i18n.js?v=3.4';
+import { getLang } from './i18n.js?v=4.1';
 const tr = (h, e) => (getLang() === 'he' ? h : e);
 
 export const BASEMAPS = [
@@ -43,7 +43,7 @@ export async function addCoast(map) {
   try { L.geoJSON(await coastPromise, { pane: 'coast', interactive: false, style: { color: '#b5b29b', weight: 1, fillColor: '#ede9dc', fillOpacity: 1 } }).addTo(map); } catch (e) { /* the map still works */ }
 }
 
-export function attachBases(map) {
+export function attachBases(map, o = {}) {
   if (typeof L === 'undefined') return () => {};
   let layers = [], disposed = false, loads = 0, errors = 0, fell = false, note = '';
   const clear = () => { layers.forEach((l) => map.removeLayer(l)); layers = []; };
@@ -77,9 +77,9 @@ export function attachBases(map) {
     refresh();
   };
   const Control = L.Control.extend({
-    options: { position: 'topleft' },
+    options: { position: o.position || 'topleft' },
     onAdd() {
-      const box = L.DomUtil.create('div', 'leaflet-bar census-layers');
+      const box = L.DomUtil.create('div', 'leaflet-bar census-layers' + ((o.position || '').endsWith('right') ? ' right' : ''));
       box.innerHTML = `<button type="button" class="bm-btn" aria-expanded="false" aria-label="${tr('מפות רקע', 'Basemaps')}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
         <div class="bm-panel" hidden><p class="bm-title">${tr('מפת רקע', 'Basemap')}</p>${BASEMAPS.map((b) => `<label><input type="radio" name="bm" value="${b.id}"> ${tr(b.h, b.e)}</label>`).join('')}
         <label class="bm-opacity" hidden>${tr('שקיפות המפה ההיסטורית', 'Historical map opacity')} <input type="range" min="15" max="100" value="${Math.round(opacityPref * 100)}"></label><p class="bm-note small"></p></div>`;

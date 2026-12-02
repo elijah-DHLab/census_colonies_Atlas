@@ -3,10 +3,10 @@
 //  - community cross-tabs of the chapters and of the city tables (printed cross-tabs only),
 //  - the entry-order (year of arrival x origin) matrices.
 // Nothing is estimated: a place without the needed table simply has no value.
-import { DB, dimShard, placeShard, unitShard, distribution, sections, columns, defaultColumn, norm, isTot, foundingYear } from './data.js?v=3.4';
-import { upperBound } from './ui.js?v=3.4';
-import { getLang } from './i18n.js?v=3.4';
-import { REGION_BOXES, inBox } from './scope.js?v=3.4';
+import { DB, dimShard, placeShard, unitShard, distribution, sections, columns, defaultColumn, norm, isTot, foundingYear, onWingReset } from './data.js?v=4.1';
+import { upperBound } from './ui.js?v=4.1';
+import { getLang } from './i18n.js?v=4.1';
+import { REGION_BOXES, inBox } from './scope.js?v=4.1';
 const tr = (h, e) => (getLang() === 'he' ? h : e);
 
 // ------------------------------------------------------------------ helpers
@@ -375,7 +375,8 @@ const entryCache = new Map();
 /** {rows:[{label, heb, greg}], origins:[{label, o}], get(rowLabel, originLabel, sec)} for an entry set */
 export async function entryMatrix(setId) {
   if (entryCache.has(setId)) return entryCache.get(setId);
-  const S = ENTRY_SETS.find((s) => s.id === setId), U = await unitShard(S.unit);
+  const S = ENTRY_SETS.find((s) => s.id === setId);
+  let U; try { U = await unitShard(S.unit); } catch (e) { entryCache.set(setId, null); return null; }   // a missing unit shows 'no data'
   const t = U.tables.find((q) => S.title.test(q.t || '') && /השנים/.test(q.sp || ''));
   let out = null;
   if (t) {
@@ -441,3 +442,70 @@ const MC = { ashk: '#356b64', seph: '#a54d35', yem: '#c58b2a', c_pers: '#75658b'
   native: '#356b64', born_ru: '#5a7fa8', born_ro: '#c58b2a', born_ye: '#a54d35', born_tr: '#75658b',
   hhs12: '#a9c4b6', hhs35: '#5a8f83', hhs6p: '#244d47', kol_sep: '#a54d35', kol_mag: '#8a6a3b', kol_rus: '#5a7fa8', kol_chabad: '#75658b', cit_ott: '#356b64', cit_aus: '#c58b2a' };
 for (const [id, c] of Object.entries(MC)) if (METRICS[id]) METRICS[id].color = c;
+
+// ------------------------------------------------------------------ statistics for the research views (v3.5)
+// Rank correlations, partial correlations and a principal-components analysis on ranks. Everything is computed live
+// from the colony table; nothing here depends on a precomputed file.
+export function rankAvg(v) {
+  const idx = v.map((_, i) => i).sort((a, b) => v[a] - v[b]), r = new Array(v.length);
+  let i = 0;
+  while (i < idx.length) { let j = i; while (j + 1 < idx.length && v[idx[j + 1]] === v[idx[i]]) j++; const avg = (i + j) / 2 + 1; for (let k = i; k <= j; k++) r[idx[k]] = avg; i = j + 1; }
+  return r;
+}
+export function spearman(x, y) { if (x.length < 6) return null; const p = pearson(rankAvg(x), rankAvg(y)); return p; }
+export function partialSp(x, y, z) {
+  const rxy = spearman(x, y), rxz = spearman(x, z), ryz = spearman(y, z);
+  if (rxy === null || rxz === null || ryz === null) return null;
+  const den = Math.sqrt(Math.max(1e-9, (1 - rxz * rxz) * (1 - ryz * ryz)));
+  return (rxy - rxz * ryz) / den;
+}
+function solve(A, b) {                       // small Gaussian elimination
+  const n = b.length, M = A.map((r, i) => [...r, b[i]]);
+  for (let c = 0; c < n; c++) {
+    let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    [M[c], M[p]] = [M[p], M[c]];
+    for (let r = c + 1; r < n; r++) { const f = M[r][c] / M[c][c]; for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k]; }
+  }
+  const x = new Array(n).fill(0);
+  for (let r = n - 1; r >= 0; r--) { let s = M[r][n]; for (let k = r + 1; k < n; k++) s -= M[r][k] * x[k]; x[r] = s / M[r][r]; }
+  return x;
+}
+/** residuals of y after an OLS fit on the columns of X (an intercept is added) */
+export function olsResid(y, cols) {
+  const n = y.length, X = Array.from({ length: n }, (_, i) => [1, ...cols.map((c) => c[i])]), p = X[0].length;
+  const XtX = Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, b) => X.reduce((s, r) => s + r[a] * r[b], 0)));
+  const Xty = Array.from({ length: p }, (_, a) => X.reduce((s, r, i) => s + r[a] * y[i], 0));
+  const beta = solve(XtX, Xty);
+  return y.map((v, i) => v - X[i].reduce((s, x, k) => s + x * beta[k], 0));
+}
+export function zResid(y, x) { const r = olsResid(y, [x]); const m = r.reduce((a, b) => a + b, 0) / r.length, sd = Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / r.length); return r.map((v) => v / sd); }
+/** eigen-decomposition of a symmetric matrix (cyclic Jacobi): {values, vectors} sorted by value, vectors as columns of V[i][k] */
+export function eigenSym(S) {
+  const n = S.length, A = S.map((r) => r.slice()), V = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)));
+  for (let sweep = 0; sweep < 60; sweep++) {
+    let off = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += A[i][j] * A[i][j];
+    if (off < 1e-18) break;
+    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) {
+      if (Math.abs(A[p][q]) < 1e-14) continue;
+      const th = (A[q][q] - A[p][p]) / (2 * A[p][q]), t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(t * t + 1), s = t * c;
+      for (let k = 0; k < n; k++) { const kp = A[k][p], kq = A[k][q]; A[k][p] = c * kp - s * kq; A[k][q] = s * kp + c * kq; }
+      for (let k = 0; k < n; k++) { const pk = A[p][k], qk = A[q][k]; A[p][k] = c * pk - s * qk; A[q][k] = s * pk + c * qk; }
+      for (let k = 0; k < n; k++) { const kp = V[k][p], kq = V[k][q]; V[k][p] = c * kp - s * kq; V[k][q] = s * kp + c * kq; }
+    }
+  }
+  const order = A.map((_, i) => i).sort((a, b) => A[b][b] - A[a][a]);
+  return { values: order.map((i) => A[i][i]), vectors: V.map((row) => order.map((i) => row[i])) };
+}
+/** PCA on rank-standardised columns. X: n x p raw values. Returns {ev, loadings[k][j], scores[i][k]} */
+export function pcaRanks(X) {
+  const n = X.length, p = X[0].length;
+  const cols = Array.from({ length: p }, (_, j) => rankAvg(X.map((r) => r[j])));
+  const Z = X.map((_, i) => cols.map((c) => c[i]));
+  for (let j = 0; j < p; j++) { const m = Z.reduce((s, r) => s + r[j], 0) / n, sd = Math.sqrt(Z.reduce((s, r) => s + (r[j] - m) ** 2, 0) / n); Z.forEach((r) => { r[j] = (r[j] - m) / sd; }); }
+  const C = Array.from({ length: p }, (_, a) => Array.from({ length: p }, (_, b) => Z.reduce((s, r) => s + r[a] * r[b], 0)));
+  const { values, vectors } = eigenSym(C), tot = values.reduce((a, b) => a + b, 0);
+  return { ev: values.map((v) => v / tot), loadings: values.map((_, k) => vectors.map((row) => row[k])), scores: Z.map((r) => values.map((_, k) => r.reduce((s, z, j) => s + z * vectors[j][k], 0))) };
+}
+export function mulberry32(a) { return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+onWingReset(() => { [dimCache, cityCache, mcache, crossCache, entryCache].forEach((m) => m.clear()); });

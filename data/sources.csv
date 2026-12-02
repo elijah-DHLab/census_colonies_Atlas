@@ -506,6 +506,7 @@ A-JAFFA,A,150,26,D,המין והגיל,city,book
 A-JAFFA,A,150,26,G,שפת-הדבור,city,book
 A-JAFFA,A,151,27,J,פרנסות אבות המשפחה,city,book
 A-JAFFA,A,152,28,L,פירוט סוגי הפרנסות בסדר אלפא-ביתי,city,book
+A-JAFFA,A,153,28,L,פירוט סוגי הפרנסות בסדר אלפא-ביתי,city,book
 A-JAFFA,A,154,30,K,עבודת הבנים,city,book
 A-JAFFA,A,155,31,A,תל-אביב: העדות,city,book
 A-JAFFA,A,155,31,B,תל-אביב: גודל בתי-האב,city,book
@@ -557,6 +558,7 @@ A-JERUSALEM,A,140,16,J,הפרנסות,city,book
 A-JERUSALEM,A,141,17,J,פרנסות ראשי בתי אב לעדותיהם,city,book
 A-JERUSALEM,A,141,17,K,עבודת הילדים,city,book
 A-JERUSALEM,A,142,18,L,"פירוט סוגי הפרנסות בסדר א""ב לפי העדות",city,book
+A-JERUSALEM,A,143,18,L,"פירוט סוגי הפרנסות בסדר א""ב לפי העדות",city,book
 A-JERUSALEM,A,144,20,A,סך-הכל — העדות,city,book
 A-JERUSALEM,A,144,20,B,סך-הכל — גודל בתי-האב,city,book
 A-JERUSALEM,A,144,20,D,סך-הכל — המין והגיל,city,book
@@ -582,6 +584,8 @@ A-JUDEA,A,171,47,H,הארץ אשר בה נולדו,chapter,book
 A-JUDEA,A,171,47,I,הארץ אשר ממנה באו,chapter,book
 A-JUDEA,A,172,48,E,זמן הישיבה במקום,chapter,book
 A-JUDEA,A,172,48,F,זמן הישיבה בארץ,chapter,book
+A-JUDEA,A,173,48,E,זמן הישיבה במקום,chapter,book
+A-JUDEA,A,173,48,F,זמן הישיבה בארץ,chapter,book
 A-JUDEA,A,174,50,J,פרנסות ראשי בתי-האב,chapter,book
 A-JUDEA,A,174,50,K,עבודת הבנים,chapter,book
 A-JUDEA,A,175,51,L,פירוט סוגי הפרנסות של ראשי בתי-האב,chapter,book
@@ -635,6 +639,7 @@ A-YEMENITES,A,219,95,L,"פירוט סוגי הפרנסות בסדר א""ב",chap
 B-ENTRY,B,116,110,V,בני שומרון והגליל (הערים והמושבות).,entry,book
 B-ENTRY,B,117,111,V,בני ערי שומרון והגליל.,entry,book
 B-ENTRY,B,118,112,V,בני מושבות שומרון והגליל.,entry,book
+B-ENTRY,B,119,112,V,בני מושבות שומרון והגליל.,entry,book
 B-ENTRY,B,120,114,V,פירוט ילידי ארץ-ישראל. (טבלא 1.),entry,book
 B-ENTRY,B,121,,U,סדור הספירה.,entry,book
 B-HAIFA,B,10,3,S,יהודי חיפה בשנים הקודמות,city,book

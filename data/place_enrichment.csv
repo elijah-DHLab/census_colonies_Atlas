@@ -39,7 +39,6 @@ PL038,Q190828,פתח תקווה,32.083333,34.883333,wikidata,wikidata:Q190828,,e
 PL039,Q201051,ראשון לציון,31.950000,34.800000,wikidata,wikidata:Q201051,,enrichment,1
 PL040,Q207350,רחובות,31.891389,34.807778,wikidata,wikidata:Q207350,,enrichment,1
 PL041,Q2916272,באר טוביה,31.736050,34.723836,wikidata,wikidata:Q2916272,"באר טוביה; המושב של היום על אדמות המושבה (קסטינה), הנ""צ בקירוב",enrichment,1
-PL042,Q2640170,באר יעקב,31.943611,34.839167,wikidata,wikidata:Q2640170,,enrichment,1
 PL043,Q6794443,בני יהודה (מושבה),32.801106,35.663113,wikidata,wikidata:Q6794443,בני יהודה ההיסטורית בגולן (לא המושב של היום); לא נמנתה,enrichment,1
 PL044,Q7189221,גבעת עדה,32.518056,35.044444,wikidata,wikidata:Q7189221,גבעת עדה ההיסטורית,enrichment,1
 PL045,Q659949,כפר אוריה,31.793600,34.948397,wikidata,wikidata:Q659949,כפר אוריה; המושב של היום סמוך לאתר 1912,enrichment,1
@@ -61,6 +60,7 @@ PL061,Q221447,רמלה,31.927500,34.862500,wikidata,wikidata:Q221447,,enrichment
 PL062,Q207540,לוד,31.965599,34.891688,wikidata,wikidata:Q207540,,enrichment,1
 PL063,Q47492,עזה,31.507500,34.459722,wikidata,wikidata:Q47492,,enrichment,1
 PL064,Q41843,באר שבע,31.252222,34.786667,wikidata,wikidata:Q41843,,enrichment,1
+PL065,Q2640170,באר יעקב,31.943611,34.839167,wikidata,wikidata:Q2640170,"Wikidata ו-נ""צ הועברו מ-PL042 (באר יעקב)",enrichment,1
 PL066,Q2895304,בן שמן,31.954000,34.924900,wikidata,wikidata:Q2895304,,enrichment,1
 PL067,Q2916639,חולדה,31.832300,34.883400,wikidata,wikidata:Q2916639,"חולדה; ב-1917 חוות חולדה, הקיבוץ (1930) סמוך",enrichment,1
 PL068,Q748670,רוחמה,31.496678,34.705639,wikidata,wikidata:Q748670,"רוחמה; ב-1917 חוות רוחמה, הקיבוץ (1944) סמוך לאתר",enrichment,1

@@ -1,0 +1,979 @@
+{
+ "name": "census-jews-palestine-1916-1919",
+ "title": "Census of the Jews of Palestine, 1916–1919: a browsable database",
+ "description": "Data transcribed from the printed census (Palestine Office, Jaffa, 1918–1919) in four separated layers: book, editorial, enrichment, computed. Model-assisted transcription, checked arithmetically and by blind re-reading.",
+ "licenses": [
+  {
+   "name": "CC-BY-4.0",
+   "path": "https://creativecommons.org/licenses/by/4.0/",
+   "title": "Creative Commons Attribution 4.0"
+  }
+ ],
+ "contributors": [
+  {
+   "title": "eLijah-Lab: an Incubator for Digital Humanities, University of Haifa",
+   "role": "publisher"
+  }
+ ],
+ "sources": [
+  {
+   "title": "ספירת יהודי ארץ ישראל (Census of the Jews of Palestine), Palestine Office, Jaffa, 1918–1919"
+  }
+ ],
+ "resources": [
+  {
+   "name": "places",
+   "path": "data/places.csv",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "mediatype": "text/csv",
+   "description": "Places as the book lists them (colonies, towns, neighbourhoods, combined categories), with type, group and parent",
+   "x-layer": "book",
+   "schema": {
+    "fields": [
+     {
+      "name": "place_id",
+      "type": "string",
+      "description": "Stable place id (PL###) from the pipeline"
+     },
+     {
+      "name": "name_printed",
+      "type": "string",
+      "description": "Name as printed (canonical spelling)"
+     },
+     {
+      "name": "variants",
+      "type": "string",
+      "description": "Other spellings, separated by |"
+     },
+     {
+      "name": "type",
+      "type": "string",
+      "description": "colony / city / neighborhood / aggregate"
+     },
+     {
+      "name": "group_printed",
+      "type": "string",
+      "description": "The book's group (Samaria colonies, Judea, town, Jerusalem neighbourhood ...)"
+     },
+     {
+      "name": "parent_place_id",
+      "type": "string",
+      "description": "The town of a neighbourhood"
+     },
+     {
+      "name": "status_source",
+      "type": "string",
+      "description": "Decision status in the pipeline (read-in-print, decided-by-claude ...)"
+     },
+     {
+      "name": "source",
+      "type": "string",
+      "description": "Source of the decision"
+     },
+     {
+      "name": "notes",
+      "type": "string",
+      "description": "Notes"
+     },
+     {
+      "name": "layer",
+      "type": "string",
+      "description": "Layer: book / editorial / enrichment / computed"
+     },
+     {
+      "name": "needs_review",
+      "type": "integer",
+      "description": "1 = set by a heuristic or a model decision, awaiting human review"
+     }
+    ]
+   }
+  },
+  {
+   "name": "place_enrichment",
+   "path": "data/place_enrichment.csv",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "mediatype": "text/csv",
+   "description": "Wikidata links, coordinates and how they were set. Not part of the book",
+   "x-layer": "enrichment",
+   "schema": {
+    "fields": [
+     {
+      "name": "place_id",
+      "type": "string",
+      "description": "Stable place id (PL###) from the pipeline"
+     },
+     {
+      "name": "wikidata_qid",
+      "type": "string",
+      "description": "Wikidata id"
+     },
+     {
+      "name": "wikidata_label",
+      "type": "string",
+      "description": "Wikidata label"
+     },
+     {
+      "name": "lat",
+      "type": "number",
+      "description": "Latitude"
+     },
+     {
+      "name": "lon",
+      "type": "number",
+      "description": "Longitude"
+     },
+     {
+      "name": "coord_method",
+      "type": "string",
+      "description": "wikidata = the item's own P625; proxy = a related item's"
+     },
+     {
+      "name": "coord_source",
+      "type": "string",
+      "description": "Item the coordinate was taken from"
+     },
+     {
+      "name": "coord_note",
+      "type": "string",
+      "description": "Why this item / coordinate"
+     },
+     {
+      "name": "layer",
+      "type": "string",
+      "description": "Layer: book / editorial / enrichment / computed"
+     },
+     {
+      "name": "needs_review",
+      "type": "integer",
+      "description": "1 = set by a heuristic or a model decision, awaiting human review"
+     }
+    ]
+   }
+  },
+  {
+   "name": "entities",
+   "path": "data/entities.csv",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "mediatype": "text/csv",
+   "description": "Communities, occupations, countries, languages, marital status, kollelim, nationalities, years: spellings and merges (editorial)",
+   "x-layer": "editorial",
+   "schema": {
+    "fields": [
+     {
+      "name": "entity_id",
+      "type": "string",
+      "description": "Stable entity id (CM, PF, CT, LG, MS, KL, NT, YR)"
+     },
+     {
+      "name": "entity_type",
+      "type": "string",
+      "description": "Entity type"
+     },
+     {
+      "name": "canonical_he",
+      "type": "string",
+      "description": "Canonical Hebrew name"
+     },
+     {
+      "name": "group",
+      "type": "string",
+      "description": "Group or region"
+     },
+     {
+      "name": "variants",
+      "type": "string",
+      "description": "Other spellings, separated by |"
+     },
+     {
+      "name": "status_source",
+      "type": "string",
+      "description": "Decision status in the pipeline (read-in-print, decided-by-claude ...)"
+     },
+     {
+      "name": "source",
+      "type": "string",
+      "description": "Source of the decision"
+     },
+     {
+      "name": "notes",
+      "type": "string",
+      "description": "Notes"
+     },
+     {
+      "name": "extra_json",
+      "type": "string",
+      "description": "Extra fields (JSON)"
+     },
+     {
+      "name": "layer",
+      "type": "string",
+      "description": "Layer: book / editorial / enrichment / computed"
+     },
+     {
+      "name": "needs_review",
+      "type": "integer",
+      "description": "1 = set by a heuristic or a model decision, awaiting human review"
+     }
+    ]
+   }
+  },
+  {
+   "name": "place_founding",
+   "path": "data/place_founding.csv",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "mediatype": "text/csv",
+   "description": "Founding years: primary from the founding / neighbourhood table, secondary extracted from the book's note (to review)",
+   "x-layer": "book",
+   "schema": {
+    "fields": [
+     {
+      "name": "place_id",
+      "type": "string",
+      "description": "Stable place id (PL###) from the pipeline"
+     },
+     {
+      "name": "kind",
+      "type": "string",
+      "description": "primary or secondary:<kind> (houses built, land purchased ...)"
+     },
+     {
+      "name": "place_printed",
+      "type": "string",
+      "description": "Place name or row label as printed"
+     },
+     {
+      "name": "year_printed",
+      "type": "string",
+      "description": "Year as printed (ditto marks included)"
+     },
+     {
+      "name": "year_hebrew",
+      "type": "string",
+      "description": "Hebrew year (ditto expanded)"
+     },
+     {
+      "name": "year_numeric",
+      "type": "number",
+      "description": "Hebrew year as a number (5642)"
+     },
+     {
+      "name": "year_gregorian",
+      "type": "string",
+      "description": "Gregorian equivalent (1881/82), computed"
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "The book's note"
+     },
+     {
+      "name": "unit",
+      "type": "string",
+      "description": "Pipeline unit (B-SAMARIA, A-JERUSALEM ...)"
+     },
+     {
+      "name": "pdf_page",
+      "type": "string",
+      "description": "PDF page (1–238)"
+     },
+     {
+      "name": "layer",
+      "type": "string",
+      "description": "Layer: book / editorial / enrichment / computed"
+     },
+     {
+      "name": "needs_review",
+      "type": "integer",
+      "description": "1 = set by a heuristic or a model decision, awaiting human review"
+     }
+    ]
+   }
+  },
+  {
+   "name": "census_events",
+   "path": "data/census_events.csv",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "mediatype": "text/csv",
+   "description": "Census date of each place, from the \"census order\" tables",
+   "x-layer": "book",
+   "schema": {
+    "fields": [
+     {
+      "name": "place_id",
+      "type": "string",
+      "description": "Stable place id (PL###) from the pipeline"
+     },
+     {
+      "name": "place_printed",
+      "type": "string",
+      "description": "Place name or row label as printed"
+     },
+     {
+      "name": "month_printed",
+      "type": "string",
+      "description": "Census month as printed"
+     },
+     {
+      "name": "year_printed",
+      "type": "string",
+      "description": "Year as printed (ditto marks included)"
+     },
+     {
+      "name": "year_numeric",
+      "type": "number",
+      "description": "Hebrew year as a number (5642)"
+     },
+     {
+      "name": "year_gregorian",
+      "type": "string",
+      "description": "Gregorian equivalent (1881/82), computed"
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "The book's note"
+     },
+     {
+      "name": "extra_json",
+      "type": "string",
+      "description": "Extra fields (JSON)"
+     },
+     {
+      "name": "unit",
+      "type": "string",
+      "description": "Pipeline unit (B-SAMARIA, A-JERUSALEM ...)"
+     },
+     {
+      "name": "pdf_page",
+      "type": "string",
+      "description": "PDF page (1–238)"
+     },
+     {
+      "name": "layer",
+      "type": "string",
+      "description": "Layer: book / editorial / enrichment / computed"
+     },
+     {
+      "name": "needs_review",
+      "type": "integer",
+      "description": "1 = set by a heuristic or a model decision, awaiting human review"
+     }
+    ]
+   }
+  },
+  {
+   "name": "observations",
+   "path": "data/observations.csv",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "mediatype": "text/csv",
+   "description": "One data cell: place or unit × category × column. value_printed as printed, value_num the number",
+   "x-layer": "book",
+   "schema": {
+    "fields": [
+     {
+      "name": "obs_id",
+      "type": "string",
+      "description": "Stable cell id (hash of its printed position)"
+     },
+     {
+      "name": "source_family",
+      "type": "string",
+      "description": "colony_page / chapter / city / entry"
+     },
+     {
+      "name": "unit",
+      "type": "string",
+      "description": "Pipeline unit (B-SAMARIA, A-JERUSALEM ...)"
+     },
+     {
+      "name": "booklet",
+      "type": "string",
+      "description": "A = booklet A, B = booklet B"
+     },
+     {
+      "name": "pdf_page",
+      "type": "string",
+      "description": "PDF page (1–238)"
+     },
+     {
+      "name": "printed_page",
+      "type": "string",
+      "description": "Printed page"
+     },
+     {
+      "name": "dimension",
+      "type": "string",
+      "description": "Dimension code (config/dimensions.json)"
+     },
+     {
+      "name": "table_title",
+      "type": "string",
+      "description": "Table title as printed"
+     },
+     {
+      "name": "section",
+      "type": "string",
+      "description": "Part of the table (parents, children ...)"
+     },
+     {
+      "name": "split",
+      "type": "string",
+      "description": "Printed breakdown (by colony, by community, total ...)"
+     },
+     {
+      "name": "place_id",
+      "type": "string",
+      "description": "Stable place id (PL###) from the pipeline"
+     },
+     {
+      "name": "scope_level",
+      "type": "string",
+      "description": "place = the cell belongs to a place; unit = to the whole unit"
+     },
+     {
+      "name": "place_printed",
+      "type": "string",
+      "description": "Place name or row label as printed"
+     },
+     {
+      "name": "category_printed",
+      "type": "string",
+      "description": "Category as printed"
+     },
+     {
+      "name": "category_id",
+      "type": "string",
+      "description": "Entity id of the category"
+     },
+     {
+      "name": "column_name",
+      "type": "string",
+      "description": "Sub-column (households, persons, parents ...)"
+     },
+     {
+      "name": "population_scope",
+      "type": "string",
+      "description": "general / yemenites / workers. Overlapping, never add"
+     },
+     {
+      "name": "value_printed",
+      "type": "string",
+      "description": "Value as printed: [-] dash, <34> printing error, [ ] blank, [?] unreadable"
+     },
+     {
+      "name": "value_num",
+      "type": "number",
+      "description": "Numeric value ([-] = 0, blank and unreadable = empty)"
+     },
+     {
+      "name": "layer",
+      "type": "string",
+      "description": "Layer: book / editorial / enrichment / computed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "sources",
+   "path": "data/sources.csv",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "mediatype": "text/csv",
+   "description": "Every printed table: unit, PDF and printed page, title, dimension",
+   "x-layer": "book",
+   "schema": {
+    "fields": [
+     {
+      "name": "unit",
+      "type": "string",
+      "description": "Pipeline unit (B-SAMARIA, A-JERUSALEM ...)"
+     },
+     {
+      "name": "booklet",
+      "type": "string",
+      "description": "A = booklet A, B = booklet B"
+     },
+     {
+      "name": "pdf_page",
+      "type": "string",
+      "description": "PDF page (1–238)"
+     },
+     {
+      "name": "printed_page",
+      "type": "string",
+      "description": "Printed page"
+     },
+     {
+      "name": "dimension",
+      "type": "string",
+      "description": "Dimension code (config/dimensions.json)"
+     },
+     {
+      "name": "table_title",
+      "type": "string",
+      "description": "Table title as printed"
+     },
+     {
+      "name": "source_family",
+      "type": "string",
+      "description": "colony_page / chapter / city / entry"
+     },
+     {
+      "name": "layer",
+      "type": "string",
+      "description": "Layer: book / editorial / enrichment / computed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "corrections",
+   "path": "data/corrections.csv",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "mediatype": "text/csv",
+   "description": "Proposed corrections of printed values, kept apart from the printed value",
+   "x-layer": "editorial",
+   "schema": {
+    "fields": [
+     {
+      "name": "pdf_page",
+      "type": "string",
+      "description": "PDF page (1–238)"
+     },
+     {
+      "name": "table",
+      "type": "string",
+      "description": "Table (dimension letter on colony pages, else unit and table)"
+     },
+     {
+      "name": "row",
+      "type": "string",
+      "description": "Row"
+     },
+     {
+      "name": "col",
+      "type": "string",
+      "description": "Column (label = a label correction)"
+     },
+     {
+      "name": "printed",
+      "type": "string",
+      "description": "As printed"
+     },
+     {
+      "name": "corrected",
+      "type": "string",
+      "description": "Proposed correction"
+     },
+     {
+      "name": "reason",
+      "type": "string",
+      "description": "Reason"
+     },
+     {
+      "name": "layer",
+      "type": "string",
+      "description": "Layer: book / editorial / enrichment / computed"
+     },
+     {
+      "name": "needs_review",
+      "type": "integer",
+      "description": "1 = set by a heuristic or a model decision, awaiting human review"
+     }
+    ]
+   }
+  },
+  {
+   "name": "flags",
+   "path": "data/flags.csv",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "mediatype": "text/csv",
+   "description": "Unclear digits, printing errors and odd labels reported during reading",
+   "x-layer": "editorial",
+   "schema": {
+    "fields": [
+     {
+      "name": "pdf_page",
+      "type": "string",
+      "description": "PDF page (1–238)"
+     },
+     {
+      "name": "place_printed",
+      "type": "string",
+      "description": "Place name or row label as printed"
+     },
+     {
+      "name": "table",
+      "type": "string",
+      "description": "Table (dimension letter on colony pages, else unit and table)"
+     },
+     {
+      "name": "row",
+      "type": "string",
+      "description": "Row"
+     },
+     {
+      "name": "col",
+      "type": "string",
+      "description": "Column (label = a label correction)"
+     },
+     {
+      "name": "reason",
+      "type": "string",
+      "description": "Reason"
+     },
+     {
+      "name": "layer",
+      "type": "string",
+      "description": "Layer: book / editorial / enrichment / computed"
+     },
+     {
+      "name": "needs_review",
+      "type": "integer",
+      "description": "1 = set by a heuristic or a model decision, awaiting human review"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pages",
+   "path": "data/pages.csv",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "mediatype": "text/csv",
+   "description": "Log of the colony pages: totals, status and checks",
+   "x-layer": "book",
+   "schema": {
+    "fields": [
+     {
+      "name": "booklet",
+      "type": "string",
+      "description": "A = booklet A, B = booklet B"
+     },
+     {
+      "name": "pdf_page",
+      "type": "string",
+      "description": "PDF page (1–238)"
+     },
+     {
+      "name": "printed_page",
+      "type": "string",
+      "description": "Printed page"
+     },
+     {
+      "name": "place_printed",
+      "type": "string",
+      "description": "Place name or row label as printed"
+     },
+     {
+      "name": "place_id",
+      "type": "string",
+      "description": "Stable place id (PL###) from the pipeline"
+     },
+     {
+      "name": "households",
+      "type": "integer",
+      "description": "Households"
+     },
+     {
+      "name": "persons",
+      "type": "integer",
+      "description": "Persons"
+     },
+     {
+      "name": "family",
+      "type": "string",
+      "description": "Page template"
+     },
+     {
+      "name": "status",
+      "type": "string",
+      "description": "Status"
+     },
+     {
+      "name": "failed_checks",
+      "type": "integer",
+      "description": "Failed checks"
+     },
+     {
+      "name": "failed_checks_after_corrections",
+      "type": "integer",
+      "description": "Failed checks after the corrections"
+     },
+     {
+      "name": "layer",
+      "type": "string",
+      "description": "Layer: book / editorial / enrichment / computed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "checks",
+   "path": "data/checks.csv",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "mediatype": "text/csv",
+   "description": "Failed internal checks (row and column sums), from all files",
+   "x-layer": "editorial",
+   "schema": {
+    "fields": [
+     {
+      "name": "source_file",
+      "type": "string",
+      "description": "Check file in the pipeline"
+     },
+     {
+      "name": "unit",
+      "type": "string",
+      "description": "Pipeline unit (B-SAMARIA, A-JERUSALEM ...)"
+     },
+     {
+      "name": "pdf_page",
+      "type": "string",
+      "description": "PDF page (1–238)"
+     },
+     {
+      "name": "table",
+      "type": "string",
+      "description": "Table (dimension letter on colony pages, else unit and table)"
+     },
+     {
+      "name": "check",
+      "type": "string",
+      "description": "Check type"
+     },
+     {
+      "name": "location",
+      "type": "string",
+      "description": "Location in the table"
+     },
+     {
+      "name": "detail",
+      "type": "string",
+      "description": "Detail"
+     },
+     {
+      "name": "layer",
+      "type": "string",
+      "description": "Layer: book / editorial / enrichment / computed"
+     },
+     {
+      "name": "needs_review",
+      "type": "integer",
+      "description": "1 = set by a heuristic or a model decision, awaiting human review"
+     }
+    ]
+   }
+  },
+  {
+   "name": "age_at_census",
+   "path": "data/age_at_census.csv",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "mediatype": "text/csv",
+   "description": "Age at census = census year minus founding year (both as printed)",
+   "x-layer": "computed",
+   "schema": {
+    "fields": [
+     {
+      "name": "place_id",
+      "type": "string",
+      "description": "Stable place id (PL###) from the pipeline"
+     },
+     {
+      "name": "founding_kind",
+      "type": "string",
+      "description": "Which founding year was used"
+     },
+     {
+      "name": "founding_year",
+      "type": "number",
+      "description": "Founding year (Hebrew)"
+     },
+     {
+      "name": "census_year",
+      "type": "number",
+      "description": "Census year (Hebrew)"
+     },
+     {
+      "name": "age_at_census",
+      "type": "number",
+      "description": "Age at census in years"
+     },
+     {
+      "name": "census_place_id",
+      "type": "string",
+      "description": "Place whose census date was used (neighbourhood: its town)"
+     },
+     {
+      "name": "layer",
+      "type": "string",
+      "description": "Layer: book / editorial / enrichment / computed"
+     },
+     {
+      "name": "needs_review",
+      "type": "integer",
+      "description": "1 = set by a heuristic or a model decision, awaiting human review"
+     }
+    ]
+   }
+  },
+  {
+   "name": "printed_vs_computed",
+   "path": "data/printed_vs_computed.csv",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "mediatype": "text/csv",
+   "description": "The printed total row of the chapter tables against the sum of the rows (colonies / communities), and the gap",
+   "x-layer": "computed",
+   "schema": {
+    "fields": [
+     {
+      "name": "unit",
+      "type": "string",
+      "description": "Pipeline unit (B-SAMARIA, A-JERUSALEM ...)"
+     },
+     {
+      "name": "pdf_page",
+      "type": "string",
+      "description": "PDF page (1–238)"
+     },
+     {
+      "name": "printed_page",
+      "type": "string",
+      "description": "Printed page"
+     },
+     {
+      "name": "dimension",
+      "type": "string",
+      "description": "Dimension code (config/dimensions.json)"
+     },
+     {
+      "name": "table_title",
+      "type": "string",
+      "description": "Table title as printed"
+     },
+     {
+      "name": "section",
+      "type": "string",
+      "description": "Part of the table (parents, children ...)"
+     },
+     {
+      "name": "category_printed",
+      "type": "string",
+      "description": "Category as printed"
+     },
+     {
+      "name": "column_name",
+      "type": "string",
+      "description": "Sub-column (households, persons, parents ...)"
+     },
+     {
+      "name": "basis",
+      "type": "string",
+      "description": "places = sum of the colony rows; communities = of the community rows"
+     },
+     {
+      "name": "n_rows",
+      "type": "integer",
+      "description": "Number of rows summed"
+     },
+     {
+      "name": "printed_total",
+      "type": "string",
+      "description": "Total as printed"
+     },
+     {
+      "name": "printed_total_num",
+      "type": "number",
+      "description": "Printed total as a number"
+     },
+     {
+      "name": "computed_sum",
+      "type": "number",
+      "description": "Computed sum"
+     },
+     {
+      "name": "difference",
+      "type": "number",
+      "description": "Computed minus printed"
+     },
+     {
+      "name": "layer",
+      "type": "string",
+      "description": "Layer: book / editorial / enrichment / computed"
+     },
+     {
+      "name": "needs_review",
+      "type": "integer",
+      "description": "1 = set by a heuristic or a model decision, awaiting human review"
+     }
+    ]
+   }
+  },
+  {
+   "name": "translations",
+   "path": "data/translations.csv",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "mediatype": "text/csv",
+   "description": "English translation of UI strings, dimensions, groups, entities, places, labels and titles",
+   "x-layer": "editorial",
+   "schema": {
+    "fields": [
+     {
+      "name": "key",
+      "type": "string",
+      "description": "Term key (ui:, dim:, group:, entity:, place:, label:, title:)"
+     },
+     {
+      "name": "he",
+      "type": "string",
+      "description": "Hebrew (as printed)"
+     },
+     {
+      "name": "en",
+      "type": "string",
+      "description": "English"
+     },
+     {
+      "name": "status",
+      "type": "string",
+      "description": "Status"
+     },
+     {
+      "name": "layer",
+      "type": "string",
+      "description": "Layer: book / editorial / enrichment / computed"
+     },
+     {
+      "name": "needs_review",
+      "type": "integer",
+      "description": "1 = set by a heuristic or a model decision, awaiting human review"
+     },
+     {
+      "name": "translated_by",
+      "type": "string",
+      "description": "Translated by"
+     }
+    ]
+   }
+  },
+  {
+   "name": "census-sqlite",
+   "path": "data/census.sqlite",
+   "format": "sqlite",
+   "mediatype": "application/vnd.sqlite3",
+   "description": "The same tables in one SQLite file"
+  }
+ ]
+}

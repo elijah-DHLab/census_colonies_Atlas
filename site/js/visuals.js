@@ -1,6 +1,6 @@
-import {esc,fmt} from './ui.js?v=3.4';
-import {tr,pname} from './scope.js?v=3.4';
-import {addCoast,attachBases,baseControls} from './basemaps.js?v=3.4';
+import {esc,fmt} from './ui.js?v=4.1';
+import {tr,pname} from './scope.js?v=4.1';
+import {addCoast,attachBases,baseControls} from './basemaps.js?v=4.1';
 export const TYPE_COLORS={city:'#a54d35',colony:'#2d6871',neighborhood:'#75658b'};
 export const typeName=t=>t==='city'?tr('עיר','City'):t==='colony'?tr('מושבה','Colony'):tr('שכונה','Neighborhood');
 export function valueBars(rows,unit=''){

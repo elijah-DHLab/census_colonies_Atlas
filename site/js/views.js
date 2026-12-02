@@ -1,11 +1,11 @@
 // Portal views (v3.3): each view draws itself into a container and returns a controller
 // {dispose, hover(k,on), setSelected(set)} so that charts, maps and tables of one portal stay linked.
-import { DB, foundingYear, placeShard, isTot } from './data.js?v=3.4';
-import { getLang, termText, placeKey } from './i18n.js?v=3.4';
-import { esc, fmt } from './ui.js?v=3.4';
-import * as A from './analytics.js?v=3.4';
-import * as C from './charts.js?v=3.4';
-import { mountPlaceMap, mountWorldMap, TYPE_COLORS, PALESTINE, seqColor } from './maps.js?v=3.4';
+import { DB, foundingYear, placeShard, isTot } from './data.js?v=4.1';
+import { getLang, termText, placeKey } from './i18n.js?v=4.1';
+import { esc, fmt } from './ui.js?v=4.1';
+import * as A from './analytics.js?v=4.1';
+import * as C from './charts.js?v=4.1';
+import { mountPlaceMap, mountWorldMap, TYPE_COLORS, PALESTINE, seqColor } from './maps.js?v=4.1';
 const tr = (h, e) => (getLang() === 'he' ? h : e);
 const pn = (p) => termText(placeKey(p.id), p.n);
 export const PAL = ['#356b64', '#a54d35', '#c58b2a', '#75658b', '#5a7fa8', '#4f8a5b', '#b0707a', '#8a6a3b', '#8c8c8c', '#2f4858'];
@@ -27,7 +27,7 @@ export function metricCtl(name, ids, cur) {
 }
 const grouperCtl = (name, ids, cur) => chips(name, ids.map((id) => ({ v: id, h: A.GROUPERS[id].he, e: A.GROUPERS[id].en })), cur);
 /** event wiring for the controls inside a view body; cb(name) is called after state[name] changed */
-function wire(body, st, cb) {
+export function wire(body, st, cb) {
   const click = (e) => { const b = e.target.closest?.('[data-ctl] button'); if (!b) return; const n = b.parentElement.dataset.ctl; st[n] = b.dataset.v; cb(n); };
   const change = (e) => { const s = e.target.closest?.('select[data-sel]'); if (!s) return; st[s.dataset.sel] = s.value; cb(s.dataset.sel); };
   body.addEventListener('click', click); body.addEventListener('change', change);
@@ -345,6 +345,7 @@ export function entryWorld(cfg) {
       const secChips = () => (M.secs.length > 1 ? chips('sec', M.secs.map((s) => ({ v: s, h: s, e: s })), st.sec) : '');
       const load = async () => {
         M = await A.entryMatrix(st.set);
+        if (!M) { ctl.innerHTML = '<p class="note">' + esc(tr('אין טבלאות של סדר הכניסה לקבוצה זו.', 'No order-of-entry tables for this set.')) + '</p>'; body.querySelector('.play').hidden = true; return; }
         st.sec = M.secs.includes(st.sec) ? st.sec : (M.secs.includes('הסכום הכולל') ? 'הסכום הכולל' : M.secs[0]);
         const ys = M.rows.map((r) => r.greg).filter((v) => v);
         st.min = Math.min(...ys); st.max = Math.max(...ys); st.y = st.y && st.y >= st.min && st.y <= st.max ? st.y : st.max;
@@ -358,6 +359,7 @@ export function entryWorld(cfg) {
       };
       const totalsUpTo = (Y) => originCols().map((g) => ({ ...g, v: M.rows.filter((r) => r.greg && r.greg <= Y).reduce((a, r) => a + g.cols.reduce((s, c) => s + (M.get(r.label, c, st.sec) || 0), 0), 0) }));
       const draw = (animate) => {
+        if (!M) return;
         const tot = totalsUpTo(st.y).filter((x) => x.v > 0).sort((a, b) => b.v - a.v);
         const dest = DEST[st.sec] || PALESTINE;
         worldMap?.update(originCols().map((g, i) => ({ k: 'o:' + g.o.id, label: tr(g.o.he, g.o.en), from: g.o.ll, to: dest, v: tot.find((t) => t.o.id === g.o.id)?.v || 0, color: PAL[i % PAL.length] })), { animate });

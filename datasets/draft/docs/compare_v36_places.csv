@@ -1,0 +1,150 @@
+﻿place_id,name_atlas,type,group,households_draft,persons_draft,households_print,persons_print,diff_persons,jaffa_exiles_in_draft,status
+PL001,זכרון יעקב,colony,מושבות שומרון,,,248,904,,,print_only
+PL002,חדרה,colony,מושבות שומרון,,,206,508,,,print_only
+PL003,עתלית,colony,מושבות שומרון,,,17,65,,,print_only
+PL004,שפיה,colony,מושבות שומרון,,,13,53,,,print_only
+PL005,בת שלמה,colony,מושבות שומרון,,,11,50,,,print_only
+PL006,כרכור,colony,מושבות שומרון,,,22,29,,,print_only
+PL007,מרך,colony,מושבות שומרון,,,7,24,,,print_only
+PL008,יבנאל,colony,מושבות הגליל התחתון,,,134,397,,,print_only
+PL009,סג׳רה,colony,מושבות הגליל התחתון,,,74,296,,,print_only
+PL010,כפר תבור,colony,מושבות הגליל התחתון,,,63,280,,,print_only
+PL011,כנרת,colony,מושבות הגליל התחתון,,,94,163,,,print_only
+PL012,מרחביה,colony,מושבות הגליל התחתון,,,68,131,,,print_only
+PL013,מנחמיה,colony,מושבות הגליל התחתון,,,35,128,,,print_only
+PL014,בית גן,colony,מושבות הגליל התחתון,,,30,104,,,print_only
+PL015,פוריה,colony,מושבות הגליל התחתון,,,15,68,,,print_only
+PL016,מגדל,colony,מושבות הגליל התחתון,,,21,58,,,print_only
+PL017,מצפה,colony,מושבות הגליל התחתון,,,11,46,,,print_only
+PL018,דגניה,colony,מושבות הגליל התחתון,,,22,31,,,print_only
+PL019,תל עדש,colony,מושבות הגליל התחתון,,,19,24,,,print_only
+PL020,רמה,colony,מושבות הגליל התחתון,,,6,11,,,print_only
+PL021,ראש פינה,colony,מושבות הגליל העליון,,,108,452,,,print_only
+PL022,מטולה,colony,מושבות הגליל העליון,,,49,202,,,print_only
+PL023,יסוד המעלה,colony,מושבות הגליל העליון,,,44,171,,,print_only
+PL024,משמר הירדן,colony,מושבות הגליל העליון,,,20,86,,,print_only
+PL025,פקיעין,colony,מושבות הגליל העליון,,,19,58,,,print_only
+PL026,מחניים,colony,מושבות הגליל העליון,,,21,27,,,print_only
+PL027,עין זיתים,colony,מושבות הגליל העליון,,,6,22,,,print_only
+PL028,כפר גלעדי,colony,מושבות הגליל העליון,,,11,20,,,print_only
+PL029,אילת השחר,colony,מושבות הגליל העליון,,,15,15,,,print_only
+PL030,תל חי,colony,מושבות הגליל העליון,,,9,10,,,print_only
+PL031,גדרה,colony,יהודה,74,245,67,219,26,26,exiles
+PL032,הר טוב,colony,יהודה,28,110,28,110,0,,same
+PL033,מוצא,colony,יהודה,9,45,9,45,0,,same
+PL034,מקוה ישראל,colony,יהודה,46,95,38,62,33,33,exiles
+PL035,נחלת יהודה,colony,יהודה,20,74,20,74,0,,same
+PL036,נס ציונה,colony,יהודה,58,256,57,251,5,5,exiles
+PL037,עקרון,colony,יהודה,138,536,109,407,129,129,exiles
+PL038,פתח תקווה,colony,יהודה,1334,4625,905,3008,1617,1617,exiles
+PL039,ראשון לציון,colony,יהודה,455,1580,417,1459,121,121,exiles
+PL040,רחובות,colony,יהודה,470,1343,420,1194,149,149,exiles
+PL041,באר טוביה,colony,יהודה,57,190,52,170,20,20,exiles
+PL045,כפר אוריה,colony,יהודה,8,20,8,20,0,,same
+PL046,כפר סבא,colony,יהודה,229,811,26,69,742,742,exiles
+PL047,עין גנים,colony,יהודה,130,372,84,221,151,151,exiles
+PL049,חיפה,city,עיר,,,402,1406,,,print_only
+PL050,טבריה,city,עיר,,,1036,3066,,,print_only
+PL051,צפת,city,עיר,,,961,2688,,,print_only
+PL052,עכו,city,עיר,,,15,39,,,print_only
+PL053,צור,city,עיר,,,2,12,,,print_only
+PL054,צידון,city,עיר,,,135,447,,,print_only
+PL056,בית שאן,city,עיר,,,34,91,,,print_only
+PL057,שכם,city,עיר,,,78,151,,,print_only
+PL058,ירושלים,city,עיר,,,8862,26605,,,print_only
+PL059,יפו,city,עיר,2123,6309,2123,6309,0,,same
+PL060,חברון,city,עיר,,,185,757,,,print_only
+PL061,רמלה,city,עיר,,,5,21,,,print_only
+PL062,לוד,city,עיר,,,,2,,,print_only
+PL065,באר שלום,colony,יהודה,40,111,38,100,11,11,exiles
+PL066,בן שמן,colony,יהודה,104,180,94,153,27,27,exiles
+PL067,חולדה,colony,יהודה,22,48,20,42,6,6,exiles
+PL068,רוחמה,colony,יהודה,15,26,14,25,1,1,exiles
+PL071,אהל משה,neighborhood,שכונה ביפו,13,27,13,27,0,,same
+PL072,בתי ורשה,neighborhood,שכונה ביפו,9,22,9,22,0,,same
+PL073,מחנה ישראל,neighborhood,שכונה ביפו,66,184,66,184,0,,same
+PL074,מחנה יהודה,neighborhood,שכונה ביפו,39,105,39,105,0,,same
+PL075,מחנה יוסף,neighborhood,שכונה ביפו,207,650,207,650,0,,same
+PL076,נוה צדק,neighborhood,שכונה ביפו,134,479,134,479,0,,same
+PL077,נוה שלום,neighborhood,שכונה ביפו,705,2234,705,2234,0,,same
+PL078,תל אביב,neighborhood,שכונה ביפו,693,1812,813,2192,-380,,merged_in_print
+PL079,העיר,neighborhood,שכונה ביפו,80,231,80,231,0,,same
+PL080,חוף הים,neighborhood,שכונה ביפו,6,17,6,17,0,,same
+PL081,שכונות הערבים,neighborhood,שכונה ביפו,23,91,23,91,0,,same
+PL082,שכונות שונות,neighborhood,שכונה ביפו,10,21,10,21,0,,same
+PL083,שערים,neighborhood,שכונה ביפו,18,56,18,56,0,,same
+PL086,מושבות יהודה,aggregate,קטגוריה מאוחדת,3237,10667,,,,,draft_only
+PL088,אבן ישראל,neighborhood,שכונה בירושלים,,,152,417,,,print_only
+PL089,אהל משה,neighborhood,שכונה בירושלים,,,112,388,,,print_only
+PL090,אהל שלמה,neighborhood,שכונה בירושלים,,,56,215,,,print_only
+PL091,אחוה,neighborhood,שכונה בירושלים,,,111,364,,,print_only
+PL092,בית דוד,neighborhood,שכונה בירושלים,,,24,59,,,print_only
+PL093,בית יוסף,neighborhood,שכונה בירושלים,,,15,53,,,print_only
+PL094,בית יעקב,neighborhood,שכונה בירושלים,,,50,197,,,print_only
+PL095,בית ישראל,neighborhood,שכונה בירושלים,,,582,1595,,,print_only
+PL096,בצלאל,neighborhood,שכונה בירושלים,,,10,31,,,print_only
+PL097,ברכת ממלה,neighborhood,שכונה בירושלים,,,22,51,,,print_only
+PL098,בתי אונגרן,neighborhood,שכונה בירושלים,,,276,1082,,,print_only
+PL099,בתי הורודנה,neighborhood,שכונה בירושלים,,,36,82,,,print_only
+PL100,בתי הורנשטין,neighborhood,שכונה בירושלים,,,30,134,,,print_only
+PL101,בתי הלפמן,neighborhood,שכונה בירושלים,,,13,43,,,print_only
+PL102,בתי ויטנברג,neighborhood,שכונה בירושלים,,,148,406,,,print_only
+PL103,בתי ורנר,neighborhood,שכונה בירושלים,,,16,64,,,print_only
+PL104,בתי ורשה,neighborhood,שכונה בירושלים,,,112,352,,,print_only
+PL105,בתי זיבנבירגן,neighborhood,שכונה בירושלים,,,25,59,,,print_only
+PL106,בתי יוסף אמריקני,neighborhood,שכונה בירושלים,,,17,54,,,print_only
+PL107,בתי יעקבסון,neighborhood,שכונה בירושלים,,,25,130,,,print_only
+PL108,בתי מחסה,neighborhood,שכונה בירושלים,,,102,324,,,print_only
+PL109,בתי מינסק,neighborhood,שכונה בירושלים,,,13,44,,,print_only
+PL110,בתי ניטן,neighborhood,שכונה בירושלים,,,77,257,,,print_only
+PL111,בתי סעידוף,neighborhood,שכונה בירושלים,,,36,126,,,print_only
+PL112,בתי פרלמן,neighborhood,שכונה בירושלים,,,55,178,,,print_only
+PL113,בתי קרונהימר,neighborhood,שכונה בירושלים,,,5,24,,,print_only
+PL114,בתי רגר,neighborhood,שכונה בירושלים,,,30,102,,,print_only
+PL115,גבעת שאול,neighborhood,שכונה בירושלים,,,21,53,,,print_only
+PL116,ג'ורת אל-ענב,neighborhood,שכונה בירושלים,,,26,81,,,print_only
+PL117,זכרון טוביה,neighborhood,שכונה בירושלים,,,92,298,,,print_only
+PL118,זכרון משה,neighborhood,שכונה בירושלים,,,176,553,,,print_only
+PL119,חצר הרב מלובלין,neighborhood,שכונה בירושלים,,,38,119,,,print_only
+PL120,יגיע כפים,neighborhood,שכונה בירושלים,,,78,253,,,print_only
+PL121,ימין משה,neighborhood,שכונה בירושלים,,,154,520,,,print_only
+PL122,כולל והלין,neighborhood,שכונה בירושלים,,,21,37,,,print_only
+PL123,כנסת החדשה,neighborhood,שכונה בירושלים,,,43,165,,,print_only
+PL124,כנסת ישראל,neighborhood,שכונה בירושלים,,,35,115,,,print_only
+PL125,כרם,neighborhood,שכונה בירושלים,,,84,273,,,print_only
+PL126,מאה שערים,neighborhood,שכונה בירושלים,,,362,818,,,print_only
+PL127,מזכרת משה,neighborhood,שכונה בירושלים,,,139,435,,,print_only
+PL128,מחנה יהודה,neighborhood,שכונה בירושלים,,,152,512,,,print_only
+PL129,משכנות ישראל,neighborhood,שכונה בירושלים,,,99,293,,,print_only
+PL130,משכנות שאננים,neighborhood,שכונה בירושלים,,,57,201,,,print_only
+PL131,נוה שלום,neighborhood,שכונה בירושלים,,,354,1103,,,print_only
+PL132,נחלת צבי,neighborhood,שכונה בירושלים,,,136,350,,,print_only
+PL133,נחלת צדוק,neighborhood,שכונה בירושלים,,,27,99,,,print_only
+PL134,נחלת ציון,neighborhood,שכונה בירושלים,,,295,925,,,print_only
+PL135,נחלת שבעה,neighborhood,שכונה בירושלים,,,253,861,,,print_only
+PL136,נחלת שמעון,neighborhood,שכונה בירושלים,,,93,259,,,print_only
+PL137,סילואן,neighborhood,שכונה בירושלים,,,102,255,,,print_only
+PL138,סכת שלום,neighborhood,שכונה בירושלים,,,136,417,,,print_only
+PL139,עזרת ישראל,neighborhood,שכונה בירושלים,,,37,121,,,print_only
+PL140,פליטי רוסיה,neighborhood,שכונה בירושלים,,,17,61,,,print_only
+PL141,רחוב גולזנס,neighborhood,שכונה בירושלים,,,19,74,,,print_only
+PL142,רחוב היהודים,neighborhood,שכונה בירושלים,,,180,436,,,print_only
+PL143,רחובות (הבוכרים),neighborhood,שכונה בירושלים,,,513,1473,,,print_only
+PL144,"רחוב חב""ד",neighborhood,שכונה בירושלים,,,299,781,,,print_only
+PL145,רחוב חברון,neighborhood,שכונה בירושלים,,,557,1355,,,print_only
+PL146,רחוב חבשים,neighborhood,שכונה בירושלים,,,17,70,,,print_only
+PL147,רחוב יפו,neighborhood,שכונה בירושלים,,,35,133,,,print_only
+PL148,רחוב מידאן,neighborhood,שכונה בירושלים,,,950,2893,,,print_only
+PL149,רחוב נתן,neighborhood,שכונה בירושלים,,,120,370,,,print_only
+PL150,שבת צדק,neighborhood,שכונה בירושלים,,,142,422,,,print_only
+PL151,שכונת שמוע,neighborhood,שכונה בירושלים,,,82,269,,,print_only
+PL152,שכונת מילכר,neighborhood,שכונה בירושלים,,,69,123,,,print_only
+PL153,שמעון הצדיק,neighborhood,שכונה בירושלים,,,13,45,,,print_only
+PL154,שערי חסד,neighborhood,שכונה בירושלים,,,76,313,,,print_only
+PL155,שערי ירושלים,neighborhood,שכונה בירושלים,,,44,187,,,print_only
+PL156,שערי ישועה,neighborhood,שכונה בירושלים,,,30,92,,,print_only
+PL157,שערים,neighborhood,שכונה בירושלים,,,5,13,,,print_only
+PL158,שערי פנה,neighborhood,שכונה בירושלים,,,170,530,,,print_only
+PL159,שערי צדק,neighborhood,שכונה בירושלים,,,51,166,,,print_only
+PL160,שערי שמחה,neighborhood,שכונה בירושלים,,,16,40,,,print_only
+PL161,שער שכם,neighborhood,שכונה בירושלים,,,297,812,,,print_only

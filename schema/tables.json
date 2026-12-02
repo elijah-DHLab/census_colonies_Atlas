@@ -122,7 +122,8 @@
     "population_scope",
     "value_printed",
     "value_num",
-    "layer"
+    "layer",
+    "row_entity_id"
    ]
   },
   "sources": {

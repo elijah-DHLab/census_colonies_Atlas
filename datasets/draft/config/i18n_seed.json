@@ -1,0 +1,81 @@
+{
+ "_readme": "זרע למחרוזות הממשק והמונחים. Claude Code מרחיב ומסמן תרגום מכונה כ-machine_translated.",
+ "ui": {
+  "site_title": {
+   "he": "מפקד יהודי ארץ ישראל, 1916–1919: הטיוטה",
+   "en": "Census of the Jews of Palestine, 1916–1919: the draft"
+  },
+  "map": {
+   "he": "מפה",
+   "en": "Map"
+  },
+  "place": {
+   "he": "מקום",
+   "en": "Place"
+  },
+  "region": {
+   "he": "אזור",
+   "en": "Region"
+  },
+  "timeline": {
+   "he": "ציר זמן",
+   "en": "Timeline"
+  },
+  "query": {
+   "he": "תשאול והצלבות",
+   "en": "Query and cross-tabs"
+  },
+  "examples": {
+   "he": "שאלות לדוגמה",
+   "en": "Example questions"
+  },
+  "about": {
+   "he": "אודות ושיטה",
+   "en": "About and method"
+  },
+  "lang_toggle": {
+   "he": "English",
+   "en": "עברית"
+  },
+  "layer_book": {
+   "he": "ספר",
+   "en": "Book"
+  },
+  "layer_editorial": {
+   "he": "עריכה",
+   "en": "Editorial"
+  },
+  "layer_enrichment": {
+   "he": "העשרה",
+   "en": "Enrichment"
+  },
+  "layer_computed": {
+   "he": "חישוב",
+   "en": "Computed"
+  },
+  "as_printed": {
+   "he": "כמודפס",
+   "en": "As printed"
+  },
+  "corrected": {
+   "he": "מתוקן",
+   "en": "Corrected"
+  },
+  "no_location": {
+   "he": "ללא מיקום",
+   "en": "No location"
+  },
+  "households": {
+   "he": "בתי-אב",
+   "en": "Households"
+  },
+  "persons": {
+   "he": "נפשות",
+   "en": "Persons"
+  },
+  "credit": {
+   "he": "פרויקט של מעבדת אליהו – מעבדה וחממה למדעי הרוח הדיגיטליים, אוניברסיטת חיפה",
+   "en": "A project of eLijah-Lab: an Incubator for Digital Humanities, University of Haifa"
+  }
+ }
+}

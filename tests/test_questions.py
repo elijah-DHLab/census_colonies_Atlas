@@ -115,9 +115,9 @@ def test_q14_census_dates():
 def test_q15_book_inconsistencies():
     gaps = q("SELECT unit, COUNT(*) FROM printed_vs_computed WHERE difference != 0 GROUP BY unit")
     assert gaps
-    r = q("""SELECT printed_total, computed_sum FROM printed_vs_computed WHERE unit='A-JUDEA' AND pdf_page='172' AND dimension='F'
+    r = q("""SELECT printed_total, computed_sum FROM printed_vs_computed WHERE unit='A-JUDEA' AND pdf_page='173' AND dimension='F'
              AND category_printed='סך-הכל' AND column_name='בנים נולדו' LIMIT 1""")
-    assert r and r[0][0] == '<2945>' and r[0][1] == 2845     # printed error kept as printed (PDF 172)
+    assert r and r[0][0] == '<2945>' and r[0][1] == 2845     # printed error kept as printed (PDF 173: the total group of table 10 is on the continuation page; audit V36-002, 2026-12-02)
     assert q("SELECT COUNT(*) FROM flags")[0][0] > 0 and q("SELECT COUNT(*) FROM checks")[0][0] > 0
 
 

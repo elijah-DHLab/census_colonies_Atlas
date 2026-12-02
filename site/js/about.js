@@ -1,14 +1,29 @@
 // About and method: sources, the four layers, model-use statement, verification procedure, license, credit.
-import { DB } from './data.js?v=3.4';
-import { T, getLang } from './i18n.js?v=3.4';
-import { esc, fmt } from './ui.js?v=3.4';
+import { DB, WING } from './data.js?v=4.1';
+import { T, getLang } from './i18n.js?v=4.1';
+import { esc, fmt } from './ui.js?v=4.1';
 
 export async function render(el) {
   const c = DB.meta.counts;
   const he = getLang() === 'he';
   const pv = c.review_items ? (100 * c.review_verified) / c.review_items : 0;
+  const wingBlock = WING === 'draft' ? (he ? `<h3>אטלס הטיוטה</h3>
+    <p><b>זהו אטלס הטיוטה, ולא הספר המודפס.</b> הנתונים באים משתי מחברות הטיוטה של הספירה (ארכיון הספרייה הלאומית, V 1228): מושבות יהודה ופועלי יהודה, ויפו לפי שכונות. כל טבלה נבדקה בחשבון. תיקון נרשם תמיד בנפרד מהערך המוקלד. שמות המקומות והישויות, שנות ההקמה ומועדי הספירה נלקחו מהספר המודפס, כי שם נקבעו השמות. האתר נבנה באותו מנוע כמו אטלס הדפוס (גרסה 3.6), כדי שאפשר יהיה להשוות בין השניים.</p>
+    <p><b>אוכלוסיות.</b> "כללי" הוא האוכלוסייה כפי שהטיוטה ספרה אותה. <b>במושבות היא כוללת את גולי יפו שגרו בהן</b>, ואילו בדפוס הם הוצאו. <b>גולי יפו</b> מופיעים גם כאוכלוסייה נפרדת: תושבי יפו שפונו בזמן המלחמה וגרו במושבות, ומקום מוצאם יפו. בנוסף מופיעים <b>שבי הגולה</b> (גולים שחזרו ליפו), נודדי ירושלים, וטבלאות שאינן מספירת תרע"ז: ועד המכלכלת בסיון תרע"ו, ותל-אביב בתרע"ה. גם הפועלים והתימנים הם אוכלוסיות חופפות, ואין לחבר ביניהן.</p>
+    <p><b>מה אין בטיוטה:</b> שומרון והגליל, ערים חוץ מיפו, ירושלים ושכונותיה, וסדר הכניסה. לכן מפת העולם של שנות העלייה ריקה, וגרפי המחקר מציגים רק את מושבות יהודה.</p>
+    ` : `<h3>The draft atlas</h3>
+    <p><b>This is the draft atlas, not the printed book.</b> The data come from the two draft notebooks of the census (National Library archive, V 1228): the Judea colonies and the Judea workers, and Jaffa by neighbourhood. Every table was checked arithmetically, and corrections are always recorded apart from the typed value. Place and entity names, founding years and census dates come from the printed book, which is authoritative for names. The site uses the same engine as the printed atlas (v3.6), so the two can be compared.</p>
+    <p><b>Populations.</b> "General" is the population as the draft counted it. <b>In the colonies it includes the Jaffa exiles who lived there</b>; the print excluded them. The <b>Jaffa exiles</b> also appear as a population of their own: residents of Jaffa evacuated during the war who lived in the colonies, with Jaffa as their place of origin. Also shown: <b>returned exiles</b> (back in Jaffa), Jerusalem wanderers, and tables that are not from the 1917 count (the Vaad ha-Mekhalkel registers of Sivan 5676, and Tel Aviv in 5675). Workers and Yemenites are overlapping populations too; do not add them together.</p>
+    <p><b>Not in the draft:</b> Samaria and Galilee, the towns other than Jaffa, Jerusalem and its neighbourhoods, and the order of entry. The immigration world map is therefore empty, and the research charts show the Judea colonies only.</p>
+    `) : WING === 'compare' ? (he ? `<h3>עולם ההבדלים</h3>
+    <p><b>האגף הזה משווה בין הספר המודפס לבין מחברות הטיוטה.</b> הוא אינו מקור נוסף: כל מספר בו חושב ממסד הדפוס וממסד הטיוטה בעת בניית הנתונים (<code>build/compare_atlases.py</code>). טורקיז הוא הדפוס, וענבר הוא הטיוטה, בכל הגרפים.</p>
+    <p><b>שיטה.</b> תא בטיוטה נחשב אותו תא כמו תא בדפוס כשמתאימים המקום, הממד, הקטגוריה (לפי מזהה הישות, ואם אין, לפי התווית בלי סימני פיסוק), העמודה והאוכלוסייה. \"כללי בלי גולים\" בטיוטה הוא \"כללי\" בדפוס. תאים בקטגוריה או בטווח שקיימים בצד אחד בלבד אינם נספרים כשונים, אלא כ\"אין מקביל\".</p>
+    <p><b>מגבלות.</b> הטיוטה מכסה רק יהודה ויפו. ההשוואה היא על כ־32 מקומות. מספרי ההסכמה תלויים בשיטת הצימוד, ויש להשוות אותם להשוואות אחרות. הסבר מלא נמצא בכל גרף.</p>` : `<h3>The world of differences</h3>
+    <p><b>This wing compares the printed book with the draft notebooks.</b> It is not another source: every number in it was computed from the printed and the draft databases when the data were built (<code>build/compare_atlases.py</code>). Teal is the print and amber is the draft, in every chart.</p>
+    <p><b>Method.</b> A draft cell is the same cell as a printed one when place, dimension, category (by entity id, or by the label without punctuation), column and population agree. The draft's \"general without exiles\" is the print's \"general\". Cells in a category or range that exists on one side only are not counted as different but as \"no counterpart\".</p>
+    <p><b>Limits.</b> The draft covers Judea and Jaffa only, so the comparison covers about 32 places. The agreement figures depend on the matching method and should be set against other comparisons. A full explanation accompanies each chart.</p>`) : '';
   el.innerHTML = `<h2>${esc(T('about'))}</h2>
-  <div class="about">${he ? `
+  <div class="about">${wingBlock}${he ? `
     <h3>המקור</h3>
     <p>"ספירת יהודי ארץ ישראל" (המשרד הארצישראלי, יפו, תרע"ח–תרע"ט; בעריכת מאיר וילקנסקי), שתי חוברות: חוברת ב' (שומרון, הגליל, ערי הצפון, תימנים, פועלים, סדר הכניסה) וחוברת א' (ירושלים, יפו, חברון, ערי הדרום, יהודה, תימנים, פועלים, סדר הכניסה). האתר מציג את הנתונים כפי שהודפסו. אין בו תמונות מהסריקה: לכל נתון מצוינים עמוד ה-PDF, העמוד המודפס וכותרת הטבלה.</p>
     <h3>ארבע שכבות</h3>

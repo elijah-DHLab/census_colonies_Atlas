@@ -6,7 +6,7 @@ class FakeMap{getPane(){return {style:{}}}createPane(){}layers=new Set();control
 globalThis.L={tileLayer:(u,o)=>new Layer(u,o),DomUtil:{create:()=>new El()},DomEvent:{disableClickPropagation(){},disableScrollPropagation(){}},
  Control:{extend:proto=>class{constructor(){}addTo(map){this.box=proto.onAdd.call(this,map);map.controls.push(this);return this}}}};
 globalThis.document={documentElement:{}};
-const bm=await import('../site/js/basemaps.js?v=3.4');
+const bm=await import('../site/js/basemaps.js?v=4.1');
 assert.equal(bm.DEFAULT_BASEMAP,'modern');assert.equal(bm.currentBasemap(),'modern');
 assert.equal(bm.BASEMAPS[0].url,'https://tile.openstreetmap.org/{z}/{x}/{y}.png');
 // default: exactly one tile layer, OpenStreetMap, fully opaque; and the layers control is present

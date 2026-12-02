@@ -1,9 +1,9 @@
-import {DB,dimShard,distribution,norm,load} from './data.js?v=3.4';
-import {T} from './i18n.js?v=3.4';
-import {esc,fmt,download,toCSV} from './ui.js?v=3.4';
-import {go,STATE} from './app.js?v=3.4';
-import {tr,split,choosePlaces,scopeUI,readScope,bindScopeSearch,checks,checked,pname} from './scope.js?v=3.4';
-import {resultPanel,mountResultMap} from './visuals.js?v=3.4';
+import {DB,dimShard,distribution,norm,load} from './data.js?v=4.1';
+import {T} from './i18n.js?v=4.1';
+import {esc,fmt,download,toCSV} from './ui.js?v=4.1';
+import {go,STATE} from './app.js?v=4.1';
+import {tr,split,choosePlaces,scopeUI,readScope,bindScopeSearch,checks,checked,pname} from './scope.js?v=4.1';
+import {resultPanel,mountResultMap} from './visuals.js?v=4.1';
 let cleaners=[];
 export function cleanup(){cleaners.forEach(f=>f());cleaners=[];}
 const dimName=d=>DB.meta.dims[d]?.[getLanguage()]||d;

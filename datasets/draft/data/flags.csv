@@ -1,0 +1,33 @@
+﻿pdf_page,place_printed,table,row,col,reason,layer,needs_review
+62,אשכנזים,פועלי יהודה – המצב המשפחתי (אשכנזים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): ROWSUM marital_x_community / גרושות; ROWSUM marital_x_community / רוקות,editorial,1
+62,ספרדים,פועלי יהודה – המצב המשפחתי (ספרדים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): ROWSUM marital_x_community / גרושות; ROWSUM marital_x_community / רוקות,editorial,1
+62,תימנים,פועלי יהודה – המצב המשפחתי (תימנים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): ROWSUM marital_x_community / גרושות; ROWSUM marital_x_community / רוקות,editorial,1
+62,מערבים,פועלי יהודה – המצב המשפחתי (מערבים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): ROWSUM marital_x_community / גרושות; ROWSUM marital_x_community / רוקות,editorial,1
+62,גורזים,פועלי יהודה – המצב המשפחתי (גורזים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): ROWSUM marital_x_community / גרושות; ROWSUM marital_x_community / רוקות,editorial,1
+62,פרסים,פועלי יהודה – המצב המשפחתי (פרסים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): ROWSUM marital_x_community / גרושות; ROWSUM marital_x_community / רוקות,editorial,1
+62,אורפלים,פועלי יהודה – המצב המשפחתי (אורפלים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): ROWSUM marital_x_community / גרושות; ROWSUM marital_x_community / רוקות,editorial,1
+62,קורדים,פועלי יהודה – המצב המשפחתי (קורדים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): ROWSUM marital_x_community / גרושות; ROWSUM marital_x_community / רוקות,editorial,1
+63,בגדדים,פועלי יהודה – המצב המשפחתי (בגדדים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): data/B_x63r.json,editorial,1
+63,סך-הכל,פועלי יהודה – המצב המשפחתי,*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): data/B_x63r.json,editorial,1
+65,אשכנזים,פועלי יהודה – זמן הישיבה בארץ (אשכנזים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): data/B_x65.json,editorial,1
+65,ספרדים,פועלי יהודה – זמן הישיבה בארץ (ספרדים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): data/B_x65.json,editorial,1
+65,תימנים,פועלי יהודה – זמן הישיבה בארץ (תימנים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): data/B_x65.json,editorial,1
+65,מערבים,פועלי יהודה – זמן הישיבה בארץ (מערבים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): data/B_x65.json,editorial,1
+65,גורזים,פועלי יהודה – זמן הישיבה בארץ (גורזים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): data/B_x65.json,editorial,1
+66,אשכנזים,פועלי יהודה – זמן הישיבה במקום (אשכנזים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): data/B_x66.json,editorial,1
+66,ספרדים,פועלי יהודה – זמן הישיבה במקום (ספרדים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): data/B_x66.json,editorial,1
+66,תימנים,פועלי יהודה – זמן הישיבה במקום (תימנים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): data/B_x66.json,editorial,1
+66,מערבים,פועלי יהודה – זמן הישיבה במקום (מערבים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): data/B_x66.json,editorial,1
+66,גורזים,פועלי יהודה – זמן הישיבה במקום (גורזים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): data/B_x66.json,editorial,1
+66,פרסים,פועלי יהודה – זמן הישיבה בארץ (פרסים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): ROWSUM years_country_x_community / 4-6; ROWSUM years_country_x_community / 7-9; ROWSUM years_country_x_community / 10-12; ROWSUM years_country_x_community / 13-15,editorial,1
+66,אורפלים,פועלי יהודה – זמן הישיבה בארץ (אורפלים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): ROWSUM years_country_x_community / 4-6; ROWSUM years_country_x_community / 7-9; ROWSUM years_country_x_community / 10-12; ROWSUM years_country_x_community / 13-15,editorial,1
+66,קורדים,פועלי יהודה – זמן הישיבה בארץ (קורדים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): ROWSUM years_country_x_community / 4-6; ROWSUM years_country_x_community / 7-9; ROWSUM years_country_x_community / 10-12; ROWSUM years_country_x_community / 13-15,editorial,1
+66,בגדדים,פועלי יהודה – זמן הישיבה בארץ (בגדדים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): ROWSUM years_country_x_community / 4-6; ROWSUM years_country_x_community / 7-9; ROWSUM years_country_x_community / 10-12; ROWSUM years_country_x_community / 13-15,editorial,1
+66,סך-הכל,פועלי יהודה – זמן הישיבה בארץ,*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): ROWSUM years_country_x_community / 4-6; ROWSUM years_country_x_community / 7-9; ROWSUM years_country_x_community / 10-12; ROWSUM years_country_x_community / 13-15,editorial,1
+67,פרסים,פועלי יהודה – זמן הישיבה במקום (פרסים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): ROWSUM years_place_x_community / 1 /; ROWSUM years_place_x_community / 2 /,editorial,1
+67,אורפלים,פועלי יהודה – זמן הישיבה במקום (אורפלים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): ROWSUM years_place_x_community / 1 /; ROWSUM years_place_x_community / 2 /,editorial,1
+67,קורדים,פועלי יהודה – זמן הישיבה במקום (קורדים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): ROWSUM years_place_x_community / 1 /; ROWSUM years_place_x_community / 2 /,editorial,1
+67,בגדדים,פועלי יהודה – זמן הישיבה במקום (בגדדים),*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): ROWSUM years_place_x_community / 1 /; ROWSUM years_place_x_community / 2 /,editorial,1
+67,סך-הכל,פועלי יהודה – זמן הישיבה במקום,*,*,בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): ROWSUM years_place_x_community / 1 /; ROWSUM years_place_x_community / 2 /,editorial,1
+40,מושבות יהודה – גולי יפו,מצב_משפחתי (גולי יפו),*,*,"בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): SECTION marital / families; marital: families add up to 801, printed total 831 (persons add up exactly to 3038). 30 families missing in one or more cells; not decidable by arithmetic. Left as an open draft error.",editorial,1
+31,גולי יפו – מושבות יהודה,מצב_משפחתי (גולי יפו),*,*,"בעיה פתוחה בטיוטה (לא ניתנת להכרעה בחשבון): SECTION marital / families; marital: families add up to 801, printed total 831 (persons add up exactly to 3038) - the same 30-family gap as in p40; not decidable by arithmetic, left open.",editorial,1

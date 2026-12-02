@@ -1,13 +1,16 @@
 // Portals (v3.3): each portal is a gateway into one theme. All views of a portal look at the theme from the same
 // point of view, share one selection (click a place anywhere), and are linked (hover a place or group anywhere).
-import { DB } from './data.js?v=3.4';
-import { getLang } from './i18n.js?v=3.4';
-import { esc, fmt } from './ui.js?v=3.4';
-import * as A from './analytics.js?v=3.4';
-import * as C from './charts.js?v=3.4';
-import * as W from './views.js?v=3.4';
-import { QLIST } from './qlist.js?v=3.4';
-import { colorBook, renderCompare } from './compare.js?v=3.4';
+import { DB } from './data.js?v=4.1';
+import { getLang } from './i18n.js?v=4.1';
+import { esc, fmt } from './ui.js?v=4.1';
+import * as A from './analytics.js?v=4.1';
+import * as C from './charts.js?v=4.1';
+import * as W from './views.js?v=4.1';
+import { QLIST } from './qlist.js?v=4.1';
+import { colorBook, renderCompare } from './compare.js?v=4.1';
+import * as RS from './research.js?v=4.1';
+import { DIFF_PORTALS, DRAFT_PORTALS } from './diff-portals.js?v=4.1';
+import { WING } from './data.js?v=4.1';
 const tr = (h, e) => (getLang() === 'he' ? h : e);
 const GROUPS5 = ['type', 'book', 'area', 'size'];
 const ALL_METRICS = Object.keys(A.METRICS).filter((id) => !A.METRICS[id].hoodOnly);
@@ -15,6 +18,53 @@ const COMM_IDS = ['ashk', 'seph', 'yem', 'c_pers', 'c_mag', 'c_kurd', 'c_ger', '
 const V = (factory, id, he, en, ask, qs, cfg) => factory({ id, he, en, ask, qs, ...cfg });
 const OCC = ['farmers', 'laborers', 'merchants', 'artisans', 'teachers', 'unemployed'];
 const HOOD_METRICS = ['persons', 'households', 'hhsize', 'child', 'sexratio', 'ashk', 'seph', 'yem', 'kol_sep', 'kol_mag', 'kol_rus', 'kol_chabad', 'cit_ott', 'cit_aus', 'founded'];
+
+
+// What we did / what you see / what it means: shown beside every research chart (and kept in docs/ as the source text)
+const X_ = (did, see, concl, caveat) => ({ did, see, concl, caveat });
+export const EX = {
+  ageSize: X_(
+    ['כל נקודה היא מושבה: ותק בעת הספירה (שנת הספירה פחות שנת ההקמה בטבלת הייסוד) מול מספר הנפשות בסולם לוגריתמי. ארבעה פאנלים בצירים זהים, וקו מקווקו שהוא ההתאמה הכללית של גודל לוותק (כ־7% גודל לכל שנת ותק).', 'Each dot is a colony: age at the census (census year minus the founding year of the founding table) against persons on a logarithmic scale. Four panels on identical axes and a dashed line, the general fit of size to age (about 7% more per year of age).'],
+    ['נקודה מעל הקו היא מושבה גדולה מהצפוי לוותקה. אפשר לצבוע את הנקודות לפי כל מדד (גם בלחיצה על שורה בגרף המתאמים), ולעבור לקו של כל אזור.', 'A dot above the line is a colony larger than expected for its age. Dots can be coloured by any measure (also by clicking a row of the correlation chart), and the line can be switched to each region’s own.'],
+    ['בכל האזורים המושבות עולות עם הוותק (מתאם דירוג 0.66 בכל המושבות; 0.61 ביהודה עד 0.85 בגליל העליון). מעל הקו: פתח תקווה, רחובות, ראשון לציון, יבנאל, כפר תבור ועין גנים. מתחתיו: מקווה ישראל (גיל 48, 62 נפשות, בית הספר החקלאי), עין זיתים, מחניים, בת שלמה ושפיה. הגליל העליון הוא סולם נקי, בגליל התחתון רוב המושבות צעירות, ביהודה שלוש הגדולות מרוכזות בגילים 27 עד 40.', 'In every region colonies grow with age (rank correlation 0.66 overall; 0.61 in Judea to 0.85 in Upper Galilee). Above the line: Petah Tikva, Rehovot, Rishon, Yavne’el, Kfar Tavor and Ein Ganim. Below: Mikveh Israel (age 48, 62 persons, the agricultural school), Ein Zeitim, Mahanayim, Bat Shlomo and Shfeya. Upper Galilee is a clean ladder, most Lower Galilee colonies are young, and in Judea the three largest sit at ages 27 to 40.'],
+    ['הקו הכללי נמשך ליהודה (18 מ־47 נקודות ושלוש ענקיות), ולכן "מעל הקו" פירושו בעיקר גדולה מהצפוי ביחס לתמהיל הכללי. ותק לפי שנת ההקמה בטבלת הייסוד; בספר יש לעיתים תאריכים חלופיים.', 'The general line is pulled toward Judea (18 of 47 points and three giants), so “above the line” mostly means larger than expected against the overall mix. Age follows the founding table; the book sometimes gives alternative dates.']),
+  partialMatrix: X_(
+    ['לכל אחד מ־37 מדדים (בסיס של 20 נפשות או בתי אב לפחות) חישבנו מתאם חלקי (ספירמן, על דירוגים) עם הוותק בשליטה על הגודל (ריבוע כחול), ועם הגודל בשליטה על הוותק (עיגול כתום). שמונה מדדים נשמטו: בסיס קטן או כמעט בלי שונות.', 'For each of 37 measures (a base of at least 20 persons or households) we computed a partial rank correlation with age controlling for size (blue square) and with size controlling for age (orange circle). Eight measures were dropped: small bases or almost no variation.'],
+    ['הריבוע והעיגול באותה שורה. רחוק מהאפס: קשר. האזור האפור: חלש (פחות מ־0.3). השורות מקובצות לפי הגורם המסביר. לחיצה על שורה צובעת את גרף 1 לפי המדד.', 'The square and circle share a row. Far from zero: a relation. The grey zone: weak (below 0.3). Rows are grouped by the explaining factor. Clicking a row colours chart 1 by that measure.'],
+    ['11 מדדים נקבעים בעיקר לפי ותק (פועלים, ילידי הארץ, יליד רוסיה, מי שישבו במקום או בארץ עד 5 שנים, בית אב גדול, פחות עברית), 9 בעיקר לפי גודל (תימנים, בעלי מלאכה, אלמנים, אשכנזים בכיוון הפוך), 3 לפי שניהם, ו־14 כמעט לא קשורים (חלק הילדים, יחס המינים, ז׳רגון, ספרדים). מסקנה: חלק גדול מההבדלים בין אזורים הוא הבדלי ותק וגודל של המושבות.', '11 measures follow mostly age (laborers, native-born, born in Russia, in the place or the country up to 5 years, large households, less Hebrew), 9 mostly size (Yemenites, artisans, widowed, Ashkenazim in the opposite direction), 3 both, and 14 are hardly related (share of children, sex ratio, Yiddish, Sephardim). Conclusion: much of the difference between regions is a difference in the age and size of the colonies.'],
+    ['כל מדד נשען על 24 עד 47 מושבות (בסוגריים). מדדי הפרנסה על 32. זה קשר בין מושבות, לא בין אנשים, ותיאורי, לא סיבתי.', 'Each measure rests on 24 to 47 colonies (in brackets), occupations on 32. It is a relation between colonies, not between persons, and descriptive, not causal.']),
+  twoAxes: X_(
+    ['19 המדדים שיש להם נתונים כמעט לכל המושבות הומרו לדירוגים וסוכמו בניתוח רכיבים ראשיים: כיוונים שבהם המושבות נבדלות הכי הרבה. 44 מושבות בכל 19 המדדים.', 'The 19 measures available for almost all colonies were converted to ranks and summarised by a principal components analysis: the directions in which colonies differ most. 44 colonies have all 19 measures.'],
+    ['ציר אופקי (27% מהשונות): צעירה וחדשה (שמאל) מול ותיקה ומבוססת (ימין). ציר אנכי (18%): הרכב אשכנזי (למטה) מול תימנים, ספרדים וערבית (למעלה). טבעת: ממוצע האזור.', 'Horizontal axis (27% of the variance): young and new (left) against old and settled (right). Vertical axis (18%): Ashkenazi mix (bottom) against Yemenites, Sephardim and Arabic (top). Ring: region mean.'],
+    ['הציר הראשון קשור בעיקר לוותק (0.67) ובמידה פחותה לגודל; השני בעיקר לגודל (+0.50). שומרון הוותיק ביותר (הממוצע הגבוה בציר 1), הגליל התחתון הצעיר, יהודה גבוהה בציר 2, הגליל העליון אשכנזי. ציר 3 (לשון, 11%) לא יציב ואינו מפורש.', 'The first axis follows mostly age (0.67) and less size; the second mostly size (+0.50). Samaria is the oldest (highest mean on axis 1), Lower Galilee the youngest, Judea is high on axis 2, Upper Galilee Ashkenazi. Axis 3 (language, 11%) is unstable and not interpreted.'],
+    ['הצירים תיאוריים, לא סיבתיים. אפשר להוציא את חמש הגדולות ולראות שהתמונה נשמרת. בתוך כל אזור יש קצוות (דגניה ותל עדש צעירות, שפיה ובת שלמה אשכנזיות מאוד).', 'The axes are descriptive, not causal. Removing the five largest colonies leaves the picture. Within each region there are extremes (Degania and Tel Adashim young, Shfeya and Bat Shlomo very Ashkenazi).']),
+  stability: X_(
+    ['שאלנו אם הקשרים החזקים הם של רוב המושבות או של מעטות: הוצאת חמש הגדולות (פתח תקווה, ראשון לציון, רחובות, זכרון יעקב, חדרה), הוצאת מושבה אחת בכל פעם, דגימה חוזרת, והשוואת הצירים בלי הגדולות. הכול מחושב מחדש בעת הטעינה.', 'We asked whether the strong relations belong to most colonies or to a few: removing the five largest, removing one colony at a time, resampling, and comparing the axes without the large ones. Everything is recomputed on loading.'],
+    ['א: עשרת הקשרים החזקים, כל המושבות (אפור) מול בלי הגדולות (כחול), עם הטווח כשמוציאים כל מושבה. ב: דמיון הצירים והמתאמים. ג: רווחי בר־סמך של 95%.', 'A: the ten strong relations, all colonies (grey) against without the largest (blue), with the range when each colony is left out. B: similarity of the axes and correlations. C: 95% intervals.'],
+    ['כל עשרת הקשרים נשארים מעל 0.3 באותו סימן, והווקטורים של המתאמים כמעט זהים (0.99 לוותק, 0.89 לגודל). ציר 1 ו־2 יציבים (דמיון 0.98 ו־0.91), ציר 3 לא (0.49). הקשר היחיד שנחלש משמעותית: תימנים וגודל (+0.48 ל־+0.34), כי הוא נשען בחלקו על הגדולות. הרווחים רחבים (בית אב: מ־0.04), ולכן אלה מגמות ולא מדידה מדויקת.', 'All ten relations stay above 0.3 with the same sign, and the vectors of correlations are almost identical (0.99 for age, 0.89 for size). Axes 1 and 2 are stable (0.98, 0.91), axis 3 is not (0.49). The one relation that weakens notably: Yemenites and size (+0.48 to +0.34), because it partly rests on the large colonies. The intervals are wide (households: from 0.04), so these are trends, not exact measurements.'],
+    ['יציבות כשמוציאים מושבות אינה הוכחה לסיבתיות או לכך שהקשר יחזיק במושבות שלא נכללו בספר. 47 מושבות הן מדגם קטן.', 'Stability when leaving colonies out is not proof of causation or that the relation would hold for colonies not in the book. 47 colonies is a small sample.']),
+  hebrewJump: X_(
+    ['לכל מושבה שבה טבלת הלשון מציגה הורים ובנים בבסיס של 20 לפחות (30 מושבות) השווינו את שיעור העברית כלשון הדיבור בבית.', 'For every colony whose language table shows parents and sons on a base of at least 20 (30 colonies) we compared the share speaking Hebrew at home.'],
+    ['מעל הקו המקווקו: הבנים מדברים עברית יותר מההורים. המרחק האנכי הוא הקפיצה בין הדורות. צבע: אזור. גודל: נפשות.', 'Above the dashed line: sons speak more Hebrew than parents. The vertical distance is the jump between generations. Colour: region. Size: persons.'],
+    ['חציון ההורים 34%, הבנים 79%; בנים מעל ההורים ב־27 מ־30 מושבות. הקפיצה בגליל העליון (+63) ובגליל התחתון (+39) וביהודה (+38), בשומרון רק +12 (בשפיה ובעתלית 0% אצל הבנים, ערך שכדאי לבדוק בדפוס). הקפיצה גדולה ככל שההורים דוברי עברית פחות (−0.41), וחלשה לוותק (+0.29) ולגודל (+0.24). לשון קשורה לעדה (ערבית עם תימנים, ספרדית עם ספרדים, ז׳רגון עם אשכנזים), לא עברית.', 'Median parents 34%, sons 79%; sons above parents in 27 of 30 colonies. The jump is +63 in Upper Galilee, +39 in Lower Galilee, +38 in Judea and only +12 in Samaria (in Shfeya and Atlit 0% of sons, worth checking against the print). The jump is larger the less Hebrew the parents speak (−0.41), and weakly related to age (+0.29) and size (+0.24). Language follows community (Arabic with Yemenites, Spanish with Sephardim, Yiddish with Ashkenazim), Hebrew does not.'],
+    ['30 מושבות בלבד. "בנים" הם ילדי בית האב כפי שהספר מגדיר. שפת הדיבור בבית, לא בבית הספר.', 'Only 30 colonies. “Sons” are the household head’s children as the book defines them. Language spoken at home, not at school.']),
+  communityRegion: X_(
+    ['מטבלאות ההצלבה המודפסות של הפרקים (עדה × ממד, מושבות לפי אזור), בצירופי עדה ואזור בבסיס של 30 לפחות: אותם אנשים מאותה עדה באזורים שונים. ארבעה מדדים לשלוש העדות הגדולות.', 'From the chapters’ printed cross-tabs (community × measure, colonies by region), for community and region pairs on a base of at least 30: the same people of the same community in different regions. Four measures for the three largest communities.'],
+    ['בכל בלוק מדד אחד ובכל שורה אזור; לכל עדה עיגול והקו ביניהן הוא הפער. עיגול ריק: בסיס קטן (30 עד 99).', 'Each block is one measure and each row a region; every community has a dot and the line between them is the gap. Open circle: small base (30 to 99).'],
+    ['פרנסה וילידות נקבעות בעיקר לפי העדה: תימנים פועלים בכל האזורים (63% עד 69%) וכמעט בלי אכרים, ספרדים 87% עד 95% ילידי הארץ בשלושה אזורים, אשכנזים 45% עד 67%. עברית נקבעת בעיקר לפי האזור: אשכנזים בשומרון 36% מול 75% בגליל, תימנים 18% מול 72%. גם בתוך עדה האזור משנה (אשכנזים פועלים 46% בגליל התחתון, אכרים 45% בגליל העליון).', 'Livelihood and nativity follow community: Yemenites are laborers in all regions (63% to 69%) with almost no farmers, Sephardim 87% to 95% native-born in three regions, Ashkenazim 45% to 67%. Hebrew follows region: Ashkenazim 36% in Samaria against 75% in Galilee, Yemenites 18% against 72%. Within a community the region also matters (Ashkenazim laborers 46% in Lower Galilee, farmers 45% in Upper Galilee).'],
+    ['זו ההצלבה היחידה בספר שמאפשרת לדבר על אנשים ולא רק על מושבות. היא אינה מפרטת מושבות בתוך האזור, ואזור מורכב ממושבות בוותק שונה, ולכן ההבדל האזורי בעברית משקף גם את גיל המושבות.', 'This is the only cross-tab in the book that allows speaking about persons and not only colonies. It does not itemise colonies within a region, and a region mixes colonies of different ages, so the regional difference in Hebrew also reflects the age of the colonies.']),
+  storyFit: X_(
+    ['לכל מושבה חישבנו ארבע סטיות מהדפוס הצפוי, בסטיות תקן: גודל לפי ותק (גרף 1), בשלות לפי ותק (ציר 1), הרכב עדתי לפי גודל (ציר 2), וקפיצת העברית לפי נקודת המוצא (גרף 5). מתאימה: אף סטייה מעל 1. חריגה: סטייה מעל 2, או מעל 1.5 יחד עם עוד אחת מעל 1.', 'For each colony we computed four deviations from the expected pattern, in standard deviations: size for its age (chart 1), maturity for its age (axis 1), community mix for its size (axis 2), and the Hebrew jump for its starting point (chart 5). Fits: no deviation above 1. Exception: a deviation above 2, or above 1.5 together with another above 1.'],
+    ['כחול: מעל הצפוי. אדום: מתחת. ריק: פחות מ־1. אפשר לבדוק מה קורה בלי חמש הגדולות. השם מוביל לתיק המקום.', 'Blue: above expected. Red: below. Empty: under 1. You can check what happens without the five largest. The name leads to the place record.'],
+    ['13 מושבות מתאימות, 22 חריגות קלות ו־12 חריגות. החריגות מפוזרות, שלוש בכל אזור: שומרון (עתלית, שפיה, בת שלמה), גליל תחתון (כפר תבור, כנרת, פוריה), גליל עליון (משמר הירדן, מחניים, עין זיתים), יהודה (פתח תקווה, רחובות, מקווה ישראל). רובן קצוות גודל: קטנות מאוד או גדולות מאוד. אלה המושבות שבהן הסיפור הטבעי לא מספיק וצריך כלים היסטוריים אחרים.', '13 colonies fit, 22 are mild deviations and 12 exceptions. The exceptions are spread, three in each region: Samaria (Atlit, Shfeya, Bat Shlomo), Lower Galilee (Kfar Tavor, Kinneret, Poria), Upper Galilee (Mishmar HaYarden, Mahanayim, Ein Zeitim), Judea (Petah Tikva, Rehovot, Mikveh Israel). Most are size extremes: very small or very large. These are the colonies where the natural story is not enough and other historical tools are needed.'],
+    ['הספים הם הצעה ראשונה שלנו להחלטה משותפת. הסיווג תיאורי ולא מסביר למה מושבה חורגת.', 'The thresholds are our first proposal for a joint decision. The classification is descriptive and does not explain why a colony deviates.']),
+};
+const explainHTML = (v) => {
+  const e = v.explain; if (!e) return '';
+  const li = (a) => `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const para = (x) => `<p>${esc(tr(...x))}</p>`;
+  return `<details class="explain" open><summary>${tr('מה עשינו, מה רואים ומה המסקנות', 'What we did, what you see, and what it means')}</summary><dl><dt>${tr('מה עשינו', 'What we did')}</dt><dd>${para(e.did)}</dd><dt>${tr('מה רואים', 'What you see')}</dt><dd>${para(e.see)}</dd><dt>${tr('מסקנות', 'Conclusions')}</dt><dd>${para(e.concl)}</dd><dt>${tr('הסתייגויות', 'Caveats')}</dt><dd>${para(e.caveat)}</dd></dl></details>`;
+};
 
 export const PORTALS = [
   {
@@ -47,6 +97,7 @@ export const PORTALS = [
       V(W.commHeat, 'compare', 'עדות זו מול זו ומקום מול מקום', 'Community against community, place against place', ['כל עדה, וכל מקום או אזור: גודל בית אב, ילדים, מגדר, פרנסות, שפה ולידה.', 'Every community and every place or region: household size, children, gender, occupations, language and birth.'], [6], { metrics: ['hhsize', 'child', 'sexratio', 'femheads', 'farmers', 'laborers', 'merchants', 'hebrew', 'yiddish', 'native', 'recent'], def: 'child' }),
       V(W.mapRank, 'yemenites', 'התימנים: פרנסה, גיל וחלקם בפועלים', 'Yemenites: livelihood, age and share of the workers', ['חלק התימנים מבין הפועלים בכל מושבה, פרנסתם, גודל בית האב שלהם ושיעור הילדים. נקרא מפרקי התימנים והפועלים.', 'The Yemenite share of the workers in each colony, their livelihood, household size and share of children. Read from the Yemenite and workers chapters.'], [7], { metrics: ['yemworkers', 'yemlabor', 'yemfarmers', 'yemhh', 'yemchild', 'yem'], def: 'yemworkers', sets: ['colonies'] }),
       V(W.scatterView, 'yem-scatter', 'שיעור התימנים מול מאפיינים אחרים', 'Yemenite share against other traits', ['האם במושבות עם שיעור גבוה של תימנים היה שיעור גבוה של פועלים? בין מקומות בלבד.', 'Did colonies with a high Yemenite share also have a high share of workers? Between places only.'], [7], { xs: ['yem', 'yemworkers', 'age'], ys: ['workersshare', 'laborers', 'farmers', 'hebrew', 'child', 'hhsize'], defX: 'yem', defY: 'workersshare', sets: ['colonies'] }),
+      V(RS.communityRegionView, 'by-region', 'עדה ופרנסה בכל אזור (הצלבות מודפסות)', 'Community and livelihood in each region (printed cross-tabs)', ['אותה עדה באזורים שונים, ופער בין העדות באותו אזור.', 'The same community in different regions, and the gap between communities in one region.'], [6, 7], { explain: EX.communityRegion }),
       V(W.composition, 'compose', 'הרכב העדות בקבוצות', 'Community composition by group', ['אשכנזים, ספרדים, תימנים ואחרים בכל קבוצה.', 'Ashkenazim, Sephardim, Yemenites and others in each group.'], [6], { parts: ['ashk', 'seph', 'yem'], rest: ['אחרים', 'Others'], groupers: GROUPS5, defGrouper: 'area' }),
     ],
   },
@@ -54,10 +105,12 @@ export const PORTALS = [
     id: 'age', icon: 'M5 20V10M10 20V6M15 20v-8M20 20V4', he: 'גיל המושבה', en: 'Colony age',
     lede: ['כיצד גיל המושבה בעת הספירה קשור לכל דבר אחר: עבודה, עדות, לשון, ילדים. גיל המושבה = שנת הספירה פחות שנת ההקמה בטבלת הייסוד.', 'How a colony’s age at its census relates to everything else: work, communities, language, children. Age = census year minus the founding year of the founding table.'],
     views: [
+      V(RS.ageSizeView, 'age-size', 'ותק מול גודל בכל אזור', 'Age against size in each region', ['כל מושבה כנקודה בצירים זהים, וקו הגודל הצפוי לוותק.', 'Each colony as a dot on identical axes, with the size expected for its age.'], [4], { explain: EX.ageSize }),
       V(W.mapRank, 'map', 'גיל המושבות על המפה', 'Colony ages on the map', ['גיל המושבה וכל מדד אחר על אותה מפה.', 'The colony age and any other measure on the same map.'], [4], { metrics: ['age', 'farmers', 'laborers', 'workersshare', 'yem', 'hebrew', 'native', 'hhsize'], def: 'age', sets: ['colonies'] }),
       V(W.profileGrid, 'profile', 'פרופיל לפי גיל, בקפיצות של 5 שנים', 'Profile by age, in 5-year steps', ['עשרה מדדים לפי גיל המושבה. מעבר עכבר על קבוצה מדגיש אותה בכל הגרפים.', 'Ten measures by colony age. Hovering a group highlights it in all charts.'], [4, 17], { metrics: ['farmers', 'laborers', 'merchants', 'workersshare', 'yem', 'hebrew', 'native', 'hhsize', 'child', 'recent'], grouper: 'age', groupers: ['age', 'book'] }),
       V(W.scatterView, 'scatter', 'גיל המושבה מול כל מדד', 'Colony age against any measure', ['כל נקודה היא מושבה. אפשר לבחור כל מדד.', 'Each dot is a colony. Any measure can be chosen.'], [4, 17], { xs: ['age'], ys: ['farmers', 'laborers', 'merchants', 'artisans', 'teachers', 'unemployed', 'workersshare', 'yem', 'ashk', 'seph', 'hebrew', 'yiddish', 'native', 'hhsize', 'child', 'sexratio', 'recent'], defX: 'age', defY: 'farmers', sets: ['colonies'] }),
       V(W.composition, 'work-by-age', 'סוג התעסוקה לפי גיל המושבה', 'Type of occupation by colony age', ['הרכב הפרנסות של ראשי בתי האב בכל קבוצת גיל.', 'The occupational mix of household heads in each age group.'], [17], { parts: OCC, rest: ['אחר', 'Other'], groupers: ['age'], defGrouper: 'age' }),
+      V(RS.storyFitView, 'story-fit', 'אילו מושבות עונות על הדפוס ואילו חורגות', 'Which colonies fit the pattern and which are exceptions', ['ארבע סטיות מהדפוס הצפוי לכל מושבה, וסיווג.', 'Four deviations from the expected pattern for each colony, and a class.'], [4], { explain: EX.storyFit }),
       V(W.composition, 'communities-by-age', 'העדות לפי גיל המושבה', 'Communities by colony age', ['אשכנזים, ספרדים ותימנים בכל קבוצת גיל.', 'Ashkenazim, Sephardim and Yemenites in each age group.'], [6], { parts: ['ashk', 'seph', 'yem'], rest: ['אחרים', 'Others'], groupers: ['age'], defGrouper: 'age' }),
     ],
   },
@@ -90,6 +143,7 @@ export const PORTALS = [
     views: [
       V(W.mapRank, 'map', 'שפת הדיבור על המפה', 'Spoken language on the map', ['שיעור כל שפה בכל מקום, וגם עברית אצל ההורים ואצל הבנים.', 'The share of each language in each place, and Hebrew among parents and among sons.'], [11], { metrics: ['hebrew', 'yiddish', 'arabic', 'ladino', 'hebrew_par', 'hebrew_son'], def: 'hebrew', sets: ['all', 'colonies', 'cities'] }),
       V(W.composition, 'mix', 'הרכב השפות בקבוצות', 'Language mix in groups', ['עברית, ז׳רגון, ערבית וספרדית בכל סוג יישוב, אזור, גיל וגודל.', 'Hebrew, Yiddish, Arabic and Spanish in each type of settlement, area, age and size.'], [11], { parts: ['hebrew', 'yiddish', 'arabic', 'ladino'], rest: ['אחר', 'Other'], groupers: ['type', 'book', 'area', 'age', 'size'], defGrouper: 'type' }),
+      V(RS.hebrewJumpView, 'jump', 'הקפיצה בין הדורות מושבה אחר מושבה', 'The jump between generations, colony by colony', ['עברית אצל ההורים מול עברית אצל הבנים, בכל מושבה.', 'Hebrew among parents against Hebrew among sons, in each colony.'], [11], { explain: EX.hebrewJump }),
       V(W.groupBars, 'generations', 'הורים מול בנים', 'Parents against sons', ['עברית כשפת דיבור אצל ההורים ואצל הבנים, בכל קבוצה.', 'Hebrew as spoken language among parents and among sons, in each group.'], [11], { metrics: ['hebrew_par', 'hebrew_son', 'hebrew'], def: 'hebrew_son', groupers: ['type', 'book', 'area', 'age'], defGrouper: 'book' }),
       V(W.commHeat, 'communities', 'שפה לפי עדה', 'Language by community', ['עברית וז׳רגון בכל עדה ובכל מקום. נקרא מטבלאות ההצלבה המודפסות.', 'Hebrew and Yiddish in each community and place. Read from the printed cross-tabs.'], [11], { metrics: ['hebrew', 'yiddish'], def: 'hebrew' }),
       V(W.scatterView, 'birth', 'לשון ומקום לידה', 'Language and birthplace', ['האם במקומות עם יותר ילידי הארץ דיברו יותר עברית? בין מקומות, כי הספר אינו מצליב שפה ומקום לידה.', 'Did places with more native-born speak more Hebrew? Between places, since the book does not cross language with birthplace.'], [11, 12], { xs: ['native', 'age', 'recent', 'hhsize', 'ashk', 'yem'], ys: ['hebrew', 'yiddish', 'arabic', 'hebrew_son'], defX: 'native', defY: 'hebrew', sets: ['colonies', 'all'] }),
@@ -129,7 +183,22 @@ export const PORTALS = [
       V(W.scatterView, 'scatter', 'שכונות: הקמה מול מאפיינים', 'Neighborhoods: founding against traits', ['האם שכונות חדשות היו שונות מישנות? כל נקודה היא שכונה.', 'Were newer neighborhoods different from older ones? Each dot is a neighborhood.'], [22, 23, 24], { xs: ['founded', 'persons', 'hhsize'], ys: ['seph', 'ashk', 'kol_sep', 'kol_rus', 'cit_ott', 'child', 'sexratio', 'hhsize'], defX: 'founded', defY: 'seph', sets: ['hoods:PL058', 'hoods:PL059'] }),
     ],
   },
+  {
+    id: 'research', hidden: true, lab: true, icon: 'M4 20V4M4 20h16M8 16l4-5 3 3 5-7', he: 'מחקר: ותק, גודל והשוואת אזורים', en: 'Research: age, size and comparing regions',
+    lede: ['כל הניתוח של ותק וגודל המושבות במקום אחד, בגרפים חיים: ותק מול גודל, מתאמי כל המדדים, שני צירים מסכמים, בדיקות יציבות, קפיצת העברית בין הדורות, עדה ופרנסה באזור, ואילו מושבות עונות על הדפוס ואילו חורגות. ליד כל גרף: מה עשינו, מה רואים והמסקנות.', 'All the analysis of colony age and size in one place, as live charts: age against size, correlations of all measures, two summarising axes, stability checks, the Hebrew jump between generations, community and livelihood by region, and which colonies fit the pattern and which are exceptions. Beside each chart: what we did, what you see and the conclusions.'],
+    views: [
+      V(RS.ageSizeView, 'age-size', 'ותק מול גודל, בכל אזור', 'Age against size, in each region', ['מושבה אחת בכל נקודה, בצירים זהים. מעל הקו: גדולה מהצפוי לוותקה.', 'One colony per dot, on identical axes. Above the line: larger than expected for its age.'], [4], { explain: EX.ageSize }),
+      V(RS.partialMatrixView, 'matrix', 'אילו מדדים קשורים לוותק ואילו לגודל', 'Which measures follow age and which follow size', ['שלושים ושבעה מדדים, מתאם חלקי עם ותק ועם גודל.', 'Thirty-seven measures, partial correlation with age and with size.'], [4, 17], { explain: EX.partialMatrix }),
+      V(RS.twoAxesView, 'axes', 'שני צירים מסכמים', 'Two summarising axes', ['בשלות ההתיישבות והרכב עדתי.', 'Maturity of the settlement and community mix.'], [6], { explain: EX.twoAxes }),
+      V(RS.stabilityView, 'stability', 'מבחני יציבות', 'Stability checks', ['האם התוצאות מחזיקות כשמוציאים מושבות.', 'Do the results hold when colonies are removed.'], [], { explain: EX.stability }),
+      V(RS.hebrewJumpView, 'jump', 'עברית בין הדורות', 'Hebrew between generations', ['הורים מול בנים בכל מושבה.', 'Parents against sons in each colony.'], [11], { explain: EX.hebrewJump }),
+      V(RS.communityRegionView, 'community', 'עדה ופרנסה בכל אזור', 'Community and livelihood in each region', ['מההצלבות המודפסות של הפרקים.', 'From the chapters’ printed cross-tabs.'], [6, 7, 16], { explain: EX.communityRegion }),
+      V(RS.storyFitView, 'story-fit', 'אילו מושבות עונות על הדפוס ואילו חורגות', 'Which colonies fit the pattern and which are exceptions', ['ארבע סטיות מהדפוס הצפוי לכל מושבה, וסיווג.', 'Four deviations from the expected pattern for each colony, and a class.'], [4], { explain: EX.storyFit }),
+    ],
+  },
 ];
+PORTALS.push(...DIFF_PORTALS, ...DRAFT_PORTALS);
+export const visiblePortals = () => PORTALS.filter((p) => !p.hidden && (!p.wing || p.wing === WING));
 export const portalById = (id) => PORTALS.find((p) => p.id === id);
 export const allViews = () => PORTALS.flatMap((p) => p.views.map((v) => ({ portal: p, view: v })));
 /** where each of the 25 earlier questions is answered: Map(q -> [{portal, view}]) */
@@ -155,8 +224,11 @@ export async function render(el, arg, params = {}) {
   const portal = portalById(arg);
   const lensId = A.COMMUNITIES.some((c) => c.id === params.lens) ? params.lens : 'yem';
   const sel = new Set(), colors = colorBook();
+  const subs = new Set(), shared = { excl: false, color: '' };
   const ctx = {
-    sel, params,
+    sel, params, shared,
+    subscribe: (fn) => { subs.add(fn); return () => subs.delete(fn); },
+    setShared: (patch) => { Object.assign(shared, patch); subs.forEach((fn) => { try { fn(patch); } catch (err) { console.error(err); } }); },
     lens: () => lensId,
     lensMetric: (cfg) => (portal.lens && cfg.id === 'lens-map' ? (['ashk', 'seph', 'yem'].includes(lensId) ? lensId : 'c_' + lensId) : null),
     hoverFrom: (k) => hover(k), toggle: (k) => links?.toggle(k), relink: () => links?.refresh(),
@@ -164,17 +236,17 @@ export async function render(el, arg, params = {}) {
   const lensBar = portal.lens ? `<div class="lensbar"><span>${tr('עדה', 'Community')}:</span><div class="chips" role="radiogroup">${A.COMMUNITIES.map((c) => `<a role="radio" aria-checked="${c.id === lensId}" href="#/portals/${portal.id}?lens=${c.id}" style="--c:${c.color}">${esc(tr(c.he, c.en))}</a>`).join('')}</div></div>` : '';
   const qchips = [...new Set(portal.views.flatMap((v) => v.qs || []))].sort((a, b) => a - b);
   el.innerHTML = `<article class="portal" data-portal="${portal.id}">
-    <header class="portal-head"><a class="crumb" href="#/portals">← ${tr('כל השערים', 'All portals')}</a><div class="ph-title">${icon(portal.icon)}<h2>${esc(ptitle(portal))}</h2></div><p class="lede">${esc(tr(...portal.lede))}</p>
+    <header class="portal-head">${portal.lab ? '' : `<a class="crumb" href="#/portals">← ${tr('כל השערים', 'All portals')}</a>`}<div class="ph-title">${icon(portal.icon)}<h2>${esc(ptitle(portal))}</h2></div><p class="lede">${esc(tr(...portal.lede))}</p>
       ${qchips.length ? `<p class="qchips small">${tr('מענה לשאלות מן הגרסה הקודמת', 'Answers questions of the earlier version')}: ${qchips.map((q) => `<a href="#/atlas/${CHAPTER_OF(q)}?q=${q}" title="${esc(tr(QLIST[q - 1].h, QLIST[q - 1].e))}">${q}</a>`).join(' · ')}</p>` : ''}${lensBar}
       <nav class="pnav" aria-label="${esc(tr('תוכן השער', 'In this portal'))}">${portal.views.map((v, i) => `<button type="button" data-target="pv-${v.id}"><b>${i + 1}</b> ${esc(tr(v.he, v.en))}</button>`).join('')}</nav></header>
     <div class="selbar" hidden></div>
-    ${portal.views.map((v, i) => `<section class="pv" id="pv-${v.id}" data-view="${v.id}"><header><span class="pv-n">${i + 1}</span><div><h3>${esc(tr(v.he, v.en))}</h3><p class="ask">${esc(tr(...v.ask))}</p></div></header><div class="pv-body"><p class="loading">${tr('טוען…', 'Loading…')}</p></div></section>`).join('')}
+    ${portal.views.map((v, i) => `<section class="pv" id="pv-${v.id}" data-view="${v.id}"><header><span class="pv-n">${i + 1}</span><div><h3>${esc(tr(v.he, v.en))}</h3><p class="ask">${esc(tr(...v.ask))}</p></div></header><div class="pv-body"><p class="loading">${tr('טוען…', 'Loading…')}</p></div>${explainHTML(v)}</section>`).join('')}
     <footer class="portal-foot small">${tr('כל המספרים מחושבים מהתאים המודפסים של הספר. אפשר לראות את הטבלאות בתיק המקום או במעבדה. הקשרים בין מקומות הם תיאור, לא סיבתיות.', 'All numbers are computed from the printed cells of the book. The tables can be seen in the place record or in the lab. Relations between places are descriptive, not causal.')}</footer></article>`;
   const root = el.querySelector('.portal');
   let last = null;
   const hover = (k) => { if (last) { links?.mark(last, false); ctrls.forEach((c) => c?.hover?.(last, false)); } last = k; if (k) { links?.mark(k, true); ctrls.forEach((c) => c?.hover?.(k, true)); } };
   if (root.addEventListener) {
-    root.addEventListener('click', (e) => { const b = e.target.closest?.('.pnav button'); if (b) document.getElementById(b.dataset.target)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }); });
+    root.addEventListener('click', (e) => { const b = e.target.closest?.('.pnav button'); if (b) root.querySelector('#' + b.dataset.target)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }); });
     links = typeof CSS !== 'undefined' ? C.bindLinks(root, { sel, colorOf: (k) => colors.of(k), selectable: (k) => k.startsWith('p:'), onHover: (k) => { if (k !== last) { if (last) ctrls.forEach((c) => c?.hover?.(last, false)); last = k; if (k) ctrls.forEach((c) => c?.hover?.(k, true)); } }, onSelect: (s) => { colors.sync(s); ctrls.forEach((c) => c?.setSelected?.(colors.map())); links?.refresh(); drawSel(root, s, colors); } }) : null;
   }
   const mountView = async (v) => {
@@ -215,6 +287,6 @@ function renderIndex(el) {
   const cov = coverage();
   el.innerHTML = `<section class="portals-home"><header class="ph-hero"><p class="eyebrow">${tr('שערים לנושאים', 'GATEWAYS INTO THE CENSUS')}</p><h2>${tr('בחרו שער ובדקו נושא מכל הכיוונים', 'Choose a gateway and look at a theme from every side')}</h2>
     <p class="lede">${tr('כל שער מאגד מפה, גרפים, השוואות וציר זמן סביב נושא אחד. הכול מקושר: העבירו עכבר על מקום או קבוצה וראו אותם בכל התצוגות, לחצו כדי לסמן ולהשוות, והפעילו צירי זמן. כל מספר מחושב מהתאים המודפסים של הספר.', 'Each gateway gathers a map, charts, comparisons and a time axis around one theme. Everything is linked: hover a place or group to see it in every view, click to mark and compare, and play the time axes. Every number is computed from the book’s printed cells.')}</p></header>
-    <div class="portal-cards">${PORTALS.map((p, i) => `<a class="pcard" href="#/portals/${p.id}" style="--i:${i}">${icon(p.icon)}<div><h3>${esc(ptitle(p))}</h3><p>${esc(tr(...p.lede))}</p><ul>${p.views.map((v) => `<li>${esc(tr(v.he, v.en))}</li>`).join('')}</ul></div><b class="pc-go" aria-hidden="true">${getLang() === 'he' ? '←' : '→'}</b></a>`).join('')}</div>
-    <details class="coverage"><summary>${tr('איפה נענתה כל אחת מ־25 השאלות הקודמות', 'Where each of the 25 earlier questions is answered')}</summary><table class="data"><tbody>${QLIST.map((q) => `<tr><th>${q.id}</th><td>${esc(tr(q.h, q.e))}</td><td>${(cov.get(q.id) || []).map(({ portal, view }) => `<a href="#/portals/${portal.id}">${esc(ptitle(portal))} · ${esc(tr(view.he, view.en))}</a>`).join('<br>')}</td></tr>`).join('')}</tbody></table><p class="small"><a href="#/atlas">${tr('לדפי 25 השאלות המקוריים', 'The original 25 question pages')}</a></p></details></section>`;
+    <div class="portal-cards">${visiblePortals().map((p, i) => `<a class="pcard" href="#/portals/${p.id}" style="--i:${i}">${icon(p.icon)}<div><h3>${esc(ptitle(p))}</h3><p>${esc(tr(...p.lede))}</p><ul>${p.views.map((v) => `<li>${esc(tr(v.he, v.en))}</li>`).join('')}</ul></div><b class="pc-go" aria-hidden="true">${getLang() === 'he' ? '←' : '→'}</b></a>`).join('')}</div>
+    <details class="coverage"><summary>${tr('איפה נענתה כל אחת מ־25 השאלות הקודמות', 'Where each of the 25 earlier questions is answered')}</summary><table class="data"><tbody>${QLIST.map((q) => `<tr><th>${q.id}</th><td>${esc(tr(q.h, q.e))}</td><td>${(cov.get(q.id) || []).map(({ portal, view }) => `<a href="${portal.lab ? '#/research' : '#/portals/' + portal.id}">${esc(ptitle(portal))} · ${esc(tr(view.he, view.en))}</a>`).join('<br>')}</td></tr>`).join('')}</tbody></table><p class="small"><a href="#/atlas">${tr('לדפי 25 השאלות המקוריים', 'The original 25 question pages')}</a></p></details></section>`;
 }

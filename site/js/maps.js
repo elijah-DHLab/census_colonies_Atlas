@@ -1,8 +1,8 @@
 // Map components (v3.3). Both use the shared basemap control (present-day map by default, gentle switch to the others).
-import { esc, fmt } from './ui.js?v=3.4';
-import { getLang, termText, placeKey } from './i18n.js?v=3.4';
-import { addCoast, attachBases } from './basemaps.js?v=3.4';
-import { fmtv } from './charts.js?v=3.4';
+import { esc, fmt } from './ui.js?v=4.1';
+import { getLang, termText, placeKey } from './i18n.js?v=4.1';
+import { addCoast, attachBases } from './basemaps.js?v=4.1';
+import { fmtv } from './charts.js?v=4.1';
 const tr = (h, e) => (getLang() === 'he' ? h : e);
 const pname = (p) => termText(placeKey(p.id), p.n);
 export const TYPE_COLORS = { city: '#a54d35', colony: '#2d6871', neighborhood: '#75658b' };
@@ -33,18 +33,22 @@ export const SEQ_GRADIENT = `linear-gradient(90deg,${[0, 0.33, 0.66, 1].map(seqC
 
 /** rows: [{p, v}] ; opts: {unit, colorMode:'value'|'type', color:(p)=>css, maxRadius, onHover(k), onSelect(k), popup, multi, fit, label} */
 export function mountPlaceMap(host, rows, opts = {}) {
-  if (typeof L === 'undefined') return { update() {}, highlight() {}, setSelected() {}, setColorMode() {}, destroy() {}, map: null };
-  const map = L.map(host, { scrollWheelZoom: false, boxZoom: false, zoomControl: true, attributionControl: true }).setView([32.1, 35.1], 8);
+  if (typeof L === 'undefined') return { update() {}, highlight() {}, setSelected() {}, setColorMode() {}, refreshLegend() {}, setLabels() {}, setNoValue() {}, destroy() {}, map: null };
+  // on the atlas page the floating panel sits at the start of the line: keep the zoom, the basemap button and the legend on the other side
+  const side = opts.avoidPanel ? (document.documentElement.dir === 'rtl' ? 'left' : 'right') : 'left';
+  const map = L.map(host, { scrollWheelZoom: false, boxZoom: false, zoomControl: false, attributionControl: true }).setView([32.1, 35.1], 8);
+  L.control.zoom({ position: 'top' + side }).addTo(map);
   host.__map = map;           // handle for tests
   addCoast(map);
-  const dispose = attachBases(map);
-  let dead = false, mode = opts.colorMode || 'value', range = [0, 1];
+  const dispose = attachBases(map, { position: 'top' + side });
+  let dead = false, mode = opts.colorMode || 'value', range = [0, 1], labelsOn = !!opts.labels, showNoVal = opts.noValue !== false;
+  const isGroup = () => mode === 'group' || mode === 'type';
   const typeColor = opts.color || ((p) => TYPE_COLORS[p.t] || '#2d6871');
   const markers = new Map(), values = new Map();
   let anim = null, selected = new Map(), legendEl = null, current = rows;
   const maxR = opts.maxRadius ?? (opts.small ? 14 : 24);
   const radius = (v, max) => (Number.isFinite(v) ? 4 + (maxR - 4) * Math.sqrt(Math.max(0, Math.abs(v)) / (max || 1)) : 4);
-  const baseFill = (p, v) => (!Number.isFinite(v) ? '#9a9a92' : mode === 'type' ? typeColor(p) : seqColor((v - range[0]) / (range[1] - range[0] || 1)));
+  const baseFill = (p, v) => (!Number.isFinite(v) ? '#9a9a92' : isGroup() ? typeColor(p) : seqColor((v - range[0]) / (range[1] - range[0] || 1)));
   const styleOf = (p, v) => {
     const k = 'p:' + p.id, on = selected.has(k), any = selected.size > 0;
     return { color: on ? '#111' : '#fff', weight: on ? 3 : 1, fillColor: on ? selected.get(k) || '#111' : baseFill(p, v), fillOpacity: on ? 0.95 : any ? 0.28 : Number.isFinite(v) ? 0.82 : 0.45, dashArray: p.cm === 'proxy' ? '3 3' : null };
@@ -53,7 +57,9 @@ export function mountPlaceMap(host, rows, opts = {}) {
   const draw = (rs, animate) => {
     if (dead) return;
     current = rs;
+    const all = rs; rs = showNoVal ? rs : rs.filter((r) => Number.isFinite(r.v));
     const vals = rs.map((r) => r.v).filter(Number.isFinite), max = Math.max(...vals.map(Math.abs), 1e-9);
+    const labelled = new Set(labelsOn ? rs.filter((r) => Number.isFinite(r.v) && r.p.ll).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, opts.labelCount ?? 16).map((r) => r.p.id) : []);
     range = vals.length ? [Math.min(...vals), Math.max(...vals)] : [0, 1];
     anim?.stop();
     const items = [], seen = new Set();
@@ -68,23 +74,29 @@ export function mountPlaceMap(host, rows, opts = {}) {
         markers.set(p.id, m);
       }
       m.setStyle(styleOf(p, r.v));
-      m.unbindTooltip(); m.bindTooltip(`${esc(opts.label ? opts.label(p) : pn(p))} · ${fmtv(r.v, unitOf())}`, { direction: 'top' });
+      m.unbindTooltip();
+      if (labelled.has(p.id)) m.bindTooltip(esc(opts.label ? opts.label(p) : pname(p)), { permanent: true, direction: 'right', offset: [6, 0], className: 'mlabel' });
+      else m.bindTooltip(`${esc(opts.label ? opts.label(p) : pname(p))} · ${fmtv(r.v, unitOf())}`, { direction: 'top' });
       items.push({ from: m.getRadius(), to: target, set: (x) => m.setRadius(x) });
     }
     for (const [id, m] of markers) if (!seen.has(id)) { map.removeLayer(m); markers.delete(id); values.delete(id); }
     if (animate) anim = tween(items, 520); else items.forEach((i) => i.set(i.to));
     legend(max);
+    void all;
   };
   const legend = (max) => {
     if (!map || dead) return;
     if (legendEl) map.removeControl(legendEl);
-    const C = L.Control.extend({ options: { position: 'bottomleft' }, onAdd() {
+    const C = L.Control.extend({ options: { position: 'bottom' + side }, onAdd() {
       const d = L.DomUtil.create('div', 'map-legend');
       const stops = [1, 0.5, 0.15];
+      const gl = isGroup() && opts.groupsLegend ? opts.groupsLegend() : null;
       const colorKey = mode === 'value'
         ? `<div class="ml-grad" style="background:${SEQ_GRADIENT}"></div><div class="ml-range"><span>${fmtv(range[0], unitOf())}</span><span>${fmtv(range[1], unitOf())}</span></div>`
+        : gl && gl.length ? `<div class="ml-groups" role="group" aria-label="${tr('קבוצות: לחיצה מדליקה או מכבה', 'Groups: click to switch on or off')}">${gl.map((x) => `<button type="button" class="${x.on ? '' : 'off'}" data-g="${esc(x.g)}" aria-pressed="${x.on}" style="--c:${x.color}"><i></i>${esc(x.label)}</button>`).join('')}</div>`
         : `<div class="ml-types"><span><i style="background:${TYPE_COLORS.city}"></i>${tr('עיר', 'City')}</span><span><i style="background:${TYPE_COLORS.colony}"></i>${tr('מושבה', 'Colony')}</span><span><i style="background:${TYPE_COLORS.neighborhood}"></i>${tr('שכונה', 'Neighborhood')}</span></div>`;
-      d.innerHTML = `<div class="ml-sizes">${stops.map((s) => { const r = radius(max * s, max); return `<span><i style="width:${2 * r}px;height:${2 * r}px"></i>${fmtv(max * s, unitOf())}</span>`; }).join('')}</div>${colorKey}<small>${tr('גודל = הערך', 'Size = value')}${mode === 'value' ? tr(' · צבע = הערך', ' · colour = value') : ''} · ${tr('מקווקו: מיקום מקורב · אפור: אין ערך', 'dashed: approximate · grey: no value')}</small>`;
+      if (gl && gl.length) { L.DomEvent.disableClickPropagation(d); d.addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (b) opts.onGroup?.(b.dataset.g); }); }
+      d.innerHTML = `<div class="ml-sizes">${stops.map((s) => { const r = radius(max * s, max); return `<span><i style="width:${2 * r}px;height:${2 * r}px"></i>${fmtv(max * s, unitOf())}</span>`; }).join('')}</div>${colorKey}<small>${tr('גודל = הערך', 'Size = value')}${mode === 'value' ? tr(' · צבע = הערך', ' · colour = value') : tr(' · צבע = קבוצה', ' · colour = group')} · ${tr('מקווקו: מיקום מקורב · אפור: אין ערך', 'dashed: approximate · grey: no value')}</small>`;
       return d;
     } });
     legendEl = new C(); legendEl.addTo(map);
@@ -110,6 +122,9 @@ export function mountPlaceMap(host, rows, opts = {}) {
     /** sel: Set of keys, or Map key -> colour (each selected place keeps its own colour) */
     setSelected(sel) { selected = sel instanceof Map ? new Map(sel) : new Map([...(sel || [])].map((k) => [k, null])); restyle(); for (const k of selected.keys()) markers.get(k?.slice(2))?.bringToFront(); },
     setColorMode(m) { mode = m; restyle(); legend(Math.max(...[...values.values()].filter(Number.isFinite).map(Math.abs), 1e-9)); },
+    refreshLegend() { legend(Math.max(...[...values.values()].filter(Number.isFinite).map(Math.abs), 1e-9)); },
+    setLabels(on) { labelsOn = !!on; draw(current, false); },
+    setNoValue(on) { showNoVal = !!on; draw(current, false); },
     destroy() { dead = true; anim?.stop(); ro?.disconnect(); dispose(); map.remove(); },
   };
 }

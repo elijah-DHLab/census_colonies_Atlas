@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOT = {'סך-הכל', 'ס"ה', 'סה"כ', 'סך הכל', 'סהכ'}
 HH_COLS = {'בתי-אב', 'בתי_אב'}
 P_COLS = {'נפשות'}
-SCOPES = ('general', 'yemenites', 'workers')
+SCOPES = ('general', 'yemenites', 'workers', 'jaffa_exiles', 'jaffa_returned_exiles', 'general_incl_jaffa_exiles')   # overlapping; 2026-12-02
 
 
 def clean_dir(path):
@@ -172,7 +172,7 @@ def mark_cell(o, idx):
 
 
 # ------------------------------------------------------------------ main
-def main(data='data', site='site'):
+def main(data='data', site='site', wing='printed'):
     data, site = os.path.join(HERE, data) if not os.path.isabs(data) else data, \
         os.path.join(HERE, site) if not os.path.isabs(site) else site
     out = os.path.join(site, 'data')
@@ -180,6 +180,9 @@ def main(data='data', site='site'):
     # the logo has one source (assets/); site/assets/ is generated like site/data/
     os.makedirs(os.path.join(site, 'assets'), exist_ok=True)
     shutil.copyfile(os.path.join(HERE, 'assets', 'logo_elijah_lab.svg'), os.path.join(site, 'assets', 'logo_elijah_lab.svg'))
+    # the coastline is hand-made: its source is assets/coast.geojson. Until 2026-12-02 it lived only in site/data/,
+    # which clean_dir() above empties, so every export deleted it.
+    shutil.copyfile(os.path.join(HERE, 'assets', 'coast.geojson'), os.path.join(root_out, 'coast.geojson'))   # shared by all wings
 
     places = read(data, 'places')
     enrich = {r['place_id']: r for r in read(data, 'place_enrichment')}
@@ -242,7 +245,10 @@ def main(data='data', site='site'):
         if not col:
             continue
         rank = pref.get(o['dimension'], 2)
-        cand[pid][(rank, table_key(o), o['place_printed'], o['category_printed'])][col] = num(o['value_num'])
+        v = num(o['value_num'])
+        if o['_flag'].startswith('c') and num(corr[int(o['_flag'][1:])]['corrected']) is not None:
+            v = num(corr[int(o['_flag'][1:])]['corrected'])   # a total printed in error: the size uses the correction (2026-12-02)
+        cand[pid][(rank, table_key(o), o['place_printed'], o['category_printed'])][col] = v
     for pid, d in cand.items():
         if pid in size:
             continue
@@ -507,7 +513,7 @@ def main(data='data', site='site'):
     return budget(site)
 
 
-def budget(site):
+def budget(site, wing='printed'):
     first = ['css/edition.css','css/research.css','js/scope.js','js/basemaps.js','js/visuals.js','index.html', 'css/site.css', 'css/atlas.css', 'js/atlas.js', 'data/coast.geojson', 'js/app.js', 'js/i18n.js', 'js/data.js', 'js/ui.js', 'js/map.js',
              'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'data/places.json', 'data/meta.json',
              'data/i18n.json', 'assets/logo_elijah_lab.svg', 'css/v33.css', 'js/portals.js', 'js/views.js', 'js/analytics.js', 'js/charts.js', 'js/maps.js', 'js/qlist.js', 'js/compare.js']

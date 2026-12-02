@@ -1,11 +1,11 @@
 // Region view: a group of the book (or a free selection of places). For each dimension: the sum over the
 // places (computed) beside the printed total of the chapter's summary table and the difference; the
 // printed-vs-computed gaps of the chapter pages; a places table with column choice and export.
-import { DB, dimShard, unitShard, distribution, norm, GROUP_UNITS, censusYear, isTot } from './data.js?v=3.4';
-import { T, termHTML, termText, placeKey, groupKey, catText, getLang } from './i18n.js?v=3.4';
-import { esc, fmt, download, toCSV } from './ui.js?v=3.4';
-import { dimName, dimText, sourceLine } from './tables.js?v=3.4';
-import { go, STATE } from './app.js?v=3.4';
+import { DB, dimShard, unitShard, distribution, norm, GROUP_UNITS, censusYear, isTot } from './data.js?v=4.1';
+import { T, termHTML, termText, placeKey, groupKey, catText, getLang } from './i18n.js?v=4.1';
+import { esc, fmt, download, toCSV } from './ui.js?v=4.1';
+import { dimName, dimText, sourceLine } from './tables.js?v=4.1';
+import { go, STATE } from './app.js?v=4.1';
 
 const DIMS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'P', 'Q'];
 const PCOLS = ['type', 'households', 'persons', 'founded', 'census_date', 'age_at_census', 'group'];

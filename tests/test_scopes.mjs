@@ -1,15 +1,15 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {init,DB,dimShard,distribution} from '../site/js/data.js?v=3.4';
-import {choosePlaces,inBox} from '../site/js/scope.js?v=3.4';
-import {collect,denominator} from '../site/js/lab.js?v=3.4';
-import {setTranslations,setLang} from '../site/js/i18n.js?v=3.4';
-import {render,QUESTIONS,CHAPTERS} from '../site/js/atlas.js?v=3.4';
+import {init,DB,dimShard,distribution} from '../site/js/data.js?v=4.1';
+import {choosePlaces,inBox} from '../site/js/scope.js?v=4.1';
+import {collect,denominator} from '../site/js/lab.js?v=4.1';
+import {setTranslations,setLang} from '../site/js/i18n.js?v=4.1';
+import {render,QUESTIONS,CHAPTERS} from '../site/js/atlas.js?v=4.1';
 globalThis.fetch=async p=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(new URL('../site/'+p,import.meta.url),'utf8'))});
 await init();setTranslations(DB.i18n);globalThis.document={documentElement:{lang:'he'}};
-assert.equal(choosePlaces({}).length,70);
+assert.equal(choosePlaces({}).length,69);   // 70 until 2026-12-02: PL042 'באר יעקב' was a duplicate of PL065 'באר שלום' (AR001), merged
 assert.equal(choosePlaces({types:'city'}).length,16);
-assert.equal(choosePlaces({types:'colony'}).length,54);
+assert.equal(choosePlaces({types:'colony'}).length,53);   // 54 until 2026-12-02 (PL042 merged into PL065)
 assert(choosePlaces({}).every(p=>p.t!=='neighborhood'));
 assert.equal(choosePlaces({level:'hoods',parents:'PL058'}).length,74);
 assert.equal(choosePlaces({level:'hoods',parents:'PL059'}).length,13);

@@ -1,9 +1,9 @@
-import { DB, dimShard, placeShard, distribution, norm, isTot, foundingYear, censusYear, hebYearLabel } from './data.js?v=3.4';
-import { getLang, termText, placeKey, catText, groupKey } from './i18n.js?v=3.4';
-import { esc, fmt, download, toCSV } from './ui.js?v=3.4';
-import { sourceLine } from './tables.js?v=3.4';
-import { STATE, go } from './app.js?v=3.4';
-import {checks,checked,split} from './scope.js?v=3.4';
+import { DB, dimShard, placeShard, distribution, norm, isTot, foundingYear, censusYear, hebYearLabel } from './data.js?v=4.1';
+import { getLang, termText, placeKey, catText, groupKey } from './i18n.js?v=4.1';
+import { esc, fmt, download, toCSV } from './ui.js?v=4.1';
+import { sourceLine } from './tables.js?v=4.1';
+import { STATE, go } from './app.js?v=4.1';
+import {checks,checked,split} from './scope.js?v=4.1';
 const tr=(h,e)=>getLang()==='he'?h:e;
 const name=p=>termText(placeKey(p.id),p.n);
 const chap=(id,h,e,dh,de)=>({id,h,e,dh,de});

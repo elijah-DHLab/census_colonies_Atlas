@@ -2,11 +2,11 @@
 // (1) age of the colony at its census (census year - founding year, both printed) against a chosen variable;
 // (2) timing of immigration from the order-of-entry tables (year of arrival x origin);
 // (3) the historical series the book prints (Haifa, Jaffa, ...).
-import { DB, VARIABLES, variableValues, censusYear, foundingYear, unitShard, placeShard, isTot, norm } from './data.js?v=3.4';
-import { T, termText, termHTML, placeKey, groupKey, catText } from './i18n.js?v=3.4';
-import { esc, fmt, stackedBars, legend, PALETTE, barChart, download, toCSV } from './ui.js?v=3.4';
-import { tableHTML, sourceLine } from './tables.js?v=3.4';
-import { go } from './app.js?v=3.4';
+import { DB, VARIABLES, variableValues, censusYear, foundingYear, unitShard, placeShard, isTot, norm } from './data.js?v=4.1';
+import { T, termText, termHTML, placeKey, groupKey, catText } from './i18n.js?v=4.1';
+import { esc, fmt, stackedBars, legend, PALETTE, barChart, download, toCSV } from './ui.js?v=4.1';
+import { tableHTML, sourceLine } from './tables.js?v=4.1';
+import { go } from './app.js?v=4.1';
 
 export async function render(el, arg, params) {
   const ax = ['age', 'mig', 'ser'].includes(params.ax) ? params.ax : 'age';

@@ -1,8 +1,8 @@
 // Chart components (v3.3): small, dependency-free, returned as HTML/SVG strings.
 // Every mark carries data-k (a place id "p:PL001", a group "g:type:city", a year "y:5670"...). bindLinks() gives the
 // cross-highlighting between charts, maps and tables of a screen. Colour is never the only carrier of information.
-import { esc, fmt } from './ui.js?v=3.4';
-import { getLang } from './i18n.js?v=3.4';
+import { esc, fmt } from './ui.js?v=4.1';
+import { getLang } from './i18n.js?v=4.1';
 const tr = (h, e) => (getLang() === 'he' ? h : e);
 export const MIN_BASE = 20;   // communities / groups counted on fewer than this many households or persons are shown as "small base"
 

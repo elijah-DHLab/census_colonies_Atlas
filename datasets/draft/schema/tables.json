@@ -1,0 +1,266 @@
+{
+ "_readme": "נוצר על ידי build/make_datapackage.py מתוך build/build_data.py. אל תערוך ידנית.",
+ "layers": [
+  "book",
+  "editorial",
+  "enrichment",
+  "computed"
+ ],
+ "tables": {
+  "places": {
+   "layer": "book",
+   "description": "מקומות כפי שהספר מונה אותם (מושבות, ערים, שכונות, קטגוריות מאוחדות), עם סוג, קבוצה והורה",
+   "description_en": "Places as the book lists them (colonies, towns, neighbourhoods, combined categories), with type, group and parent",
+   "columns": [
+    "place_id",
+    "name_printed",
+    "variants",
+    "type",
+    "group_printed",
+    "parent_place_id",
+    "status_source",
+    "source",
+    "notes",
+    "layer",
+    "needs_review"
+   ]
+  },
+  "place_enrichment": {
+   "layer": "enrichment",
+   "description": "Wikidata, קואורדינטות ושיטת קביעתן. לא חלק מהספר",
+   "description_en": "Wikidata links, coordinates and how they were set. Not part of the book",
+   "columns": [
+    "place_id",
+    "wikidata_qid",
+    "wikidata_label",
+    "lat",
+    "lon",
+    "coord_method",
+    "coord_source",
+    "coord_note",
+    "layer",
+    "needs_review"
+   ]
+  },
+  "entities": {
+   "layer": "editorial",
+   "description": "עדות, מקצועות, ארצות, שפות, מצב משפחתי, כוללים, נתינות, שנים: כתיבים ואיחודים (החלטות עריכה)",
+   "description_en": "Communities, occupations, countries, languages, marital status, kollelim, nationalities, years: spellings and merges (editorial)",
+   "columns": [
+    "entity_id",
+    "entity_type",
+    "canonical_he",
+    "group",
+    "variants",
+    "status_source",
+    "source",
+    "notes",
+    "extra_json",
+    "layer",
+    "needs_review"
+   ]
+  },
+  "place_founding": {
+   "layer": "book",
+   "description": "שנות הקמה: primary מטבלת הייסוד או מטבלת השכונות, secondary מהערת הספר (חילוץ אוטומטי, לבדיקה)",
+   "description_en": "Founding years: primary from the founding / neighbourhood table, secondary extracted from the book's note (to review)",
+   "columns": [
+    "place_id",
+    "kind",
+    "place_printed",
+    "year_printed",
+    "year_hebrew",
+    "year_numeric",
+    "year_gregorian",
+    "note",
+    "unit",
+    "pdf_page",
+    "layer",
+    "needs_review"
+   ]
+  },
+  "census_events": {
+   "layer": "book",
+   "description": "מועד הספירה לכל מקום מתוך \"סדור הספירה\"",
+   "description_en": "Census date of each place, from the \"census order\" tables",
+   "columns": [
+    "place_id",
+    "place_printed",
+    "month_printed",
+    "year_printed",
+    "year_numeric",
+    "year_gregorian",
+    "note",
+    "extra_json",
+    "unit",
+    "pdf_page",
+    "layer",
+    "needs_review"
+   ]
+  },
+  "observations": {
+   "layer": "book",
+   "description": "תא נתון אחד: מקום או יחידה × קטגוריה × עמודה. value_printed כפי שהודפס, value_num המספר",
+   "description_en": "One data cell: place or unit × category × column. value_printed as printed, value_num the number",
+   "columns": [
+    "obs_id",
+    "source_family",
+    "unit",
+    "booklet",
+    "pdf_page",
+    "printed_page",
+    "dimension",
+    "table_title",
+    "section",
+    "split",
+    "place_id",
+    "scope_level",
+    "place_printed",
+    "category_printed",
+    "category_id",
+    "column_name",
+    "population_scope",
+    "value_printed",
+    "value_num",
+    "layer"
+   ]
+  },
+  "sources": {
+   "layer": "book",
+   "description": "כל טבלה מודפסת: יחידה, עמוד PDF ועמוד מודפס, כותרת וממד",
+   "description_en": "Every printed table: unit, PDF and printed page, title, dimension",
+   "columns": [
+    "unit",
+    "booklet",
+    "pdf_page",
+    "printed_page",
+    "dimension",
+    "table_title",
+    "source_family",
+    "layer"
+   ]
+  },
+  "corrections": {
+   "layer": "editorial",
+   "description": "תיקונים מוצעים לערכים מודפסים, בנפרד מהמודפס",
+   "description_en": "Proposed corrections of printed values, kept apart from the printed value",
+   "columns": [
+    "pdf_page",
+    "table",
+    "row",
+    "col",
+    "printed",
+    "corrected",
+    "reason",
+    "layer",
+    "needs_review"
+   ]
+  },
+  "flags": {
+   "layer": "editorial",
+   "description": "ספרות לא ברורות, טעויות דפוס ותוויות חריגות כפי שדווחו בקריאה",
+   "description_en": "Unclear digits, printing errors and odd labels reported during reading",
+   "columns": [
+    "pdf_page",
+    "place_printed",
+    "table",
+    "row",
+    "col",
+    "reason",
+    "layer",
+    "needs_review"
+   ]
+  },
+  "pages": {
+   "layer": "book",
+   "description": "יומן עמודי המושבות: סכומים, סטטוס ובדיקות",
+   "description_en": "Log of the colony pages: totals, status and checks",
+   "columns": [
+    "booklet",
+    "pdf_page",
+    "printed_page",
+    "place_printed",
+    "place_id",
+    "households",
+    "persons",
+    "family",
+    "status",
+    "failed_checks",
+    "failed_checks_after_corrections",
+    "layer"
+   ]
+  },
+  "checks": {
+   "layer": "editorial",
+   "description": "בדיקות פנימיות שנכשלו (סכומי שורות ועמודות), מכל הקבצים",
+   "description_en": "Failed internal checks (row and column sums), from all files",
+   "columns": [
+    "source_file",
+    "unit",
+    "pdf_page",
+    "table",
+    "check",
+    "location",
+    "detail",
+    "layer",
+    "needs_review"
+   ]
+  },
+  "age_at_census": {
+   "layer": "computed",
+   "description": "גיל בעת הספירה = שנת הספירה פחות שנת ההקמה (שתיהן כמודפסות)",
+   "description_en": "Age at census = census year minus founding year (both as printed)",
+   "columns": [
+    "place_id",
+    "founding_kind",
+    "founding_year",
+    "census_year",
+    "age_at_census",
+    "census_place_id",
+    "layer",
+    "needs_review"
+   ]
+  },
+  "printed_vs_computed": {
+   "layer": "computed",
+   "description": "שורת הסכום המודפסת בטבלאות הפרק מול סכום השורות (המושבות / העדות), והפער",
+   "description_en": "The printed total row of the chapter tables against the sum of the rows (colonies / communities), and the gap",
+   "columns": [
+    "unit",
+    "pdf_page",
+    "printed_page",
+    "dimension",
+    "table_title",
+    "section",
+    "category_printed",
+    "column_name",
+    "basis",
+    "n_rows",
+    "printed_total",
+    "printed_total_num",
+    "computed_sum",
+    "difference",
+    "layer",
+    "needs_review"
+   ]
+  },
+  "translations": {
+   "layer": "editorial",
+   "description": "תרגום לאנגלית של מחרוזות ממשק, ממדים, קבוצות, ישויות, מקומות, תוויות וכותרות",
+   "description_en": "English translation of UI strings, dimensions, groups, entities, places, labels and titles",
+   "columns": [
+    "key",
+    "he",
+    "en",
+    "status",
+    "layer",
+    "needs_review",
+    "translated_by"
+   ]
+  }
+ },
+ "planned_tables": {
+  "place_crosswalk": "מזהים חיצוניים של מקומות לאיחוד עתידי עם מסדי שכונות ירושלים",
+  "review_log": "נשמר ב-review/review_log.csv (מצטבר בלבד), לא ב-data/"
+ }
+}

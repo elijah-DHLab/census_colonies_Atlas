@@ -11,7 +11,7 @@ Steps (each must pass, otherwise it stops):
   4. build/export_site.py                     data/ -> site/data/ (+ weight budget check)
   5. tests/test_questions.py                  the 15 example questions against data/census.sqlite
   6. tests/test_site.py                       site files: budget, no images but the logo, no external requests
-  7. tests/test_browser_v34.py               atlas, portals, maps and basemap switching in a headless browser (optional)
+  7. tests/test_browser_v41.py               atlas, portals, maps and basemap switching in a headless browser (optional)
 """
 import os, subprocess, sys, time
 
@@ -24,14 +24,14 @@ STEPS = [
     ['build/export_site.py'],
     ['tests/test_questions.py'],
     ['tests/test_site.py'],
-    ['tests/test_browser_v34.py'],
+    ['tests/test_browser_v41.py'],
 ]
 
 def main():
     skip_browser = '--no-browser' in sys.argv
     env = dict(os.environ, PYTHONIOENCODING='utf-8')
     for step in STEPS:
-        if skip_browser and step[0] == 'tests/test_browser_v34.py':
+        if skip_browser and step[0] == 'tests/test_browser_v41.py':
             print('-- skipped', step[0]); continue
         t = time.time()
         print(f'== {" ".join(step)}', flush=True)

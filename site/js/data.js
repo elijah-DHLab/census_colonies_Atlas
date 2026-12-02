@@ -1,9 +1,36 @@
 // Data loading (relative paths: works locally and on GitHub Pages), shard decoding and the computed layer
 // (distributions, shares, region sums, map variables). Every computed number is derived from the printed cells.
-import { upperBound } from './ui.js?v=3.4';
+import { upperBound } from './ui.js?v=4.1';
 
-const BASE = './data/';
+// v4.0: three wings share one engine. ?d=printed (default) | draft | compare selects the data folder; the comparison wing reads the
+// printed data for the shared place list and its own files from data/diff/. Tests can set globalThis.CENSUS_WING before the import.
+const WINGS = ['printed', 'draft', 'compare'];
+const qd = typeof location !== 'undefined' && location.search ? new URLSearchParams(location.search).get('d') : null;
+export let WING = WINGS.includes(globalThis.CENSUS_WING) ? globalThis.CENSUS_WING : WINGS.includes(qd) ? qd : 'printed';
+export let DATA_DIR = WING === 'draft' ? 'draft' : 'printed';
+let BASE = `./data/${DATA_DIR}/`;
 const cache = new Map();
+const resetters = [];
+/** modules that keep derived data register here, so that switching wings never needs a page reload */
+export const onWingReset = (fn) => { resetters.push(fn); };
+/** switch the wing in place (v4.1): reload the first-load data when the data folder changes, clear every derived cache */
+export async function switchWing(w) {
+  if (!WINGS.includes(w) || w === WING) return false;
+  const dir = w === 'draft' ? 'draft' : 'printed', change = dir !== DATA_DIR;
+  WING = w;
+  if (change) {
+    DATA_DIR = dir; BASE = `./data/${DATA_DIR}/`;
+    for (const k of [...cache.keys()]) if (!k.startsWith('diff/')) cache.delete(k);
+    DB.byId = {}; resetters.forEach((f) => { try { f(); } catch (e) { console.error(e); } });
+    await init();
+  }
+  return change;
+}
+export async function loadDiff(name) {
+  const k = 'diff/' + name;
+  if (!cache.has(k)) cache.set(k, fetch('./data/diff/' + name).then((r) => { if (!r.ok) throw new Error(`diff/${name}: HTTP ${r.status}`); return r.json(); }).catch((e) => { cache.delete(k); throw e; }));
+  return cache.get(k);
+}
 
 export async function load(path) {
   if (!cache.has(path)) {

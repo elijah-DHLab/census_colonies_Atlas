@@ -4,9 +4,9 @@ import assert from 'node:assert/strict';
 class El{constructor(){this.innerHTML='';this.hidden=false}addEventListener(){}}
 globalThis.fetch=async path=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(new URL('../site/'+path,import.meta.url),'utf8'))});
 globalThis.document={documentElement:{}};
-const {init,DB}=await import('../site/js/data.js?v=3.4');const {setTranslations,setLang}=await import('../site/js/i18n.js?v=3.4');
+const {init,DB}=await import('../site/js/data.js?v=4.1');const {setTranslations,setLang}=await import('../site/js/i18n.js?v=4.1');
 const db=await init();setTranslations(db.i18n);
-const K=await import('../site/js/compare.js?v=3.4');
+const K=await import('../site/js/compare.js?v=4.1');
 const byName=n=>DB.places.find(p=>p.n===n);
 const P=[byName('זכרון יעקב'),byName('חיפה'),byName('טבריה')];
 // colours: distinct, stable, freed when unselected and reused

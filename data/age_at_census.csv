@@ -55,11 +55,6 @@ PL067,primary,5669,5677,8,PL067,computed,0
 PL068,primary,5671,5677,6,PL068,computed,0
 PL045,primary,5672,5677,5,PL045,computed,0
 PL035,primary,5673,5677,4,PL035,computed,0
-PL141,primary,5580,5676,96,PL058,computed,1
-PL142,primary,5580,5676,96,PL058,computed,1
-PL144,primary,5580,5676,96,PL058,computed,1
-PL145,primary,5580,5676,96,PL058,computed,1
-PL148,primary,5580,5676,96,PL058,computed,1
 PL130,primary,5620,5676,56,PL058,computed,1
 PL108,primary,5628,5676,48,PL058,computed,1
 PL135,primary,5629,5676,47,PL058,computed,1
@@ -125,4 +120,4 @@ PL091,primary,5667,5676,9,PL058,computed,1
 PL105,primary,5668,5676,8,PL058,computed,1
 PL096,primary,5668,5676,8,PL058,computed,1
 PL100,primary,5670,5676,6,PL058,computed,1
-PL111,primary,5663,5676,13,PL058,computed,1
+PL111,primary,5671,5676,5,PL058,computed,1

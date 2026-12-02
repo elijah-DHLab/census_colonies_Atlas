@@ -1,10 +1,10 @@
 // Selected places (v3.4). Each selected place keeps its own colour in every view. With two or more places the reader
 // chooses: COMPARE them (a pie per place, bars per measure, or a table) or ADD THEM UP (one combined pie and totals).
-import { DB } from './data.js?v=3.4';
-import { getLang, termText, placeKey } from './i18n.js?v=3.4';
-import { esc, fmt } from './ui.js?v=3.4';
-import * as A from './analytics.js?v=3.4';
-import * as C from './charts.js?v=3.4';
+import { DB } from './data.js?v=4.1';
+import { getLang, termText, placeKey } from './i18n.js?v=4.1';
+import { esc, fmt } from './ui.js?v=4.1';
+import * as A from './analytics.js?v=4.1';
+import * as C from './charts.js?v=4.1';
 const tr = (h, e) => (getLang() === 'he' ? h : e);
 const pnm = (p) => termText(placeKey(p.id), p.n);
 export const SEL_COLORS = ['#d95f02', '#1b9e77', '#7570b3', '#e7298a', '#66a61e', '#e6ab02', '#1f78b4', '#a6761d'];

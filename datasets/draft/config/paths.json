@@ -1,0 +1,6 @@
+{
+ "_readme": "מקורות העדכון בלבד (נקראים, לעולם לא נכתבים). pipeline: רשימות המקומות והישויות של הספר המודפס (שמות מחייבים), שנות ייסוד ומועדי ספירה. draft: טבלאות הטיוטה (census_draft/output). נתיבים יחסיים לתיקיית האפליקציה. האתר והמסד אינם תלויים בהם בזמן ריצה. compare_with: אטלס הדפוס (3.6), לקריאה בלבד, לכלי ההשוואה build/compare_with_v36.py.",
+ "pipeline": "../census_colonies_package/census_pipeline",
+ "draft": "../census_draft/output",
+ "compare_with": "../census_colonies_Atlas-V3.6"
+}

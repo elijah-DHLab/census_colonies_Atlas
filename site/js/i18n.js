@@ -1,6 +1,6 @@
 // Language state and translation helpers. The printed Hebrew term always stays visible:
 // in English mode a term renders as "English · עברית".
-import { esc } from './ui.js?v=3.4';
+import { esc } from './ui.js?v=4.1';
 
 let TR = {};
 let lang = 'he';

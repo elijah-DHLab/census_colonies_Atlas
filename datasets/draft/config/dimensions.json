@@ -1,0 +1,83 @@
+{
+ "_readme": "קודי הממדים בפייפליין (עמודה 'ממד') בעברית ובאנגלית. K ו-L אומתו מול הפייפליין 2026-12-01.",
+ "A": {
+  "he": "עדות",
+  "en": "Communities"
+ },
+ "B": {
+  "he": "גודל בית-אב",
+  "en": "Household size"
+ },
+ "C": {
+  "he": "מצב משפחתי של ראש בית-אב",
+  "en": "Marital status of household head"
+ },
+ "D": {
+  "he": "מין וגיל",
+  "en": "Sex and age"
+ },
+ "E": {
+  "he": "זמן ישיבה במקום",
+  "en": "Time of residence in the place"
+ },
+ "F": {
+  "he": "זמן ישיבה בארץ",
+  "en": "Time of residence in the country"
+ },
+ "G": {
+  "he": "שפת הדיבור",
+  "en": "Spoken language"
+ },
+ "H": {
+  "he": "ארץ הלידה",
+  "en": "Country of birth"
+ },
+ "I": {
+  "he": "ארץ המוצא",
+  "en": "Country of origin"
+ },
+ "J": {
+  "he": "פרנסות ראשי בתי-אב",
+  "en": "Occupations of household heads"
+ },
+ "K": {
+  "he": "עבודת הבנים/הילדים",
+  "en": "Children's work"
+ },
+ "L": {
+  "he": "פירוט סוגי הפרנסות",
+  "en": "Detailed occupations"
+ },
+ "M": {
+  "he": "בתי-אב לפי מספר נפשות ועובדים",
+  "en": "Households by persons and workers"
+ },
+ "P": {
+  "he": "כוללים",
+  "en": "Kollelim"
+ },
+ "Q": {
+  "he": "נתינות",
+  "en": "Citizenship"
+ },
+ "R": {
+  "he": "שכונות",
+  "en": "Neighborhoods"
+ },
+ "S": {
+  "he": "סדרה היסטורית",
+  "en": "Historical series"
+ },
+ "T": {
+  "he": "ילדים",
+  "en": "Children"
+ },
+ "U": {
+  "he": "אחר",
+  "en": "Other"
+ },
+ "V": {
+  "he": "שנת עלייה (סדר הכניסה)",
+  "en": "Year of arrival (entry order)"
+ }
+}

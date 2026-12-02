@@ -1,10 +1,10 @@
 // Place card: header (book), enrichment block, one table + chart per dimension, toggles
 // (as printed / corrected, population, parents / children), flags with provenance, notes, group average.
-import { DB, placeShard, dimShard, distribution, isTot } from './data.js?v=3.4';
-import { T, getLang, termHTML, termText, placeKey, groupKey, catText } from './i18n.js?v=3.4';
-import { esc, fmt, barChart, download, toCSV } from './ui.js?v=3.4';
-import { tableHTML, sourceLine, correctedMap, tableCSV, dimName } from './tables.js?v=3.4';
-import { go, setParams } from './app.js?v=3.4';
+import { DB, placeShard, dimShard, distribution, isTot } from './data.js?v=4.1';
+import { T, getLang, termHTML, termText, placeKey, groupKey, catText } from './i18n.js?v=4.1';
+import { esc, fmt, barChart, download, toCSV } from './ui.js?v=4.1';
+import { tableHTML, sourceLine, correctedMap, tableCSV, dimName } from './tables.js?v=4.1';
+import { go, setParams } from './app.js?v=4.1';
 
 const DIM_ORDER = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'T', 'P', 'Q', 'R', 'S', 'V', 'U'];
 const FAM_RANK = { colony_page: 0, chapter: 1, city: 2, entry: 3 };

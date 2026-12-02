@@ -123,10 +123,11 @@ Wikidata, קואורדינטות ושיטת קביעתן. לא חלק מהספר
 | `category_printed` | string | הקטגוריה כמודפסת | Category as printed |
 | `category_id` | string | מזהה הישות של הקטגוריה | Entity id of the category |
 | `column_name` | string | עמודת המשנה (בתי-אב, נפשות, הורים ...) | Sub-column (households, persons, parents ...) |
-| `population_scope` | string | general / yemenites / workers. חופפות, אין לחבר | general / yemenites / workers. Overlapping, never add |
+| `population_scope` | string | general / yemenites / workers / jaffa_exiles (גולי יפו במושבות יהודה) / jaffa_returned_exiles (שבי הגולה ביפו) / general_incl_jaffa_exiles (סקירת יהודה, עם הגולים). חופפות, אין לחבר | general / yemenites / workers / jaffa_exiles (Jaffa exiles living in the Judea colonies) / jaffa_returned_exiles (exiles back in Jaffa) / general_incl_jaffa_exiles (Judea overview, with the exiles). Overlapping, never add |
 | `value_printed` | string | הערך כמודפס: [-] מקף, <34> טעות דפוס, [ ] ריק, [?] לא קריא | Value as printed: [-] dash, <34> printing error, [ ] blank, [?] unreadable |
 | `value_num` | number | הערך המספרי ([-] = 0, ריק ולא קריא = ריק) | Numeric value ([-] = 0, blank and unreadable = empty) |
 | `layer` | string | שכבה: book / editorial / enrichment / computed | Layer: book / editorial / enrichment / computed |
+| `row_entity_id` | string | מזהה הישות של השורה כשהשורה אינה מקום (כולל, נתינות, ארץ, פרנסה בטבלאות שבהן השורות הן ערכי הממד) | Entity id of the row when the row is not a place (kollel, nationality, country, occupation in tables whose rows are the dimension values) |
 
 ## `sources` (book)
 

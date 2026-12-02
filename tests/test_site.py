@@ -57,7 +57,7 @@ def test_credit_and_relative_paths():
         assert 'logo_elijah_lab.svg' in s and 'data-i18n="credit"' in s, p
         assert not re.search(r'(src|href)="/(?!/)', s), f'absolute path in {p}'
     js = ''.join(open(p, encoding='utf-8').read() for p in files('.js') if 'vendor' not in p)
-    assert "'./data/'" in js and 'fetch(\'/' not in js
+    assert "./data/${DATA_DIR}/" in js and 'fetch(\'/' not in js
 
 
 def test_self_contained():

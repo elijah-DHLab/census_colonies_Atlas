@@ -459,7 +459,7 @@
      {
       "name": "population_scope",
       "type": "string",
-      "description": "general / yemenites / workers. Overlapping, never add"
+      "description": "general / yemenites / workers / jaffa_exiles (Jaffa exiles living in the Judea colonies) / jaffa_returned_exiles (exiles back in Jaffa) / general_incl_jaffa_exiles (Judea overview, with the exiles). Overlapping, never add"
      },
      {
       "name": "value_printed",
@@ -475,6 +475,11 @@
       "name": "layer",
       "type": "string",
       "description": "Layer: book / editorial / enrichment / computed"
+     },
+     {
+      "name": "row_entity_id",
+      "type": "string",
+      "description": "Entity id of the row when the row is not a place (kollel, nationality, country, occupation in tables whose rows are the dimension values)"
      }
     ]
    }

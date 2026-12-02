@@ -7,19 +7,24 @@
 <meta name="description" content="ספירת יהודי ארץ ישראל כפי שהודפסה: מושבות, ערים ושכונות. Census of the Jews of Palestine, 1916–1919.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="css/site.css?v=3.4">
-<link rel="stylesheet" href="css/atlas.css?v=3.4">
-<link rel="stylesheet" href="css/edition.css?v=3.4">
-<link rel="stylesheet" href="css/research.css?v=3.4">
-<link rel="stylesheet" href="css/v33.css?v=3.4">
+<link rel="stylesheet" href="css/site.css?v=4.1">
+<link rel="stylesheet" href="css/atlas.css?v=4.1">
+<link rel="stylesheet" href="css/edition.css?v=4.1">
+<link rel="stylesheet" href="css/research.css?v=4.1">
+<link rel="stylesheet" href="css/v33.css?v=4.1">
 </head>
 <body>
 <a class="skip" href="javascript:void(0)" onclick="document.getElementById('main').focus()">דלג לתוכן / Skip to content</a>
 <header class="top">
-  <a class="header-lab" href="#/about" aria-label="מעבדת אליהו"><img src="assets/logo_elijah_lab.svg" alt="eLijah-Lab · University of Haifa"></a><div class="brand"><span class="edition-mark">אטלס / ATLAS <b>3.4</b></span>
+<div class="brand"><span class="edition-mark">אטלס / ATLAS <b>4.1</b></span>
     <h1 id="site-title" data-i18n="site_title">מפקד יהודי ארץ ישראל, 1916–1919</h1>
     <p class="sub" data-i18n="site_sub"></p>
   </div>
+  <nav class="wings" aria-label="אגפי האטלס / Atlas wings">
+    <a data-wing="printed" href="?d=printed#/map"><i></i><b data-label-he="אטלס מודפס" data-label-en="Printed atlas">אטלס מודפס</b></a>
+    <a data-wing="draft" href="?d=draft#/map"><i></i><b data-label-he="אטלס הטיוטה" data-label-en="Draft atlas">אטלס הטיוטה</b></a>
+    <a data-wing="compare" href="?d=compare#/diff"><i></i><b data-label-he="עולם ההבדלים" data-label-en="World of differences">עולם ההבדלים</b></a>
+  </nav>
   <nav class="tabs" aria-label="main">
     <a href="#/map" data-tab="map" data-label-he="האטלס" data-label-en="Atlas">האטלס</a>
     <a href="#/portals" data-tab="portals" data-label-he="שערים" data-label-en="Portals">שערים</a>
@@ -38,18 +43,20 @@
   <section id="view-timeline" class="view" hidden></section>
   <section id="view-advanced" class="view" hidden></section>
   <section id="view-query" class="view" hidden></section>
+  <section id="view-research" class="view" hidden></section>
+  <section id="view-diff" class="view" hidden></section>
   <section id="view-examples" class="view" hidden></section>
   <section id="view-about" class="view" hidden></section>
   <p id="status" class="status" role="status"></p>
 </main>
 <footer class="credit">
-  <img src="assets/logo_elijah_lab.svg" alt="eLijah-Lab" width="160" height="25">
+  <a class="footer-lab" href="#/about" aria-label="eLijah-Lab, University of Haifa"><img src="assets/logo_elijah_lab.svg" alt="eLijah-Lab · University of Haifa"></a>
   <span data-i18n="credit"></span>
   <span class="small" data-i18n="license_line"></span>
   <span class="small"><span data-i18n="data_version"></span>: <span id="ver"></span></span>
 </footer>
 <script>if (location.protocol === 'file:') { document.addEventListener('DOMContentLoaded', function () { var s = document.getElementById('status'); if (s) s.innerHTML = 'האתר אינו נפתח בלחיצה כפולה על הקובץ. הפעילו את start.bat (או python serve.py) בתיקייה הראשית ופתחו את הכתובת שמוצגת. / The site cannot be opened by double-clicking the file. Run start.bat (or python serve.py) in the main folder and open the address it shows.'; }); }</script>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script type="module" src="js/app.js?v=3.4"></script>
+<script type="module" src="js/app.js?v=4.1"></script>
 </body>
 </html>

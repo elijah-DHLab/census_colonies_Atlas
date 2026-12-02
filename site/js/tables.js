@@ -1,7 +1,7 @@
 // Rendering of a printed table (decoded shard table) as an HTML pivot, with provenance and flag icons.
-import { T, termHTML, termText, catHTML, titleKey, dimKey, labelKey } from './i18n.js?v=3.4';
-import { esc, fmt } from './ui.js?v=3.4';
-import { catAxis, sections, isTot } from './data.js?v=3.4';
+import { T, termHTML, termText, catHTML, titleKey, dimKey, labelKey } from './i18n.js?v=4.1';
+import { esc, fmt } from './ui.js?v=4.1';
+import { catAxis, sections, isTot } from './data.js?v=4.1';
 
 export function sourceLine(t) {
   const book = t.b === 'A' ? 'א' : t.b === 'B' ? 'ב' : t.b;

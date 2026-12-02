@@ -52,7 +52,10 @@ VAL = {'א': 1, 'ב': 2, 'ג': 3, 'ד': 4, 'ה': 5, 'ו': 6, 'ז': 7, 'ח': 8, '
        'ש': 300, 'ת': 400}
 
 def hebrew_year(s):
-    """'תרמ"ב' -> 5642 (None if not a plausible 56xx-57xx year)."""
+    """'תרמ"ב' -> 5642 (None if not a plausible 56xx-57xx year). Only a year token (ת + letters, with or without the
+    gershayim) counts: a word such as 'עתיק' (ancient) is not a year (audit V36-003, 2026-12-02: it was read as 5580)."""
+    if not re.fullmatch(r"ת[א-ת]{0,2}[\"״'׳]?[א-ת]?", str(s).strip()):
+        return None
     n = sum(VAL.get(c, 0) for c in str(s))
     return 5000 + n if 550 <= n <= 800 else None
 
@@ -106,8 +109,16 @@ ENTITY_FILES = {  # pipeline file -> entity type
 LONG_FILES = {'טבלאות_פרק': 'chapter', 'טבלאות_ערים': 'city', 'סדר_כניסה': 'entry'}
 AI_STATUSES = ('seeded-from-sheet', 'decided-by-claude')
 
-def scope_of(unit):
+def scope_of(unit, title=''):
+    """Population of a table. 2026-12-02 (audit of v3.6, AR003/AR004/V36-001): tables about the Jaffa exiles are not the
+    general population: 'jaffa_exiles' = Jaffa residents evacuated during the war and living in the Judea colonies
+    (A-JAFFA 'לפי גולי-יפו ביהודה', 3038 persons); 'jaffa_returned_exiles' = exiles back in Jaffa ('שבי-הגולה', 1606);
+    the Judea overview (A-JUDEA 'סקירה כללית') counts the colonies WITH the exiles living there: 'general_incl_jaffa_exiles'
+    (the Judea chapter tables are without them)."""
     u = (unit or '').upper()
+    if u == 'A-JAFFA' and 'גולי-יפו' in title: return 'jaffa_exiles'
+    if u == 'A-JAFFA' and 'שבי-הגולה' in title: return 'jaffa_returned_exiles'
+    if u == 'A-JUDEA' and 'סקירה כללית' in title: return 'general_incl_jaffa_exiles'
     return 'yemenites' if 'YEMENITE' in u else ('workers' if 'WORKER' in u else 'general')
 
 # ---------------------------------------------------------------- tables
@@ -194,6 +205,23 @@ def build_founding(out_dir_in):
                 note += '; "עתיק" כמודפס'
             out.append([pid, 'primary', r['שורה_כמודפסת'], printed.get(pid, val), val if y else '', y or '',
                         gregorian_label(y), note, 'A-JERUSALEM', r['עמוד_PDF'], 'book', 1 if ditto else 0])
+    # the book's own errata (PDF 237) for founding years, kept in the corrections sheet (column 'שנת ייסוד'): the corrected
+    # year replaces the derived numeric year; the printed year stays in year_printed (audit V36-004, 2026-12-02)
+    p = os.path.join(out_dir_in, 'תיקונים.csv')
+    if os.path.exists(p):
+        names = {}
+        for r in read_csv(os.path.join(out_dir_in, 'ישויות_מקומות.csv')):
+            for n in [r['canonical_he']] + [v for v in r.get('variants', '').split('|') if v]:
+                names.setdefault(_nm(n), set()).add(r['id'])
+        for c in read_csv(p):
+            if c['עמודה'] != 'שנת ייסוד' or not hebrew_year(c['מתוקן']):
+                continue
+            for f in out:
+                if f[1] == 'primary' and f[0] in names.get(_nm(c['שורה']), ()) and f[3] == c['כפי_שהודפס']:
+                    y = hebrew_year(c['מתוקן'])
+                    f[4], f[5], f[6] = c['מתוקן'], y, gregorian_label(y)
+                    f[7] = (f[7] + '; ' if f[7] else '') + f"בדפוס {c['כפי_שהודפס']}; תוקן ל-{c['מתוקן']} לפי לוח התיקונים של הספר: {c['נימוק']}"
+                    f[11] = 1
     return out
 
 FOUND_HEAD = ['place_id', 'kind', 'place_printed', 'year_printed', 'year_hebrew', 'year_numeric', 'year_gregorian',
@@ -212,12 +240,12 @@ def build_colony_observations(out_dir_in):
                 key = ('colony_page', r['חוברת'], r['עמוד_PDF'], dim, r['קטגוריה_כמודפסת'], c)
                 out.append([sha(*key), 'colony_page', '', r['חוברת'], r['עמוד_PDF'], r.get('עמוד_מודפס', ''), dim, tab, '',
                             '', r.get('מזהה_מושבה', ''), 'place', r['מושבה_כמודפס'], r['קטגוריה_כמודפסת'],
-                            r.get('מזהה_קטגוריה', ''), c, 'general', printed, value, 'book'])
+                            r.get('מזהה_קטגוריה', ''), c, 'general', printed, value, 'book', ''])
     return out
 
 OBS_HEAD = ['obs_id', 'source_family', 'unit', 'booklet', 'pdf_page', 'printed_page', 'dimension', 'table_title',
             'section', 'split', 'place_id', 'scope_level', 'place_printed', 'category_printed', 'category_id',
-            'column_name', 'population_scope', 'value_printed', 'value_num', 'layer']
+            'column_name', 'population_scope', 'value_printed', 'value_num', 'layer', 'row_entity_id']
 
 def _nm(s):
     return re.sub(r'[\s\-־]+', ' ', str(s or '')).strip()
@@ -275,8 +303,8 @@ def build_long_observations(out_dir_in, places, unit_places):
                 key = key + (n,)
             out.append([sha(*key), fam, unit, r['חוברת'], r['עמוד_PDF'], r.get('עמוד_מודפס', ''), r.get('ממד', ''),
                         r.get('כותרת', ''), section, split, place, level, r['שורה_כמודפסת'], r['קטגוריה_כמודפסת'],
-                        r.get('מזהה_קטגוריה', ''), r['עמודה'], scope_of(unit), r.get('ערך_כפי_שהודפס', ''),
-                        num_or_blank(r.get('ערך', '')), 'book'])
+                        r.get('מזהה_קטגוריה', ''), r['עמודה'], scope_of(unit, r.get('כותרת', '')), r.get('ערך_כפי_שהודפס', ''),
+                        num_or_blank(r.get('ערך', '')), 'book', rid if rid and rid != place else ''])
     return out
 
 def build_census_events(out_dir_in):

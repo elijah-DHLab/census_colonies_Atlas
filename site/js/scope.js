@@ -1,6 +1,6 @@
-import {DB} from './data.js?v=3.4';
-import {getLang,termText,placeKey} from './i18n.js?v=3.4';
-import {esc} from './ui.js?v=3.4';
+import {DB} from './data.js?v=4.1';
+import {getLang,termText,placeKey} from './i18n.js?v=4.1';
+import {esc} from './ui.js?v=4.1';
 export const tr=(h,e)=>getLang()==='he'?h:e;
 export const pname=p=>termText(placeKey(p.id),p.n);
 export const split=s=>s?String(s).split('|').filter(Boolean):[];
