@@ -1,0 +1,607 @@
+{
+ "version": "4.6",
+ "exports": {
+  "about.js": [
+   "render"
+  ],
+  "analytics.js": [
+   "AGE_BINS",
+   "COMMUNITIES",
+   "COMM_METRICS",
+   "ENTRY_SETS",
+   "GROUPERS",
+   "METRICS",
+   "METRIC_GROUPS",
+   "NATIVE_RX",
+   "ORIGINS",
+   "aggDist",
+   "aggregate",
+   "canonComm",
+   "cityTable",
+   "commInfo",
+   "commItems",
+   "commMetricRows",
+   "commName",
+   "commValue",
+   "crossFromTable",
+   "eigenSym",
+   "entryMatrix",
+   "gregYear",
+   "groupPlaces",
+   "groupValues",
+   "hebYearNum",
+   "hhKey",
+   "isFemaleHead",
+   "loadMetric",
+   "metricName",
+   "metricRows",
+   "mulberry32",
+   "olsResid",
+   "originName",
+   "originOf",
+   "partialSp",
+   "pcaRanks",
+   "pearson",
+   "placesOf",
+   "pyramidFor",
+   "rankAvg",
+   "rawValue",
+   "scopeCross",
+   "scopeList",
+   "spearman",
+   "zResid"
+  ],
+  "app.js": [
+   "STATE",
+   "VERSION",
+   "diffPages",
+   "go",
+   "parseHash",
+   "setParams"
+  ],
+  "atlas.js": [
+   "CHAPTERS",
+   "QUESTIONS",
+   "chapterCards",
+   "intro",
+   "render"
+  ],
+  "basemaps.js": [
+   "BASEMAPS",
+   "DEFAULT_BASEMAP",
+   "addCoast",
+   "attachBases",
+   "baseControls",
+   "chooseBasemap",
+   "currentBasemap"
+  ],
+  "chart-expand.js": [],
+  "charts.js": [
+   "MIN_BASE",
+   "bindLinks",
+   "findings",
+   "fmtv",
+   "heat",
+   "kpis",
+   "legend",
+   "miniBars",
+   "pyramids",
+   "rankBars",
+   "scatter",
+   "stackedColumns",
+   "stackedShares"
+  ],
+  "compare.js": [
+   "CMP",
+   "COMPARE_METRICS",
+   "DIMS",
+   "SEL_COLORS",
+   "colorBook",
+   "donut",
+   "renderCompare"
+  ],
+  "data.js": [
+   "DATA_DIR",
+   "DB",
+   "GROUP_UNITS",
+   "TOT",
+   "VARIABLES",
+   "WING",
+   "catAxis",
+   "censusYear",
+   "columns",
+   "decode",
+   "defaultColumn",
+   "dimShard",
+   "distribution",
+   "foundingYear",
+   "hebYearLabel",
+   "init",
+   "isHouseholdCol",
+   "isTot",
+   "load",
+   "loadDiff",
+   "norm",
+   "onWingReset",
+   "placeShard",
+   "sections",
+   "share",
+   "switchWing",
+   "unitShard",
+   "variableValues"
+  ],
+  "diff-home.js": [
+   "cleanup",
+   "render"
+  ],
+  "diff-page.js": [
+   "cleanup",
+   "render"
+  ],
+  "diff-portals.js": [
+   "DIFF_PORTALS",
+   "DRAFT_PORTALS"
+  ],
+  "diff-views.js": [
+   "PC",
+   "agreementByDim",
+   "auditCounts",
+   "categoryLadder",
+   "cellExplorer",
+   "diffCellsTable",
+   "dimsMatrix",
+   "exilesMap",
+   "exilesProfile",
+   "exilesStack",
+   "gapDecomp",
+   "groupCoverage",
+   "mark",
+   "mountDiffMap",
+   "nameTable",
+   "onlyDraftPops",
+   "orderView",
+   "overviewNumbers",
+   "placeDimGrid",
+   "portraitShift",
+   "presenceMap",
+   "questionsList",
+   "reasonsAndIdentity",
+   "sizeGaps",
+   "structureFlow"
+  ],
+  "examples.js": [
+   "QUESTIONS",
+   "render"
+  ],
+  "home-map.js": [
+   "acquireHomeMap",
+   "setHomeActive"
+  ],
+  "i18n.js": [
+   "T",
+   "applyDir",
+   "applyStatic",
+   "catHTML",
+   "catText",
+   "dimKey",
+   "entityKey",
+   "getLang",
+   "groupKey",
+   "labelKey",
+   "placeKey",
+   "setLang",
+   "setTranslations",
+   "termHTML",
+   "termText",
+   "titleKey"
+  ],
+  "lab.js": [
+   "cleanup",
+   "collect",
+   "denominator",
+   "render"
+  ],
+  "map-expand.js": [
+   "addMapExpand"
+  ],
+  "map.js": [
+   "cleanup",
+   "render"
+  ],
+  "maps.js": [
+   "PALESTINE",
+   "SEQ_GRADIENT",
+   "TYPE_COLORS",
+   "arcPoints",
+   "mountPlaceMap",
+   "mountWorldMap",
+   "seqColor"
+  ],
+  "place.js": [
+   "render"
+  ],
+  "portals.js": [
+   "EX",
+   "PORTALS",
+   "allViews",
+   "cleanup",
+   "coverage",
+   "portalById",
+   "render",
+   "visiblePortals"
+  ],
+  "qlist.js": [
+   "QLIST"
+  ],
+  "query.js": [
+   "render"
+  ],
+  "region.js": [
+   "render"
+  ],
+  "research-data.js": [
+   "BIG5",
+   "BIG5_NAMES",
+   "REGION_NAME",
+   "REGION_ORDER",
+   "REGION_SLUG",
+   "SKIP",
+   "analyse",
+   "axes",
+   "bootstrap",
+   "colonyTable",
+   "communityRegion",
+   "cosine",
+   "groupOf",
+   "hebrewJump",
+   "leaveOneOut",
+   "median",
+   "reset",
+   "stability",
+   "storyFit"
+  ],
+  "research-page.js": [
+   "cleanup",
+   "render"
+  ],
+  "research.js": [
+   "ageSizeView",
+   "communityRegionView",
+   "hebrewJumpView",
+   "partialMatrixView",
+   "stabilityView",
+   "storyFitView",
+   "twoAxesView"
+  ],
+  "review.js": [],
+  "scope.js": [
+   "REGION_BOXES",
+   "bindScopeSearch",
+   "checked",
+   "checks",
+   "choosePlaces",
+   "inBox",
+   "pname",
+   "readScope",
+   "scopeUI",
+   "split",
+   "tr"
+  ],
+  "state.js": [
+   "STATE"
+  ],
+  "tables.js": [
+   "correctedMap",
+   "dimName",
+   "dimText",
+   "flagTitle",
+   "sourceLine",
+   "tableCSV",
+   "tableHTML"
+  ],
+  "timeline.js": [
+   "render"
+  ],
+  "ui.js": [
+   "PALETTE",
+   "barChart",
+   "copyText",
+   "download",
+   "esc",
+   "fmt",
+   "h",
+   "layerBadge",
+   "legend",
+   "pct",
+   "stackedBars",
+   "toCSV",
+   "trunc",
+   "upperBound"
+  ],
+  "views.js": [
+   "PAL",
+   "PLACE_SETS",
+   "chips",
+   "commHeat",
+   "commProfile",
+   "composition",
+   "entryWorld",
+   "facts",
+   "foundingPlay",
+   "groupBars",
+   "mapRank",
+   "metricCtl",
+   "profileGrid",
+   "pyramidView",
+   "scatterView",
+   "seriesView",
+   "topCats",
+   "wire"
+  ],
+  "visuals.js": [
+   "TYPE_COLORS",
+   "mountResultMap",
+   "resultPanel",
+   "typeName",
+   "valueBars"
+  ],
+  "workspace.js": [
+   "render"
+  ]
+ },
+ "routes": [
+  "about",
+  "advanced",
+  "atlas",
+  "diff",
+  "examples",
+  "map",
+  "place",
+  "portals",
+  "query",
+  "region",
+  "research",
+  "timeline",
+  "workspace"
+ ],
+ "portals": [
+  {
+   "id": "place",
+   "wing": null,
+   "hidden": false,
+   "views": [
+    "where:mapRank",
+    "groups:groupBars",
+    "who:composition",
+    "size-vs:scatter"
+   ]
+  },
+  {
+   "id": "family",
+   "wing": null,
+   "hidden": false,
+   "views": [
+    "map:mapRank",
+    "groups:groupBars",
+    "sizes:composition",
+    "community:commHeat",
+    "what-goes-with:scatter"
+   ]
+  },
+  {
+   "id": "communities",
+   "wing": null,
+   "hidden": false,
+   "views": [
+    "lens-map:mapRank",
+    "lens-profile:commProfile",
+    "compare:commHeat",
+    "yemenites:mapRank",
+    "yem-scatter:scatter",
+    "by-region:communityRegion",
+    "compose:composition"
+   ]
+  },
+  {
+   "id": "age",
+   "wing": null,
+   "hidden": false,
+   "views": [
+    "age-size:ageSize",
+    "map:mapRank",
+    "profile:profile",
+    "scatter:scatter",
+    "work-by-age:composition",
+    "story-fit:storyFit",
+    "communities-by-age:composition"
+   ]
+  },
+  {
+   "id": "time",
+   "wing": null,
+   "hidden": false,
+   "views": [
+    "founding:founding",
+    "census:groupBars",
+    "residence:groupBars",
+    "seniority:scatter",
+    "series:series"
+   ]
+  },
+  {
+   "id": "gender",
+   "wing": null,
+   "hidden": false,
+   "views": [
+    "map:mapRank",
+    "groups:groupBars",
+    "pyramids:pyramid",
+    "workers:pyramid",
+    "communities:commHeat",
+    "children-work:topCats"
+   ]
+  },
+  {
+   "id": "language",
+   "wing": null,
+   "hidden": false,
+   "views": [
+    "map:mapRank",
+    "mix:composition",
+    "jump:hebrewJump",
+    "generations:groupBars",
+    "communities:commHeat",
+    "birth:scatter"
+   ]
+  },
+  {
+   "id": "migration",
+   "wing": null,
+   "hidden": false,
+   "views": [
+    "world:entry",
+    "birth-map:mapRank",
+    "birth-mix:composition",
+    "generations:groupBars",
+    "communities:commHeat"
+   ]
+  },
+  {
+   "id": "work",
+   "wing": null,
+   "hidden": false,
+   "views": [
+    "map:mapRank",
+    "mix:composition",
+    "communities:commHeat",
+    "scatter:scatter",
+    "detail:topCats",
+    "children:topCats"
+   ]
+  },
+  {
+   "id": "jerusalem",
+   "wing": null,
+   "hidden": false,
+   "views": [
+    "map:mapRank",
+    "founding:founding",
+    "era:groupBars",
+    "communities:composition",
+    "scatter:scatter"
+   ]
+  },
+  {
+   "id": "research",
+   "wing": null,
+   "hidden": true,
+   "views": [
+    "age-size:ageSize",
+    "matrix:partialMatrix",
+    "axes:twoAxes",
+    "stability:stability",
+    "jump:hebrewJump",
+    "community:communityRegion",
+    "story-fit:storyFit"
+   ]
+  },
+  {
+   "id": "diff-inventory",
+   "wing": "compare",
+   "hidden": true,
+   "views": [
+    "scale:dOverview",
+    "groups:dGroups",
+    "names:dNames",
+    "dims:dDims",
+    "cats:dCats"
+   ]
+  },
+  {
+   "id": "diff-data",
+   "wing": "compare",
+   "hidden": true,
+   "views": [
+    "bydim:dAgree",
+    "grid:dGrid",
+    "explorer:dExplorer",
+    "gaps:dGaps",
+    "reasons:dReasons",
+    "cells:dCells"
+   ]
+  },
+  {
+   "id": "diff-exiles",
+   "wing": "compare",
+   "hidden": true,
+   "views": [
+    "decomp:dGapDecomp",
+    "portrait:dPortrait",
+    "bars:dExBars",
+    "identity:dReasons"
+   ]
+  },
+  {
+   "id": "diff-knowledge",
+   "wing": "compare",
+   "hidden": true,
+   "views": [
+    "flow:dFlow",
+    "order:dOrder",
+    "audit:dAudit"
+   ]
+  },
+  {
+   "id": "diff-questions",
+   "wing": "compare",
+   "hidden": true,
+   "views": [
+    "q:dQuestions"
+   ]
+  },
+  {
+   "id": "draft-exiles",
+   "wing": "draft",
+   "hidden": false,
+   "views": [
+    "map:dExMap",
+    "bars:dExBars",
+    "profile:dExProfile",
+    "pops:dPops"
+   ]
+  }
+ ],
+ "data": {
+  "printed": [
+   "i18n.json",
+   "meta.json",
+   "places.json",
+   "review.json",
+   "xtabs.json"
+  ],
+  "draft": [
+   "i18n.json",
+   "meta.json",
+   "places.json",
+   "review.json",
+   "xtabs.json"
+  ],
+  "diff": [
+   "agree.json",
+   "dims.json",
+   "exiles.json",
+   "gapdecomp.json",
+   "knowledge.json",
+   "manifest.json",
+   "overview.json",
+   "places.json",
+   "portrait.json",
+   "questions.json"
+  ],
+  "workspace": [
+   "manifest.json"
+  ],
+  "diff_cells_dir": true
+ },
+ "baseline": "union of the exported functions of 4.1, 4.5 and 4.6"
+}
