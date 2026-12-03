@@ -3,9 +3,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 globalThis.fetch=async path=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(new URL('../site/'+path,import.meta.url),'utf8'))});
 globalThis.document={documentElement:{}};
-const {init,DB}=await import('../site/js/data.js?v=4.1');const {setTranslations,setLang}=await import('../site/js/i18n.js?v=4.1');
+const {init,DB}=await import('../site/js/data.js?v=4.5');const {setTranslations,setLang}=await import('../site/js/i18n.js?v=4.5');
 const db=await init();setTranslations(db.i18n);setLang('he');
-const A=await import('../site/js/analytics.js?v=4.1');const R=await import('../site/js/research-data.js?v=4.1');
+const A=await import('../site/js/analytics.js?v=4.5');const R=await import('../site/js/research-data.js?v=4.5');
 const near=(a,b,t,msg)=>assert(Math.abs(a-b)<=t,`${msg}: ${a} vs ${b}`);
 // statistics against hand-checked values
 assert.deepEqual(A.rankAvg([10,20,20,30]),[1,2.5,2.5,4]);

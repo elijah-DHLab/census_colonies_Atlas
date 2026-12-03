@@ -1,10 +1,10 @@
 // Place card: header (book), enrichment block, one table + chart per dimension, toggles
 // (as printed / corrected, population, parents / children), flags with provenance, notes, group average.
-import { DB, placeShard, dimShard, distribution, isTot } from './data.js?v=4.1';
-import { T, getLang, termHTML, termText, placeKey, groupKey, catText } from './i18n.js?v=4.1';
-import { esc, fmt, barChart, download, toCSV } from './ui.js?v=4.1';
-import { tableHTML, sourceLine, correctedMap, tableCSV, dimName } from './tables.js?v=4.1';
-import { go, setParams } from './app.js?v=4.1';
+import { WING, DB, placeShard, dimShard, distribution, isTot } from './data.js?v=4.5';
+import { T, getLang, termHTML, termText, placeKey, groupKey, catText } from './i18n.js?v=4.5';
+import { esc, fmt, barChart, download, toCSV } from './ui.js?v=4.5';
+import { tableHTML, sourceLine, correctedMap, tableCSV, dimName } from './tables.js?v=4.5';
+import { go, setParams } from './app.js?v=4.5.2';
 
 const DIM_ORDER = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'T', 'P', 'Q', 'R', 'S', 'V', 'U'];
 const FAM_RANK = { colony_page: 0, chapter: 1, city: 2, entry: 3 };
@@ -53,6 +53,7 @@ export async function render(el, arg, params) {
       ${p.cn ? `<dt>${esc(T('rv_note'))}</dt><dd>${esc(p.cn)}</dd>` : ''}</dl></div>`;
 
   el.innerHTML = `<p class="eyebrow"><a href="#/place">${getLang()==='he'?'מפתח מקומות':'Place index'}</a> / <a href="#/map">${getLang()==='he'?'האטלס':'Atlas'}</a></p>${picker()}
+    <nav class="diff-local-nav"><a href="#/workspace?table=observations&q=${encodeURIComponent(p.id)}&source=${WING==='draft'?'draft':'printed'}">${getLang()==='he'?'תאי המקור ובקרה':'Source cells & review'}</a><a href="?d=compare#/diff/data?pl=${p.id}" data-wing-link="compare">${getLang()==='he'?'השוואת המקורות':'Compare sources'}</a></nav>
     <article class="card">
       <header class="card-head">
         <h2>${esc(p.n)}${document.documentElement.lang === 'en' ? ` <span class="en-name">${esc(termText(placeKey(p.id), p.n).split(' · ')[0])}</span>` : ''}

@@ -175,7 +175,8 @@ def mark_cell(o, idx):
 def main(data='data', site='site', wing='printed'):
     data, site = os.path.join(HERE, data) if not os.path.isabs(data) else data, \
         os.path.join(HERE, site) if not os.path.isabs(site) else site
-    out = os.path.join(site, 'data')
+    root_out = os.path.join(site, 'data')
+    out = os.path.join(root_out, wing)
     clean_dir(out)
     # the logo has one source (assets/); site/assets/ is generated like site/data/
     os.makedirs(os.path.join(site, 'assets'), exist_ok=True)

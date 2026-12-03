@@ -2,11 +2,11 @@
 // -> measure -> filters (categories; a condition on places = separate margins) -> output (table, chart,
 // map colouring, CSV/JSON, permalink with the data version, citation). The availability matrix is built
 // from the cells (xtabs.json), not written by hand.
-import { DB, load, dimShard, placeShard, unitShard, distribution, norm, GROUP_UNITS, isHouseholdCol } from './data.js?v=4.1';
-import { T, termHTML, termText, placeKey, groupKey, catText, catHTML, getLang } from './i18n.js?v=4.1';
-import { esc, fmt, download, toCSV, stackedBars, legend, PALETTE, copyText } from './ui.js?v=4.1';
-import { tableHTML, sourceLine, dimName, dimText } from './tables.js?v=4.1';
-import { go, STATE } from './app.js?v=4.1';
+import { DB, load, dimShard, placeShard, unitShard, distribution, norm, GROUP_UNITS, isHouseholdCol } from './data.js?v=4.5';
+import { T, termHTML, termText, placeKey, groupKey, catText, catHTML, getLang } from './i18n.js?v=4.5';
+import { esc, fmt, download, toCSV, stackedBars, legend, PALETTE, copyText } from './ui.js?v=4.5';
+import { tableHTML, sourceLine, dimName, dimText } from './tables.js?v=4.5';
+import { go, STATE } from './app.js?v=4.5.2';
 
 const QDIMS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'P', 'Q', 'T'];
 const LEVELS = ['colony', 'chapter', 'city', 'neighborhood', 'entry'];

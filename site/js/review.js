@@ -1,9 +1,9 @@
 // Hidden verification page. Read-only with respect to the data: decisions are collected here and
 // downloaded as a CSV in the format of review/review_log.csv, then submitted by pull request.
 // Bulk approval writes one row per item with method=bulk and the criterion.
-import { load } from './data.js?v=4.1';
-import { setTranslations, T, getLang, setLang, applyDir, applyStatic } from './i18n.js?v=4.1';
-import { esc, toCSV, download, fmt } from './ui.js?v=4.1';
+import { load } from './data.js?v=4.5';
+import { setTranslations, T, getLang, setLang, applyDir, applyStatic } from './i18n.js?v=4.5';
+import { esc, toCSV, download, fmt } from './ui.js?v=4.5';
 
 const STATUSES = ['pending', 'in_review', 'verified', 'rejected', 'needs_source'];
 const PAGE = 200;

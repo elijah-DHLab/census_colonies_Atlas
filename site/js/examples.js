@@ -1,8 +1,8 @@
 // The 15 example questions. Each opens the matching screen with the query set, and shows dimensions,
 // scope and caveats. The same questions run as automated tests (tests/test_questions.py).
-import { DB } from './data.js?v=4.1';
-import { T, getLang, termHTML, placeKey } from './i18n.js?v=4.1';
-import { esc, fmt } from './ui.js?v=4.1';
+import { DB } from './data.js?v=4.5';
+import { T, getLang, termHTML, placeKey } from './i18n.js?v=4.5';
+import { esc, fmt } from './ui.js?v=4.5';
 
 const enc = encodeURIComponent;
 export const QUESTIONS = [

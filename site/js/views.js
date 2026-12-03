@@ -1,11 +1,11 @@
 // Portal views (v3.3): each view draws itself into a container and returns a controller
 // {dispose, hover(k,on), setSelected(set)} so that charts, maps and tables of one portal stay linked.
-import { DB, foundingYear, placeShard, isTot } from './data.js?v=4.1';
-import { getLang, termText, placeKey } from './i18n.js?v=4.1';
-import { esc, fmt } from './ui.js?v=4.1';
-import * as A from './analytics.js?v=4.1';
-import * as C from './charts.js?v=4.1';
-import { mountPlaceMap, mountWorldMap, TYPE_COLORS, PALESTINE, seqColor } from './maps.js?v=4.1';
+import { DB, foundingYear, placeShard, isTot } from './data.js?v=4.5';
+import { getLang, termText, placeKey } from './i18n.js?v=4.5';
+import { esc, fmt } from './ui.js?v=4.5';
+import * as A from './analytics.js?v=4.5';
+import * as C from './charts.js?v=4.5';
+import { mountPlaceMap, mountWorldMap, TYPE_COLORS, PALESTINE, seqColor } from './maps.js?v=4.5.2';
 const tr = (h, e) => (getLang() === 'he' ? h : e);
 const pn = (p) => termText(placeKey(p.id), p.n);
 export const PAL = ['#356b64', '#a54d35', '#c58b2a', '#75658b', '#5a7fa8', '#4f8a5b', '#b0707a', '#8a6a3b', '#8c8c8c', '#2f4858'];

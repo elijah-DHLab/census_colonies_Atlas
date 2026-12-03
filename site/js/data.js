@@ -1,6 +1,6 @@
 // Data loading (relative paths: works locally and on GitHub Pages), shard decoding and the computed layer
 // (distributions, shares, region sums, map variables). Every computed number is derived from the printed cells.
-import { upperBound } from './ui.js?v=4.1';
+import { upperBound } from './ui.js?v=4.5';
 
 // v4.0: three wings share one engine. ?d=printed (default) | draft | compare selects the data folder; the comparison wing reads the
 // printed data for the shared place list and its own files from data/diff/. Tests can set globalThis.CENSUS_WING before the import.

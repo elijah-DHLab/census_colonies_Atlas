@@ -1,0 +1,12 @@
+// Keep the live chart in place, including its event handlers and linked selections.
+const selector='figure.scatter,figure.mini,.rk-list,.stk,.pyr-grid,.research-bars,.result-bars,.bar-series,.donut-card,.a3-rank,.mr-rank,svg.chart,svg.historical-line,table.heat';
+let expanded=null;
+function close(){if(!expanded)return;const {wrap,button}=expanded;if(document.fullscreenElement===wrap)document.exitFullscreen().catch(()=>{});wrap.classList.remove('chart-expanded');document.body.classList.remove('chart-expanded-body');expanded=null;button.focus();}
+function scan(){if(expanded&&!expanded.wrap.isConnected)close();document.querySelectorAll('#main '+selector.replaceAll(',',',#main ')).forEach(chart=>{if(chart.closest('.chart-expand-wrap')||chart.parentElement.closest(selector))return;const wrap=document.createElement('div');wrap.className='chart-expand-wrap';chart.before(wrap);wrap.append(chart);const button=document.createElement('button');button.type='button';button.className='chart-expand-button';wrap.prepend(button);button.onclick=()=>{if(expanded?.wrap===wrap){close();return;}close();expanded={wrap,button};wrap.classList.add('chart-expanded');document.body.classList.add('chart-expanded-body');if(wrap.requestFullscreen)wrap.requestFullscreen().catch(()=>{});button.focus();};});document.querySelectorAll('.chart-expand-button').forEach(b=>{const open=b.parentElement.classList.contains('chart-expanded'),he=document.documentElement.lang==='he';b.textContent=open?(he?'× סגור':'× Close'):(he?'⛶ הגדלה':'⛶ Expand');b.setAttribute('aria-label',b.textContent);});}
+let queued=false;const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;scan();});};
+// Observe only added/removed nodes (not text changes on our own buttons).
+new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1)))schedule();}).observe(document.getElementById('main'),{childList:true,subtree:true});
+new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded){e.preventDefault();close();schedule();}});window.addEventListener('hashchange',()=>{close();schedule();});document.addEventListener('click',e=>{if(e.target.closest('.chart-expand-button'))schedule();});schedule();
+
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&expanded){close();schedule();}});

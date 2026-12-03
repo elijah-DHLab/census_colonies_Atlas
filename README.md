@@ -1,3 +1,11 @@
+# אטלס המפקד — גרסה 4.2: מקורות, השוואה ונתונים במערכת אחת
+
+חלצו את החבילה והפעילו `start.bat` או `python serve.py`.
+
+**חדש:** ממשק משותף לדפוס, לטיוטה ולהשוואה; בחירת מקומות משותפת במפה ובשערים; מדור נתונים ובקרה עם כל 28 הטבלאות המקומיות, חיפוש, מסננים, ייצוא CSV והצעות תיקון. תיקון נבדק ומוחל על עותק חדש באמצעות `build/apply_workspace_patch.py`. פירוט והוראות: [מדריך הנתונים והבקרה](docs/WORKSPACE_he.md).
+
+---
+
 # אטלס המפקד — גרסה 4.1: שלושה אגפים
 
 חלצו את כל החבילה והפעילו `start.bat` ב-Windows (נדרש Python 3), או `python serve.py`. הסימון 4.1 מופיע בראש האתר. לפרסום יש להעלות את הקבצים המעודכנים; החבילה אינה מעדכנת אתר קיים מעצמה.
@@ -176,3 +184,13 @@ existing workflow deploys `site/`). Alternatively deploy from the main branch,
 root folder, using the included prebuilt static files and root redirect.
 Do not publish the entire repository via branch deployment if its source data
 or documentation should remain private; use the Actions workflow instead.
+
+### Atlas 4.3
+Source-page reconstruction in Data & review (printed and draft), downloadable correction CSV and JSON, gradual mouse-wheel map zoom and chart expansion. Reconstructed pages are derived from local observation metadata, not original scans. See `docs/WORKSPACE_he.md`. Apply a correction CSV exactly as a JSON patch with `python build/apply_workspace_patch.py census-corrections.csv --out ../atlas_corrected`.
+
+### Atlas 4.5
+
+The printed, draft and comparison home maps now lease one persistent Leaflet instance, retaining the basemap and viewport when switching sources or returning from a research page. Analytical overlays and their controls are replaced, not the basemap. Group and individual settlement filters update the map and ranking without automatically changing the viewport; use the explicit fit button to frame the current selection. Individual exclusions are stored in the map URL. Groups show a tri-state checkbox and a count of visible settlements. The question index is searchable and numeric research answers now include an unweighted settlement median, range and (for recorded persons/households only) selected-scope totals. These are descriptive statistics, not national estimates. The source data and correction workflow are unchanged.
+
+### 4.5 UI fixes
+Permanent home map outside routed views; no home entrance animation or differing comparison-map layout. Hierarchical filters in all three home modes. Live fullscreen controls on all Leaflet research maps. Browser acceptance test: `python tests/test_ui_v45.py` (browser navigation blocked in the build environment; JS and site tests pass).

@@ -3,10 +3,10 @@
 //  - community cross-tabs of the chapters and of the city tables (printed cross-tabs only),
 //  - the entry-order (year of arrival x origin) matrices.
 // Nothing is estimated: a place without the needed table simply has no value.
-import { DB, dimShard, placeShard, unitShard, distribution, sections, columns, defaultColumn, norm, isTot, foundingYear, onWingReset } from './data.js?v=4.1';
-import { upperBound } from './ui.js?v=4.1';
-import { getLang } from './i18n.js?v=4.1';
-import { REGION_BOXES, inBox } from './scope.js?v=4.1';
+import { DB, dimShard, placeShard, unitShard, distribution, sections, columns, defaultColumn, norm, isTot, foundingYear, onWingReset } from './data.js?v=4.5';
+import { upperBound } from './ui.js?v=4.5';
+import { getLang } from './i18n.js?v=4.5';
+import { REGION_BOXES, inBox } from './scope.js?v=4.5';
 const tr = (h, e) => (getLang() === 'he' ? h : e);
 
 // ------------------------------------------------------------------ helpers

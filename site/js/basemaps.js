@@ -2,7 +2,7 @@
 // A small layers button on every map lets the reader move gently to the historical maps (laid over the
 // present-day map, with an opacity slider) or to a schematic background without tiles.
 // If the tile service cannot be reached, the map falls back to the schematic background by itself.
-import { getLang } from './i18n.js?v=4.1';
+import { getLang } from './i18n.js?v=4.5';
 const tr = (h, e) => (getLang() === 'he' ? h : e);
 
 export const BASEMAPS = [

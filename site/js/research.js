@@ -1,12 +1,12 @@
 // Research views (v3.5): the colony age/size analysis as live, linked charts inside the portals.
 // Every dot is a colony (data-k="p:ID"): hover highlights it in all charts, a click selects it for the comparison bar.
 // The charts share two controls (exclude the five largest colonies; colour chart 1 by a measure picked in the matrix).
-import { getLang, termText, placeKey } from './i18n.js?v=4.1';
-import { esc, fmt } from './ui.js?v=4.1';
-import * as A from './analytics.js?v=4.1';
-import * as R from './research-data.js?v=4.1';
-import { seqColor, SEQ_GRADIENT } from './maps.js?v=4.1';
-import { chips, wire, metricCtl } from './views.js?v=4.1';
+import { getLang, termText, placeKey } from './i18n.js?v=4.5';
+import { esc, fmt } from './ui.js?v=4.5';
+import * as A from './analytics.js?v=4.5';
+import * as R from './research-data.js?v=4.5';
+import { seqColor, SEQ_GRADIENT } from './maps.js?v=4.5.2';
+import { chips, wire, metricCtl } from './views.js?v=4.5';
 const fx2 = (x) => (x == null || !Number.isFinite(x) ? '–' : x.toFixed(2));   // a region without colonies has no correlation
 const tr = (h, e) => (getLang() === 'he' ? h : e);
 const RC = { s: '#257de0', l: '#f47230', u: '#00b894', j: '#f2a600' };

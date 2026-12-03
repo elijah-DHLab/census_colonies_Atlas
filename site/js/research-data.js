@@ -2,8 +2,8 @@
 // the colony table, partial correlations with colony age and size, the two summarising axes, the stability checks,
 // the Hebrew jump between generations, community cross-tabs by region and the "fits the story / exception" classification.
 // The numbers reproduce the research document (tests/test_research.mjs compares them).
-import { DB, onWingReset } from './data.js?v=4.1';
-import * as A from './analytics.js?v=4.1';
+import { DB, onWingReset } from './data.js?v=4.5';
+import * as A from './analytics.js?v=4.5';
 
 export const REGION_SLUG = { 'מושבות שומרון': 's', 'מושבות הגליל התחתון': 'l', 'מושבות הגליל העליון': 'u', 'יהודה': 'j' };
 export const REGION_ORDER = ['s', 'l', 'u', 'j'];

@@ -22,6 +22,8 @@ STEPS = [
     ['build/validate_db.py', 'data', '--strict'],
     ['build/make_datapackage.py'],
     ['build/export_site.py'],
+    ['build/compare_atlases.py'],
+    ['build/export_workspace.py'],
     ['tests/test_questions.py'],
     ['tests/test_site.py'],
     ['tests/test_browser_v41.py'],

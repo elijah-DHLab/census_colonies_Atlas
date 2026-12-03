@@ -1,8 +1,10 @@
+import { addMapExpand } from './map-expand.js?v=4.5';
+import { acquireHomeMap } from './home-map.js?v=4.5.2';
 // Map components (v3.3). Both use the shared basemap control (present-day map by default, gentle switch to the others).
-import { esc, fmt } from './ui.js?v=4.1';
-import { getLang, termText, placeKey } from './i18n.js?v=4.1';
-import { addCoast, attachBases } from './basemaps.js?v=4.1';
-import { fmtv } from './charts.js?v=4.1';
+import { esc, fmt } from './ui.js?v=4.5';
+import { getLang, termText, placeKey } from './i18n.js?v=4.5';
+import { addCoast, attachBases } from './basemaps.js?v=4.5.2';
+import { fmtv } from './charts.js?v=4.5';
 const tr = (h, e) => (getLang() === 'he' ? h : e);
 const pname = (p) => termText(placeKey(p.id), p.n);
 export const TYPE_COLORS = { city: '#a54d35', colony: '#2d6871', neighborhood: '#75658b' };
@@ -36,11 +38,14 @@ export function mountPlaceMap(host, rows, opts = {}) {
   if (typeof L === 'undefined') return { update() {}, highlight() {}, setSelected() {}, setColorMode() {}, refreshLegend() {}, setLabels() {}, setNoValue() {}, destroy() {}, map: null };
   // on the atlas page the floating panel sits at the start of the line: keep the zoom, the basemap button and the legend on the other side
   const side = opts.avoidPanel ? (document.documentElement.dir === 'rtl' ? 'left' : 'right') : 'left';
-  const map = L.map(host, { scrollWheelZoom: false, boxZoom: false, zoomControl: false, attributionControl: true }).setView([32.1, 35.1], 8);
-  L.control.zoom({ position: 'top' + side }).addTo(map);
+  const lease = opts.persistent ? acquireHomeMap(host, side) : null;
+  if (lease) host = lease.host;
+  const map = lease?.map || L.map(host, { scrollWheelZoom: true, wheelPxPerZoomLevel: 100, zoomSnap: 0.5, zoomDelta: 0.5, dragging: true, boxZoom: false, zoomControl: false, attributionControl: true }).setView([32.1, 35.1], 8);
+  if (!lease) addMapExpand(map);
+  if (!lease) L.control.zoom({ position: 'top' + side }).addTo(map);
   host.__map = map;           // handle for tests
-  addCoast(map);
-  const dispose = attachBases(map, { position: 'top' + side });
+  if (!lease) addCoast(map);
+  const dispose = lease ? () => {} : attachBases(map, { position: 'top' + side });
   let dead = false, mode = opts.colorMode || 'value', range = [0, 1], labelsOn = !!opts.labels, showNoVal = opts.noValue !== false;
   const isGroup = () => mode === 'group' || mode === 'type';
   const typeColor = opts.color || ((p) => TYPE_COLORS[p.t] || '#2d6871');
@@ -109,15 +114,16 @@ export function mountPlaceMap(host, rows, opts = {}) {
     const pad = typeof opts.fitPad === 'function' ? opts.fitPad() : { padding: [30, 30] };
     map.fitBounds(c, { ...pad, maxZoom: opts.maxZoom ?? 10, animate: false });
   };
-  const refit = () => { if (dead) return; map.invalidateSize(); if (opts.fit !== false) fitTo(current); };
+  const refit = () => { if (dead) return; map.invalidateSize({pan:false}); if (opts.fit !== false && (!lease || lease.fresh)) fitTo(current); };
   requestAnimationFrame(() => requestAnimationFrame(refit));      // after the container has its real size
   let ro = null;
-  if (typeof ResizeObserver !== 'undefined') { let first = true; ro = new ResizeObserver(() => { if (dead) return; map.invalidateSize(); if (first) { first = false; if (opts.fit !== false) fitTo(current); } }); ro.observe(host); }
+  if (typeof ResizeObserver !== 'undefined') { let first = true; ro = new ResizeObserver(() => { if (dead) return; map.invalidateSize({pan:false}); if (first) { first = false; if (opts.fit !== false && (!lease || lease.fresh)) fitTo(current); } }); ro.observe(host); }
   const restyle = () => { for (const [id, m] of markers) m.setStyle(styleOf(DB_P(id), values.get(id))); };
   const DB_P = (id) => current.find((r) => r.p.id === id)?.p;
   return {
     map,
-    update(rs, o = {}) { draw(rs, o.animate !== false); if (o.fit) fitTo(rs); },
+    fit() { fitTo(current); },
+    update(rs, o = {}) { if(o.unit!==undefined)opts.unit=o.unit; draw(rs, o.animate !== false); if (o.fit) fitTo(rs); },
     highlight(k, on) { const id = k?.startsWith('p:') ? k.slice(2) : null; const m = id && markers.get(id); if (m) { m.setStyle({ weight: on ? 4 : selected.has(k) ? 3 : 1, color: on ? '#222' : selected.has(k) ? '#111' : '#fff' }); if (on) m.bringToFront(); } },
     /** sel: Set of keys, or Map key -> colour (each selected place keeps its own colour) */
     setSelected(sel) { selected = sel instanceof Map ? new Map(sel) : new Map([...(sel || [])].map((k) => [k, null])); restyle(); for (const k of selected.keys()) markers.get(k?.slice(2))?.bringToFront(); },
@@ -125,7 +131,7 @@ export function mountPlaceMap(host, rows, opts = {}) {
     refreshLegend() { legend(Math.max(...[...values.values()].filter(Number.isFinite).map(Math.abs), 1e-9)); },
     setLabels(on) { labelsOn = !!on; draw(current, false); },
     setNoValue(on) { showNoVal = !!on; draw(current, false); },
-    destroy() { dead = true; anim?.stop(); ro?.disconnect(); dispose(); map.remove(); },
+    destroy() { dead = true; anim?.stop(); ro?.disconnect(); dispose(); if(lease){for(const m of markers.values())map.removeLayer(m);if(legendEl)map.removeControl(legendEl);lease.release();}else map.remove(); },
   };
 }
 
@@ -140,8 +146,8 @@ export const PALESTINE = [32.0, 35.0];
 /** arcs: [{k,label,from:[lat,lon],to:[lat,lon],v,color}] ; draws widths proportional to v */
 export function mountWorldMap(host, opts = {}) {
   if (typeof L === 'undefined') return { update() {}, highlight() {}, destroy() {}, map: null };
-  const map = L.map(host, { scrollWheelZoom: false, worldCopyJump: false, minZoom: 2 }).setView(opts.center ?? [34, 22], opts.zoom ?? 3);
-  addCoast(map); const dispose = attachBases(map);
+  const map = L.map(host, { scrollWheelZoom: true, wheelPxPerZoomLevel: 100, zoomSnap: 0.5, zoomDelta: 0.5, dragging: true, worldCopyJump: false, minZoom: 2 }).setView(opts.center ?? [34, 22], opts.zoom ?? 3);
+  host.__map=map;addMapExpand(map);addCoast(map); const dispose = attachBases(map);
   let dead = false;
   const layer = L.layerGroup().addTo(map);
   const lines = new Map(), dots = new Map();

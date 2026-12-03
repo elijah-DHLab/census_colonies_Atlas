@@ -1,6 +1,6 @@
 // The six pages of the world of differences, defined like portals (hidden from the gateways index, shown in the comparison wing).
 // Every chart carries what we did, what you see, the conclusions and the caveats, like the research charts.
-import * as DV from './diff-views.js?v=4.1';
+import * as DV from './diff-views.js?v=4.5';
 const X_ = (did, see, concl, caveat) => ({ did, see, concl, caveat });
 const V = (factory, id, he, en, ask, explain) => { const v = factory(); return { ...v, id, he, en, ask, qs: [], explain }; };
 const ICON = 'M4 6h7v12H4zM13 6h7v12h-7zM11 12h2';

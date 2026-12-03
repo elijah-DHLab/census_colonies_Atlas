@@ -5,11 +5,11 @@ class El{constructor(){this.innerHTML='';this.nodes=new Map();this.hidden=false;
  querySelector(k){if(!this.nodes.has(k))this.nodes.set(k,new El());return this.nodes.get(k)}querySelectorAll(){return[]}addEventListener(){}removeEventListener(){}setAttribute(){}insertAdjacentHTML(_,s){this.innerHTML+=s}
  all(){return this.innerHTML+[...this.nodes.values()].map(n=>n.all()).join('')}}
 globalThis.fetch=async path=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(new URL('../site/'+path,import.meta.url),'utf8'))});
-const {init}=await import('../site/js/data.js?v=4.1');
-const {setTranslations,setLang}=await import('../site/js/i18n.js?v=4.1');
+const {init}=await import('../site/js/data.js?v=4.5');
+const {setTranslations,setLang}=await import('../site/js/i18n.js?v=4.5');
 const db=await init();setTranslations(db.i18n);
 globalThis.document={documentElement:{},getElementById(){return null}};
-const P=await import('../site/js/portals.js?v=4.1');
+const P=await import('../site/js/portals.js?v=4.5');
 const EXPECT={mapRank:['rk-list'],groupBars:['rk-list'],composition:['class="stk"'],scatter:['sc-dot'],profile:['mini-grid'],commHeat:['class="heat"'],commProfile:['stk','pyr-grid'],pyramid:['pyr-grid'],topCats:['rk-list|pyr-grid'],founding:['stkcols','play-range'],entry:['stkcols'],series:['stkcols'],ageSize:['rs-dot'],partialMatrix:['rs-row'],twoAxes:['rs-dot'],stability:['class="band"'],hebrewJump:['rs-dot'],communityRegion:['rs-dot'],storyFit:['sf-grid'],dOverview:['dfks','<svg'],dMap:['dmap','dfm'],dGroups:['<svg'],dNames:['dfn'],dDims:['dpops','<svg'],dCats:['dladder'],dAgree:['<svg'],dGrid:['dcell','dcellist'],dGaps:['<svg'],dReasons:['<svg'],dCells:['dfn'],dExMap:['dmap'],dExBars:['<svg'],dExProfile:['dfks','<svg'],dPops:['dfn'],dFlow:['<svg'],dOrder:['dladder','<svg'],dAudit:['<svg'],dQuestions:['class="dq"'],dExplorer:['dexp'],dPortrait:['<svg'],dGapDecomp:['<svg']};
 const BAD=/NaN|undefined|\[object|Infinity/;
 let n=0;

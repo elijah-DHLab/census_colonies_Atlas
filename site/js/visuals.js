@@ -1,6 +1,7 @@
-import {esc,fmt} from './ui.js?v=4.1';
-import {tr,pname} from './scope.js?v=4.1';
-import {addCoast,attachBases,baseControls} from './basemaps.js?v=4.1';
+import { addMapExpand } from './map-expand.js?v=4.5';
+import {esc,fmt} from './ui.js?v=4.5';
+import {tr,pname} from './scope.js?v=4.5';
+import {addCoast,attachBases,baseControls} from './basemaps.js?v=4.5.2';
 export const TYPE_COLORS={city:'#a54d35',colony:'#2d6871',neighborhood:'#75658b'};
 export const typeName=t=>t==='city'?tr('עיר','City'):t==='colony'?tr('מושבה','Colony'):tr('שכונה','Neighborhood');
 export function valueBars(rows,unit=''){
@@ -13,7 +14,7 @@ export function resultPanel(rows,title,unit='',index=0){
 }
 export async function mountResultMap(host,rows,unit='',onPoint=null){
  const node=host.querySelector('.result-map');if(!node||typeof L==='undefined')return ()=>{};
- const map=L.map(node,{preferCanvas:false,scrollWheelZoom:false}).setView([32.1,35.1],8);await addCoast(map);
+ const map=L.map(node,{preferCanvas:false,scrollWheelZoom:true,wheelPxPerZoomLevel:100,zoomSnap:0.5,zoomDelta:0.5,dragging:true}).setView([32.1,35.1],8);node.__map=map;addMapExpand(map);await addCoast(map);
  const clean=attachBases(map,host);const max=Math.max(1,...rows.map(r=>Number.isFinite(r.v)?Math.abs(r.v):0));const coords=[];
  for(const r of rows){if(!r.p.ll)continue;coords.push(r.p.ll);const marker=L.circleMarker(r.p.ll,{radius:Number.isFinite(r.v)?4+15*Math.sqrt(Math.abs(r.v)/max):4,fillColor:Number.isFinite(r.v)?TYPE_COLORS[r.p.t]:'#999',color:'#fff',weight:1,fillOpacity:.8,dashArray:r.p.cm==='proxy'?'3 3':null}).addTo(map);marker.bindTooltip(`${esc(pname(r.p))} · ${Number.isFinite(r.v)?fmt(r.v,1)+unit:'—'}`);marker.bindPopup(`<a href="#/place/${r.p.id}">${esc(pname(r.p))}</a> · ${Number.isFinite(r.v)?fmt(r.v,1)+unit:'—'}`);marker.on('mouseover',()=>host.querySelector(`[data-place="${r.p.id}"]`)?.classList.add('highlight'));marker.on('mouseout',()=>host.querySelector(`[data-place="${r.p.id}"]`)?.classList.remove('highlight'));if(onPoint)marker.on('click',()=>onPoint(r.p));}
  if(coords.length)map.fitBounds(coords,{padding:[24,24],maxZoom:12});requestAnimationFrame(()=>map.invalidateSize());

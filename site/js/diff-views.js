@@ -1,11 +1,12 @@
+import { addMapExpand } from './map-expand.js?v=4.5';
 // The world of differences (v4.0): print against draft. Colour code used everywhere in this wing:
 //   teal  = the printed book,   amber = the draft notebooks.
 // All numbers come from data/diff/*.json, produced by build/compare_atlases.py from the two databases.
-import { getLang } from './i18n.js?v=4.1';
-import { esc, fmt } from './ui.js?v=4.1';
-import { loadDiff } from './data.js?v=4.1';
-import { addCoast, attachBases } from './basemaps.js?v=4.1';
-import { arcPoints, PALESTINE } from './maps.js?v=4.1';
+import { getLang } from './i18n.js?v=4.5';
+import { esc, fmt } from './ui.js?v=4.5';
+import { loadDiff } from './data.js?v=4.5';
+import { addCoast, attachBases } from './basemaps.js?v=4.5.2';
+import { arcPoints, PALESTINE } from './maps.js?v=4.5.2';
 const tr = (h, e) => (getLang() === 'he' ? h : e);
 export const PC = '#2d6e6a', DC = '#c27a2c', GREY = '#b9b5a5', RED = '#b4432f';
 const nz = (v) => (v === null || v === undefined ? 0 : v);
@@ -38,8 +39,8 @@ export function mark(p, r) {
 }
 export function mountDiffMap(host, places, o = {}) {
   if (typeof L === 'undefined') return { update() {}, destroy() {}, map: null };
-  const map = L.map(host, { scrollWheelZoom: false }).setView([32.1, 35.1], 8);
-  host.__map = map; addCoast(map);
+  const map = L.map(host, { scrollWheelZoom: true, wheelPxPerZoomLevel: 100, zoomSnap: 0.5, zoomDelta: 0.5, dragging: true }).setView([32.1, 35.1], 8);
+  host.__map = map; addMapExpand(map); addCoast(map);
   const dispose = attachBases(map, { position: 'topright' });
   let layer = L.layerGroup().addTo(map), shown = [];
   const draw = (rows) => {
@@ -222,7 +223,7 @@ export function exilesMap(o = {}) {
     const ex = await loadDiff('exiles.json');
     body.innerHTML = `<div class="dmap" role="application" aria-label="${esc(tr('גולי יפו במושבות', 'Jaffa exiles in the colonies'))}"></div><div class="legend dfl"><span><i style="background:${DC}"></i>${tr('קשת: גולים מיפו למושבה, עובי לפי מספרם', 'arc: exiles from Jaffa to a colony, width by number')}</span><span><i class="ringk" style="border-color:${PC}"></i>${o.draft ? tr('טבעת: תושבי המושבה בלי הגולים', 'ring: the colony’s residents without the exiles') : tr('טבעת: תושבי המושבה לפי הדפוס', 'ring: the colony’s residents according to the print')}</span></div>`;
     if (typeof L === 'undefined') return ctrl();
-    const host = body.querySelector('.dmap'), map = L.map(host, { scrollWheelZoom: false }).setView([32.05, 34.9], 10); host.__map = map; addCoast(map); const dispose = attachBases(map, { position: 'topright' });
+    const host = body.querySelector('.dmap'), map = L.map(host, { scrollWheelZoom: true, wheelPxPerZoomLevel: 100, zoomSnap: 0.5, zoomDelta: 0.5, dragging: true }).setView([32.05, 34.9], 10); host.__map = map; addMapExpand(map); addCoast(map); const dispose = attachBases(map, { position: 'topright' });
     const jaffa = ex.jaffa?.ll || [32.05, 34.75], max = Math.max(...ex.by_colony.map((c) => c.ps));
     ex.by_colony.filter((c) => c.ll).forEach((c) => {
       const w = 1.5 + 12 * Math.sqrt(c.ps / max), rr = 5 + 22 * Math.sqrt(c.pps / 3008);

@@ -1,16 +1,17 @@
 // Portals (v3.3): each portal is a gateway into one theme. All views of a portal look at the theme from the same
 // point of view, share one selection (click a place anywhere), and are linked (hover a place or group anywhere).
-import { DB } from './data.js?v=4.1';
-import { getLang } from './i18n.js?v=4.1';
-import { esc, fmt } from './ui.js?v=4.1';
-import * as A from './analytics.js?v=4.1';
-import * as C from './charts.js?v=4.1';
-import * as W from './views.js?v=4.1';
-import { QLIST } from './qlist.js?v=4.1';
-import { colorBook, renderCompare } from './compare.js?v=4.1';
-import * as RS from './research.js?v=4.1';
-import { DIFF_PORTALS, DRAFT_PORTALS } from './diff-portals.js?v=4.1';
-import { WING } from './data.js?v=4.1';
+import { STATE } from './state.js?v=4.5';
+import { DB } from './data.js?v=4.5';
+import { getLang } from './i18n.js?v=4.5';
+import { esc, fmt } from './ui.js?v=4.5';
+import * as A from './analytics.js?v=4.5';
+import * as C from './charts.js?v=4.5';
+import * as W from './views.js?v=4.5';
+import { QLIST } from './qlist.js?v=4.5';
+import { colorBook, renderCompare } from './compare.js?v=4.5';
+import * as RS from './research.js?v=4.5';
+import { DIFF_PORTALS, DRAFT_PORTALS } from './diff-portals.js?v=4.5';
+import { WING } from './data.js?v=4.5';
 const tr = (h, e) => (getLang() === 'he' ? h : e);
 const GROUPS5 = ['type', 'book', 'area', 'size'];
 const ALL_METRICS = Object.keys(A.METRICS).filter((id) => !A.METRICS[id].hoodOnly);
@@ -223,7 +224,7 @@ export async function render(el, arg, params = {}) {
   if (!arg || !portalById(arg)) return renderIndex(el);
   const portal = portalById(arg);
   const lensId = A.COMMUNITIES.some((c) => c.id === params.lens) ? params.lens : 'yem';
-  const sel = new Set(), colors = colorBook();
+  const sel = new Set(STATE.selection.filter(id=>DB.byId[id]).map(id=>'p:'+id)), colors = colorBook(); colors.sync(sel);
   const subs = new Set(), shared = { excl: false, color: '' };
   const ctx = {
     sel, params, shared,
@@ -247,7 +248,7 @@ export async function render(el, arg, params = {}) {
   const hover = (k) => { if (last) { links?.mark(last, false); ctrls.forEach((c) => c?.hover?.(last, false)); } last = k; if (k) { links?.mark(k, true); ctrls.forEach((c) => c?.hover?.(k, true)); } };
   if (root.addEventListener) {
     root.addEventListener('click', (e) => { const b = e.target.closest?.('.pnav button'); if (b) root.querySelector('#' + b.dataset.target)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }); });
-    links = typeof CSS !== 'undefined' ? C.bindLinks(root, { sel, colorOf: (k) => colors.of(k), selectable: (k) => k.startsWith('p:'), onHover: (k) => { if (k !== last) { if (last) ctrls.forEach((c) => c?.hover?.(last, false)); last = k; if (k) ctrls.forEach((c) => c?.hover?.(k, true)); } }, onSelect: (s) => { colors.sync(s); ctrls.forEach((c) => c?.setSelected?.(colors.map())); links?.refresh(); drawSel(root, s, colors); } }) : null;
+    links = typeof CSS !== 'undefined' ? C.bindLinks(root, { sel, colorOf: (k) => colors.of(k), selectable: (k) => k.startsWith('p:'), onHover: (k) => { if (k !== last) { if (last) ctrls.forEach((c) => c?.hover?.(last, false)); last = k; if (k) ctrls.forEach((c) => c?.hover?.(k, true)); } }, onSelect: (s) => { STATE.selection=[...s].map(k=>k.slice(2)); colors.sync(s); ctrls.forEach((c) => c?.setSelected?.(colors.map())); links?.refresh(); drawSel(root, s, colors); } }) : null;
   }
   const mountView = async (v) => {
     const sec = root.querySelector(`#pv-${v.id}`), body = sec?.querySelector('.pv-body');
@@ -255,6 +256,7 @@ export async function render(el, arg, params = {}) {
     try { body.innerHTML = ''; const c = await v.mount(body, ctx); ctrls.push(c); c?.setSelected?.(colors.map()); links?.refresh(); }
     catch (err) { console.error(err); body.innerHTML = `<p class="load-error" role="alert">${esc(tr('שגיאה בטעינת התצוגה', 'Could not draw this view'))}: ${esc(err.message)}</p>`; }
   };
+  if(sel.size) drawSel(root,sel,colors);
   const lazy = typeof IntersectionObserver !== 'undefined';
   if (lazy) {
     await mountView(portal.views[0]);
@@ -278,7 +280,7 @@ async function drawSel(root, sel, colors) {
   const nm = (p) => tr(p.n, DB.i18n['place:' + p.id]?.[1] || p.n);
   bar.innerHTML = `<div class="sb-head"><b>${places.length} ${tr('מקומות מסומנים', 'places selected')}</b>${places.map((p) => `<span class="chip pc" style="--sc:${colors.of('p:' + p.id) || '#999'}"><i></i>${esc(nm(p))}</span>`).join('')}<a class="btn small" href="#/query?${hoods ? 'level=hoods&' : ''}ids=${ids.join('|')}">${tr('ניתוח במעבדה', 'Analyse in the lab')}</a><button type="button" class="btn small sb-fold" aria-expanded="${!folded}">${folded ? tr('הצגת ההשוואה', 'Show comparison') : tr('הסתרת ההשוואה', 'Hide comparison')}</button><button type="button" class="btn small sb-clear">${tr('ניקוי', 'Clear')}</button></div><div class="cmp-host"${folded ? ' hidden' : ''}></div>`;
   bar.querySelector('.sb-fold')?.addEventListener('click', () => { folded = !folded; drawSel(root, sel, colors); });
-  bar.querySelector('.sb-clear')?.addEventListener('click', () => { sel.clear(); colors.sync(sel); links?.refresh(); ctrls.forEach((c) => c?.setSelected?.(colors.map())); drawSel(root, sel, colors); });
+  bar.querySelector('.sb-clear')?.addEventListener('click', () => { sel.clear(); STATE.selection=[]; colors.sync(sel); links?.refresh(); ctrls.forEach((c) => c?.setSelected?.(colors.map())); drawSel(root, sel, colors); });
   await renderCompare(bar.querySelector('.cmp-host'), places, (k) => colors.of(k));
   links?.refresh();
 }

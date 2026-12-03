@@ -1,26 +1,29 @@
+import { setHomeActive } from './home-map.js?v=4.5.2';
 // Entry point: loads the first-load data, routes between the views (hash routing, so every view has a
 // permanent link and works on GitHub Pages without a server), handles the language toggle.
-import { init, DB, WING, switchWing } from './data.js?v=4.1';
-import { setTranslations, T, getLang, setLang, applyDir, applyStatic } from './i18n.js?v=4.1';
-import { esc } from './ui.js?v=4.1';
+import { init, DB, WING, switchWing } from './data.js?v=4.5';
+import { setTranslations, T, getLang, setLang, applyDir, applyStatic } from './i18n.js?v=4.5';
+import { esc } from './ui.js?v=4.5';
 
 const VIEWS = {
-  map: () => import('./map.js?v=4.1'),
-  portals: () => import('./portals.js?v=4.1'),
-  atlas: () => import('./atlas.js?v=4.1'),
-  place: () => import('./place.js?v=4.1'),
-  region: () => import('./region.js?v=4.1'),
-  timeline: () => import('./timeline.js?v=4.1'),
-  query: () => import('./lab.js?v=4.1'),
-  research: () => import('./research-page.js?v=4.1'),
-  diff: () => import('./diff-page.js?v=4.1'),
-  advanced: () => import('./query.js?v=4.1'),
-  examples: () => import('./examples.js?v=4.1'),
-  about: () => import('./about.js?v=4.1'),
+  workspace: () => import('./workspace.js?v=4.5'),
+  map: () => import('./map.js?v=4.5.2'),
+  portals: () => import('./portals.js?v=4.5'),
+  atlas: () => import('./atlas.js?v=4.5'),
+  place: () => import('./place.js?v=4.5'),
+  region: () => import('./region.js?v=4.5'),
+  timeline: () => import('./timeline.js?v=4.5'),
+  query: () => import('./lab.js?v=4.5'),
+  research: () => import('./research-page.js?v=4.5'),
+  diff: () => import('./diff-page.js?v=4.5.2'),
+  advanced: () => import('./query.js?v=4.5'),
+  examples: () => import('./examples.js?v=4.5'),
+  about: () => import('./about.js?v=4.5'),
 };
 
 // Shared state between views (map selection, map colouring requested by the query view)
-export const STATE = { selection: [], mapVar: null, mapValues: null, mapVarLabel: '' };
+import { STATE } from './state.js?v=4.5';
+export { STATE };
 
 export function parseHash() {
   const raw = location.hash.replace(/^#\/?/, '');
@@ -48,24 +51,32 @@ let DEFAULT_TABS = null;
 function setupWings() {
   document.body.dataset.wing = WING;
   const mark = document.querySelector('.edition-mark');
-  if (mark) mark.innerHTML = WING === 'draft' ? 'אטלס הטיוטה / DRAFT ATLAS <b>4.1</b>' : WING === 'compare' ? 'עולם ההבדלים / DIFFERENCES <b>4.1</b>' : 'אטלס / ATLAS <b>4.1</b>';
+  if (mark) mark.innerHTML = 'אטלס / ATLAS <b>4.5</b>';
   const nav = document.querySelector('.tabs');
   if (DEFAULT_TABS === null) DEFAULT_TABS = nav.innerHTML;
-  nav.innerHTML = WING === 'compare'
-    ? DIFF_TABS.map(([id, h, e]) => `<a href="#/diff/${id}" data-tab="diff-${id}" data-label-he="${h}" data-label-en="${e}">${getLang() === 'he' ? h : e}</a>`).join('') + `<a href="#/about" data-tab="about" data-label-he="המקור והשיטה" data-label-en="Source & method">${getLang() === 'he' ? 'המקור והשיטה' : 'Source & method'}</a>`
-    : DEFAULT_TABS;
+  nav.innerHTML = DEFAULT_TABS;
+  const mapLink=nav.querySelector('[data-tab="map"]');
+  if(WING==='compare') mapLink.href='#/diff';
+  else mapLink.href='#/map';
   document.querySelectorAll('.wings a').forEach((w) => w.setAttribute('aria-current', String(w.dataset.wing === WING)));
 }
 /** switch the wing without reloading the page: data folder, caches, branding, tabs and the current route */
 async function goWing(to, push = true, hash = null) {
   if (to === WING) { if (hash && location.hash !== hash) location.hash = hash; return; }
   status(T('loading'));
+  const previous=WING;
+  if(previous!=='compare') STATE.lastSource=previous;
   await switchWing(to);
+  STATE.mapValues=null; STATE.mapVar=null;
   setTranslations(DB.i18n);
   setupWings(); refreshStatic();
   let h = hash || location.hash || '#/';
-  if (to === 'compare' && !/^#\/diff/.test(h)) h = '#/diff';
-  if (to !== 'compare' && /^#\/diff/.test(h)) h = '#/map';
+  if (to === 'compare' && !/^#\/(diff|workspace|about)/.test(h)) h = '#/diff';
+  if (to !== 'compare' && /^#\/diff/.test(h)) h = STATE.lastAtlasHash || '#/map';
+  if(to!=='compare' && previous==='compare' && !hash) h=STATE.lastAtlasHash||h;
+  if(/^#\/map.*[?&]color=query/.test(h)) h='#/map';
+  if(/^#\/workspace/.test(h)&&to!=='compare'){const u=new URL(h,location.href);const [path,q]=u.hash.split('?');const ps=new URLSearchParams(q);ps.set('source',to);h=path+'?'+ps;}
+  if (to === 'compare' && !/^#\/(diff|workspace|about)/.test(location.hash)) STATE.lastAtlasHash=location.hash;
   if (push) history.pushState(null, '', `?d=${to}${h}`);
   await route();
 }
@@ -74,24 +85,29 @@ function syncWingLinks() {
   const h = location.hash || '#/';
   document.querySelectorAll('.wings a').forEach((w) => {
     const to = w.dataset.wing;
-    const keep = to !== 'compare' && !/^#\/diff/.test(h) ? h : to === 'compare' ? '#/diff' : '#/map';
+    const keep = /^#\/(workspace|about)/.test(h) ? h : to !== 'compare' && !/^#\/diff/.test(h) ? h : to === 'compare' ? '#/diff' : (STATE.lastAtlasHash || '#/map');
     w.setAttribute('href', `?d=${to}${keep}`);
   });
 }
 
 const status = (msg) => { document.getElementById('status').textContent = msg || ''; };
 
+let wingQueue=Promise.resolve();
 let current = null;
 let currentModule=null;
 let routing=Promise.resolve();
 function route(){routing=routing.catch(()=>{}).then(renderRoute);return routing;}
 async function renderRoute() {
   const { view, arg, params } = parseHash();
+  if(WING==='compare' && !['diff','workspace','about'].includes(view)){const to=STATE.lastSource||'printed';await switchWing(to);setTranslations(DB.i18n);setupWings();refreshStatic();history.replaceState(null,'',`?d=${to}${location.hash}`);}
+  if(WING!=='compare' && view==='diff'){STATE.lastSource=WING;await switchWing('compare');setTranslations(DB.i18n);setupWings();refreshStatic();history.replaceState(null,'',`?d=compare${location.hash}`);}
+  const home = (view==='map' && !(params.color==='query' && !STATE.mapValues)) || (view==='diff' && (!arg || arg==='overview'));
+  setHomeActive(home);
   currentModule?.cleanup?.();
   if (current !== view || view === 'atlas' || view === 'portals' || view === 'research') window.scrollTo(0,0);
   const name = VIEWS[view] ? view : 'map';
   document.querySelectorAll('.view').forEach((v) => { v.hidden = v.id !== 'view-' + name; });
-  document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.tab === (name === 'diff' ? 'diff-' + (arg || 'overview') : ['region','timeline','examples','advanced','research'].includes(name) ? 'query' : name === 'atlas' ? 'portals' : name) ? 'page' : 'false'));
+  document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.tab === (name === 'diff' ? 'map' : ['region','timeline','examples','advanced','research'].includes(name) ? 'query' : name === 'atlas' ? 'portals' : name) ? 'page' : 'false'));
   syncWingLinks();
   document.body.dataset.view = name;
   const el = document.getElementById('view-' + name);
@@ -100,7 +116,11 @@ async function renderRoute() {
     const mod = await VIEWS[name]();
     currentModule=mod;
     await mod.render(el, arg, params);
-    el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter');
+    if(name==='diff' && !home) {
+      const nav=document.createElement('nav'); nav.className='diff-local-nav';
+      nav.innerHTML=DIFF_TABS.map(([id,h,e])=>`<a href="#/diff/${id}" aria-current="${(arg||'overview')===id?'page':'false'}">${getLang()==='he'?h:e}</a>`).join(''); el.prepend(nav);
+    }
+    el.classList.remove('enter'); if(!home){void el.offsetWidth;el.classList.add('enter');}
     if (['query','advanced','region','timeline','examples','research'].includes(name)) {
       const old=el.querySelector('.lab-links'); if(old)old.remove();
       const nav=document.createElement('nav'); nav.className='lab-links';
@@ -119,8 +139,8 @@ function refreshStatic() {
   applyDir();
   applyStatic();
   document.querySelectorAll('[data-label-he]').forEach(n=>n.textContent=getLang()==='he'?n.dataset.labelHe:n.dataset.labelEn);
-  document.title = WING === 'compare' ? 'עולם ההבדלים · מפקד יהודי ארץ ישראל, 1916–1919' : T('site_title');
-  if (WING === 'compare') { const h = document.getElementById('site-title'); if (h) h.textContent = getLang() === 'he' ? 'הדפוס מול הטיוטה, 1916–1919' : 'Print against draft, 1916–1919'; }
+  document.title = T('site_title');
+
   document.getElementById('lang').textContent = T('lang_toggle');
   document.getElementById('ver').textContent = DB.meta ? DB.meta.version : '';
 }
@@ -146,7 +166,7 @@ async function start() {
     route();
   });
   document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#/"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();history.pushState(null,'',a.getAttribute('href'));route();},true);
-  document.addEventListener('click', (e) => { const w = e.target.closest?.('.wings a, a[data-wing-link]'); if (!w || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); const u = new URL(w.getAttribute('href'), location.href); goWing(u.searchParams.get('d') || w.dataset.wing, true, u.hash || null); }, true);
+  document.addEventListener('click', (e) => { const w = e.target.closest?.('.wings a, a[data-wing-link]'); if (!w || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); const u = new URL(w.getAttribute('href'), location.href); wingQueue=wingQueue.catch(()=>{}).then(()=>goWing(u.searchParams.get('d') || w.dataset.wing, true, u.hash || null)); }, true);
   window.addEventListener('popstate', async () => { const w = new URLSearchParams(location.search).get('d') || 'printed'; if (w !== WING) await goWing(w, false); else route(); });
   window.addEventListener('hashchange', route);
   route();

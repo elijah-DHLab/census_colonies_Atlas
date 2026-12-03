@@ -1,7 +1,7 @@
 // About and method: sources, the four layers, model-use statement, verification procedure, license, credit.
-import { DB, WING } from './data.js?v=4.1';
-import { T, getLang } from './i18n.js?v=4.1';
-import { esc, fmt } from './ui.js?v=4.1';
+import { DB, WING } from './data.js?v=4.5';
+import { T, getLang } from './i18n.js?v=4.5';
+import { esc, fmt } from './ui.js?v=4.5';
 
 export async function render(el) {
   const c = DB.meta.counts;
